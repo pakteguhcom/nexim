@@ -84,13 +84,22 @@ jobs:
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$ANDROID_NDK" > /dev/null
       - name: Signing key
         env:
-          KEYSTORE_BASE64: ${{ secrets.NEXIM_KEYSTORE_BASE64 }}
+          NEXIM_KEYSTORE_BASE64: ${{ secrets.NEXIM_KEYSTORE_BASE64 }}
+          NEXIM_KEYSTORE_PASSWORD: ${{ secrets.NEXIM_KEYSTORE_PASSWORD }}
+          NEXIM_KEY_ALIAS: ${{ secrets.NEXIM_KEY_ALIAS }}
+          NEXIM_KEY_PASSWORD: ${{ secrets.NEXIM_KEY_PASSWORD }}
         run: |
-          if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "::error::NEXIM_KEYSTORE_BASE64 is not set; refusing to build an unsigned release. See docs/RELEASE.md."
-            exit 1
-          fi
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/nexim.jks"
+          missing=0
+          for name in NEXIM_KEYSTORE_BASE64 NEXIM_KEYSTORE_PASSWORD NEXIM_KEY_ALIAS NEXIM_KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Repository secret $name is missing or empty (it must be under Settings > Secrets and variables > Actions > Repository secrets, not Variables/Environment/Codespaces)."
+              missing=1
+            fi
+          done
+          [ "$missing" = 0 ] || exit 1
+          echo "$NEXIM_KEYSTORE_BASE64" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/nexim.jks"
+          keytool -list -keystore "$RUNNER_TEMP/nexim.jks" -storepass "$NEXIM_KEYSTORE_PASSWORD" -alias "$NEXIM_KEY_ALIAS" >/dev/null \
+            || { echo "::error::The keystore did not open with NEXIM_KEYSTORE_PASSWORD / NEXIM_KEY_ALIAS. Re-check those secrets."; exit 1; }
           echo "NEXIM_KEYSTORE_FILE=$RUNNER_TEMP/nexim.jks" >> "$GITHUB_ENV"
       - run: flutter pub get --enforce-lockfile
       - run: flutter analyze --no-fatal-infos
