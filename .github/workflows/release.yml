@@ -19,6 +19,11 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Attach the builds to this existing release tag (e.g. v1.0.0+1). Empty = build only.'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -38,17 +43,22 @@ jobs:
     outputs:
       version: ${{ steps.v.outputs.version }}
       version_clean: ${{ steps.v.outputs.version_clean }}
+      tag: ${{ steps.v.outputs.tag }}
     steps:
       - uses: actions/checkout@v4
       - id: v
+        env:
+          INPUT_TAG: ${{ inputs.release_tag }}
         run: |
           version="$(awk '/^version:/ { print $2; exit }' pubspec.yaml)"
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "version_clean=${version//+/-}" >> "$GITHUB_OUTPUT"
-          if [ "${GITHUB_REF_TYPE}" = tag ] && [ "${GITHUB_REF_NAME}" != "v$version" ]; then
-            echo "::error::Tag ${GITHUB_REF_NAME} does not match pubspec version v$version"
+          if [ "${GITHUB_REF_TYPE}" = tag ]; then tag="${GITHUB_REF_NAME}"; else tag="${INPUT_TAG}"; fi
+          if [ -n "$tag" ] && [ "$tag" != "v$version" ]; then
+            echo "::error::Tag $tag does not match pubspec version v$version"
             exit 1
           fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
   android:
     name: Android (APK + App Bundle)
@@ -145,11 +155,14 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          cache: true
+      # subosito/flutter-action exits 127 on current Windows runners; a plain
+      # clone of the pinned Flutter tag is slower but dependable.
+      - name: Flutter
+        shell: pwsh
+        run: |
+          git clone --depth 1 --branch "$env:FLUTTER_VERSION" https://github.com/flutter/flutter.git C:\flutter
+          "C:\flutter\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          C:\flutter\bin\flutter.bat --version
       - run: flutter pub get --enforce-lockfile
       - run: flutter build windows --release --dart-define=APP_VARIANT=std --dart-define=GM_PSK_URL=${{ env.GM_PSK_URL }}
       - name: Package
@@ -175,7 +188,9 @@ jobs:
 
   release:
     name: Publish GitHub Release
-    if: github.ref_type == 'tag'
+    # Publish as soon as Android is good; desktop builds are attached when
+    # they succeed and skipped otherwise.
+    if: ${{ !cancelled() && needs.meta.outputs.tag != '' && needs.android.result == 'success' }}
     needs: [meta, android, linux, windows]
     runs-on: ubuntu-latest
     steps:
@@ -188,6 +203,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.meta.outputs.version }}
+          TAG: ${{ needs.meta.outputs.tag }}
         run: |
           set -euo pipefail
           rm -f dist/signer.txt
@@ -203,8 +219,8 @@ jobs:
           Nexim is based on the open-source NekokoLPA2 project (MIT) and is not an official NekokoLPA product."
           # The release may already exist when it was drafted/published from
           # the GitHub web UI (which is what created the tag): attach to it.
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
           else
-            gh release create "$GITHUB_REF_NAME" dist/* --title "Nexim $GITHUB_REF_NAME" --notes "$notes"
+            gh release create "$TAG" dist/* --title "Nexim $TAG" --notes "$notes"
           fi
