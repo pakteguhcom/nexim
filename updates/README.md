@@ -14,7 +14,7 @@ SHA-1 of **your** release signing certificate (lowercase hex, no colons):
         "version": "1.0.1",
         "build": 2,
         "url": "https://github.com/pakteguhcom/nexim/releases/tag/v1.0.1+2",
-        "download_url": "https://github.com/pakteguhcom/nexim/releases/download/v1.0.1%2B2/com.pakteguh.nexim-1.0.1-2-android.apk",
+        "download_url": "https://github.com/pakteguhcom/nexim/releases/download/v1.0.1%2B2/com.pakteguh.nexim-1.0.1-2-universal.apk",
         "signatures": ["<sha1-of-your-release-cert>"],
         "changelog": "…"
       }

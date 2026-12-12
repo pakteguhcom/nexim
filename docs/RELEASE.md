@@ -141,7 +141,9 @@ APK bertanda tangan debug.
    git push origin main v1.0.1+2
    ```
 4. Workflow **Nexim release** (`.github/workflows/release.yml`) membangun:
-   - `com.pakteguh.nexim-<versi>-android.apk`: instal langsung
+   - `com.pakteguh.nexim-<versi>-arm64-v8a.apk` (±29 MB): instal langsung, cocok untuk hampir semua HP
+   - `com.pakteguh.nexim-<versi>-armeabi-v7a.apk`: HP lama 32-bit
+   - `com.pakteguh.nexim-<versi>-universal.apk` (±62 MB): semua perangkat, kalau ragu
    - `com.pakteguh.nexim-<versi>-play.aab`: unggah ke Google Play
    - installer + zip Windows, tar.gz Linux
 

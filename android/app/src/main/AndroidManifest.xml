@@ -16,7 +16,7 @@
         android:label="${appName}"
         android:name=".MainApplication"
 
-        android:extractNativeLibs="false"
+        android:extractNativeLibs="${extractNativeLibs}"
         android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"

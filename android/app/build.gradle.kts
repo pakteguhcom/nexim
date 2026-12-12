@@ -20,6 +20,10 @@ fun neximSecret(prop: String, env: String): String? =
 val neximStoreFile = neximSecret("storeFile", "NEXIM_KEYSTORE_FILE")
 val neximHasReleaseKey = neximStoreFile != null
 
+// Compress native libraries (smaller direct-download APKs). Off by default.
+val neximCompressNativeLibs =
+    (project.findProperty("neximCompressNativeLibs") as String?)?.toBoolean() ?: false
+
 android {
     namespace = "ee.nekoko.nlpa2"
     compileSdk = flutter.compileSdkVersion
@@ -50,9 +54,13 @@ android {
         includeInBundle = false
     }
 
+    // Native libraries are stored uncompressed by default: that is what the
+    // Play bundle and the rooted priv-app want (loaded straight from the APK).
+    // Directly downloaded APKs pass -P neximCompressNativeLibs=true to ship
+    // them compressed instead, roughly halving the download.
     packagingOptions {
         jniLibs {
-            useLegacyPackaging = true
+            useLegacyPackaging = neximCompressNativeLibs
         }
     }
 
@@ -96,6 +104,24 @@ android {
     }
 
     defaultConfig {
+        manifestPlaceholders["extractNativeLibs"] = neximCompressNativeLibs.toString()
+        // Per-ABI direct-download APKs (`flutter build apk --target-platform
+        // android-arm64 -P neximCompressNativeLibs=true`): drop plugin
+        // libraries for other ABIs too, so a wrong-ABI install is refused
+        // instead of crashing on a missing libflutter.so.
+        val neximTargetPlatform = project.findProperty("target-platform") as String?
+        if (neximCompressNativeLibs && neximTargetPlatform != null) {
+            val abiOf = mapOf(
+                "android-arm" to "armeabi-v7a",
+                "android-arm64" to "arm64-v8a",
+                "android-x64" to "x86_64",
+                "android-x86" to "x86",
+            )
+            ndk {
+                abiFilters.clear()
+                abiFilters.addAll(neximTargetPlatform.split(",").mapNotNull { abiOf[it.trim()] })
+            }
+        }
         applicationId = "com.pakteguh.nexim"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion

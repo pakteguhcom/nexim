@@ -110,20 +110,31 @@ jobs:
           NEXIM_KEY_PASSWORD: ${{ secrets.NEXIM_KEY_PASSWORD }}
         run: |
           args=(--release --flavor community --dart-define=APP_VARIANT=community --dart-define=GM_PSK_URL=$GM_PSK_URL)
-          flutter build apk "${args[@]}"
+          # Direct-download APKs: one per CPU type plus a universal fallback,
+          # with compressed native libraries (see android/app/build.gradle.kts).
+          mkdir -p apks
+          small=(-P neximCompressNativeLibs=true)
+          for abi in arm64-v8a:android-arm64 armeabi-v7a:android-arm; do
+            flutter build apk "${args[@]}" "${small[@]}" --target-platform "${abi#*:}"
+            mv build/app/outputs/flutter-apk/app-community-release.apk "apks/${abi%%:*}.apk"
+          done
+          flutter build apk "${args[@]}" "${small[@]}"
+          mv build/app/outputs/flutter-apk/app-community-release.apk apks/universal.apk
+          # The Play bundle keeps uncompressed libraries; Play splits it per device.
           flutter build appbundle "${args[@]}"
       - name: Verify signature and package
         env:
           V: ${{ needs.meta.outputs.version_clean }}
         run: |
           mkdir -p dist
-          apk=build/app/outputs/flutter-apk/app-community-release.apk
           apksigner="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
-          "$apksigner" verify --print-certs "$apk" | tee dist/signer.txt
-          if grep -qi "CN=Android Debug" dist/signer.txt; then
-            echo "::error::APK is debug-signed"; exit 1
-          fi
-          cp "$apk" "dist/${APP_ID}-${V}-android.apk"
+          for apk in apks/*.apk; do
+            "$apksigner" verify --print-certs "$apk" | tee dist/signer.txt
+            if grep -qi "CN=Android Debug" dist/signer.txt; then
+              echo "::error::$apk is debug-signed"; exit 1
+            fi
+            cp "$apk" "dist/${APP_ID}-${V}-$(basename "$apk")"
+          done
           cp build/app/outputs/bundle/communityRelease/app-community-release.aab "dist/${APP_ID}-${V}-play.aab"
       - uses: actions/upload-artifact@v4
         with:
@@ -220,7 +231,9 @@ jobs:
 
           | File | Platform |
           | --- | --- |
-          | \`*-android.apk\` | Android (direct install) |
+          | \`*-arm64-v8a.apk\` | Android, most phones from 2017 on (pick this one) |
+          | \`*-armeabi-v7a.apk\` | Android, older 32-bit phones |
+          | \`*-universal.apk\` | Android, any device (larger) |
           | \`*-play.aab\` | Android App Bundle for Google Play upload (do not install directly) |
           | \`*.windows-*-setup.exe\` / \`*.zip\` | Windows x64 |
           | \`*.linux-*.tar.gz\` | Linux x64 |
