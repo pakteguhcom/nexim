@@ -2,8 +2,9 @@ name: Nexim release
 
 # Builds Nexim with YOUR signing key and publishes a GitHub Release.
 #
-#   * Push a tag `v<version>` (e.g. v2.9.0+620, matching pubspec.yaml) to
-#     build and publish a release.
+#   * Push a tag `v<version>` (e.g. v1.0.0+1, matching pubspec.yaml) to
+#     build and publish a release. Creating the release (and its new tag)
+#     from the GitHub web UI works too: the files are attached to it.
 #   * Run it manually (Actions → Nexim release → Run workflow) to build
 #     artifacts without publishing.
 #
@@ -200,4 +201,10 @@ jobs:
           | \`*.linux-*.tar.gz\` | Linux x64 |
 
           Nexim is based on the open-source NekokoLPA2 project (MIT) and is not an official NekokoLPA product."
-          gh release create "$GITHUB_REF_NAME" dist/* --title "Nexim $GITHUB_REF_NAME" --notes "$notes"
+          # The release may already exist when it was drafted/published from
+          # the GitHub web UI (which is what created the tag): attach to it.
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* --title "Nexim $GITHUB_REF_NAME" --notes "$notes"
+          fi
