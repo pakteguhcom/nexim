@@ -104,12 +104,12 @@ class DatabaseService {
       path = 'nekokolpa2.db';
     } else {
       // On Windows, use a user-writable directory instead of Program Files:
-      // %LOCALAPPDATA%\NekokoLPA2\databases\.
+      // %LOCALAPPDATA%\Nexim\databases\.
       final localAppData = PlatformX.isWindows
           ? PlatformX.getEnv('LOCALAPPDATA')
           : null;
       if (localAppData != null && localAppData.isNotEmpty) {
-        final dbDir = join(localAppData, 'NekokoLPA2', 'databases');
+        final dbDir = join(localAppData, 'Nexim', 'databases');
         PlatformX.ensureDirectory(dbDir);
         path = join(dbDir, 'nekokolpa2.db');
       } else {

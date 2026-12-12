@@ -1,6 +1,6 @@
-id=nekokolpa2_pvg
-name=NekokoLPA2 Privileged
+id=nexim_privileged
+name=Nexim Privileged
 version=v1.0
 versionCode=1
-author=ieb
-description=Systemless install of NekokoLPA 2 as a privileged app.
+author=pakteguhcom
+description=Systemless install of Nexim as a privileged app.

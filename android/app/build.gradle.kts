@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
@@ -5,8 +7,18 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// Community builds always use the committed public key. Local properties and
-// NLPA_* signing overrides belong to private brand builds, not this recipe.
+// Nexim release signing. The upload/release key is NEVER committed. It is read
+// from android/key.properties (local builds) or from NEXIM_KEYSTORE_* env
+// variables (CI). Without either, release builds fall back to the debug key so
+// `flutter run --release` still works locally; such APKs must not be shipped.
+val neximKeyProps = Properties().apply {
+    val f = rootProject.file("key.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+fun neximSecret(prop: String, env: String): String? =
+    (neximKeyProps.getProperty(prop) ?: System.getenv(env))?.takeIf { it.isNotBlank() }
+val neximStoreFile = neximSecret("storeFile", "NEXIM_KEYSTORE_FILE")
+val neximHasReleaseKey = neximStoreFile != null
 
 android {
     namespace = "ee.nekoko.nlpa2"
@@ -45,11 +57,13 @@ android {
     }
 
     signingConfigs {
-        create("community") {
-            storeFile = file("community.jks")
-            storePassword = "CommunityKey"
-            keyAlias = "communitykey"
-            keyPassword = "CommunityKey"
+        create("nexim") {
+            if (neximHasReleaseKey) {
+                storeFile = file(neximStoreFile!!)
+                storePassword = neximSecret("storePassword", "NEXIM_KEYSTORE_PASSWORD")
+                keyAlias = neximSecret("keyAlias", "NEXIM_KEY_ALIAS")
+                keyPassword = neximSecret("keyPassword", "NEXIM_KEY_PASSWORD")
+            }
         }
     }
 
@@ -58,16 +72,18 @@ android {
     productFlavors {
         create("community") {
             dimension = "version"
-            applicationId = "ee.nekoko.nlpa2.open"
-            manifestPlaceholders["appName"] = "Nexim Community"
-            signingConfig = signingConfigs.getByName("community")
+            applicationId = "com.pakteguh.nexim"
+            manifestPlaceholders["appName"] = "Nexim"
+            signingConfig = if (neximHasReleaseKey) signingConfigs.getByName("nexim")
+                else signingConfigs.getByName("debug")
         }
 
         create("privileged") {
             dimension = "version"
-            applicationId = "ee.nekoko.nlpa2"
-            manifestPlaceholders["appName"] = "Nexim Community Rooted"
-            signingConfig = signingConfigs.getByName("community")
+            applicationId = "com.pakteguh.nexim.rooted"
+            manifestPlaceholders["appName"] = "Nexim Rooted"
+            signingConfig = if (neximHasReleaseKey) signingConfigs.getByName("nexim")
+                else signingConfigs.getByName("debug")
         }
 
     }
@@ -80,7 +96,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "ee.nekoko.nlpa2.open"
+        applicationId = "com.pakteguh.nexim"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
@@ -104,7 +120,7 @@ android {
             }
         }
         debug {
-            signingConfig = signingConfigs.getByName("community")
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 }

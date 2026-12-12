@@ -3,8 +3,8 @@
 
 #define AppName "Nexim"
 #define AppShortName "nlpa2"
-#define AppPublisher "ee.nekoko"
-#define AppURL "https://github.com/iebb/NekokoLPA2"
+#define AppPublisher "pakteguhcom"
+#define AppURL "https://github.com/pakteguhcom/nexim"
 #define AppExeName "nlpa2.exe"
 
 ; Version information - will be updated by build script
@@ -19,7 +19,7 @@
 
 [Setup]
 ; App information
-AppId={{5D6D4A8F-0B1F-4B8B-BD7B-8D7F9C9B5C2A}
+AppId={{6BCDE54D-5ADD-4D92-8C1D-79945BF6BF6F}
 AppName={#AppName}
 AppVersion={#AppVersionFull}
 AppVerName={#AppName} {#AppVersionFull}
@@ -27,14 +27,14 @@ AppPublisher={#AppPublisher}
 AppPublisherURL={#AppURL}
 AppSupportURL={#AppURL}
 AppUpdatesURL={#AppURL}
-DefaultDirName={autopf}\NekokoLPA2
+DefaultDirName={autopf}\Nexim
 DefaultGroupName={#AppName}
 AllowNoIcons=yes
 LicenseFile=
 InfoBeforeFile=
 InfoAfterFile=
 OutputDir=..\build\windows\installer
-OutputBaseFilename=ee.nekoko.nlpa2.windows-{#AppVersion}-{#AppBuildNumber}-setup
+OutputBaseFilename=com.pakteguh.nexim.windows-{#AppVersion}-{#AppBuildNumber}-setup
 SetupIconFile=..\windows\runner\resources\app_icon.ico
 Compression=lzma
 SolidCompression=yes

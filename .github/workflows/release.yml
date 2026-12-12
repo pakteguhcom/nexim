@@ -1,0 +1,203 @@
+name: Nexim release
+
+# Builds Nexim with YOUR signing key and publishes a GitHub Release.
+#
+#   * Push a tag `v<version>` (e.g. v2.9.0+620, matching pubspec.yaml) to
+#     build and publish a release.
+#   * Run it manually (Actions → Nexim release → Run workflow) to build
+#     artifacts without publishing.
+#
+# Required repository secrets for signed Android builds (see docs/RELEASE.md):
+#   NEXIM_KEYSTORE_BASE64   base64 of your upload/release .jks
+#   NEXIM_KEYSTORE_PASSWORD
+#   NEXIM_KEY_ALIAS
+#   NEXIM_KEY_PASSWORD
+# Without them the Android job fails instead of shipping a debug-signed APK.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  APP_ID: com.pakteguh.nexim
+  # Same toolchain the upstream project pins (scripts/reproducible/Dockerfile).
+  FLUTTER_VERSION: 3.47.2
+  RUST_VERSION: 1.99.1
+  ANDROID_NDK: 28.2.13676358
+  GM_PSK_URL: https://key.9esim.com/psk
+
+jobs:
+  meta:
+    name: Read version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      version_clean: ${{ steps.v.outputs.version_clean }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: |
+          version="$(awk '/^version:/ { print $2; exit }' pubspec.yaml)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "version_clean=${version//+/-}" >> "$GITHUB_OUTPUT"
+          if [ "${GITHUB_REF_TYPE}" = tag ] && [ "${GITHUB_REF_NAME}" != "v$version" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match pubspec version v$version"
+            exit 1
+          fi
+
+  android:
+    name: Android (APK + App Bundle)
+    needs: meta
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal
+          rustup default "$RUST_VERSION"
+          rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+      - name: Android NDK
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$ANDROID_NDK" > /dev/null
+      - name: Signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.NEXIM_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::NEXIM_KEYSTORE_BASE64 is not set; refusing to build an unsigned release. See docs/RELEASE.md."
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/nexim.jks"
+          echo "NEXIM_KEYSTORE_FILE=$RUNNER_TEMP/nexim.jks" >> "$GITHUB_ENV"
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter analyze --no-fatal-infos
+      - name: Build
+        env:
+          NEXIM_KEYSTORE_PASSWORD: ${{ secrets.NEXIM_KEYSTORE_PASSWORD }}
+          NEXIM_KEY_ALIAS: ${{ secrets.NEXIM_KEY_ALIAS }}
+          NEXIM_KEY_PASSWORD: ${{ secrets.NEXIM_KEY_PASSWORD }}
+        run: |
+          args=(--release --flavor community --dart-define=APP_VARIANT=community --dart-define=GM_PSK_URL=$GM_PSK_URL)
+          flutter build apk "${args[@]}"
+          flutter build appbundle "${args[@]}"
+      - name: Verify signature and package
+        env:
+          V: ${{ needs.meta.outputs.version_clean }}
+        run: |
+          mkdir -p dist
+          apk=build/app/outputs/flutter-apk/app-community-release.apk
+          apksigner="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
+          "$apksigner" verify --print-certs "$apk" | tee dist/signer.txt
+          if grep -qi "CN=Android Debug" dist/signer.txt; then
+            echo "::error::APK is debug-signed"; exit 1
+          fi
+          cp "$apk" "dist/${APP_ID}-${V}-android.apk"
+          cp build/app/outputs/bundle/communityRelease/app-community-release.aab "dist/${APP_ID}-${V}-play.aab"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: dist/*
+          if-no-files-found: error
+
+  linux:
+    name: Linux (x64)
+    needs: meta
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-3-dev libblkid-dev liblzma-dev libgcrypt20-dev libcurl4-openssl-dev libsecret-1-dev
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter build linux --release --dart-define=APP_VARIANT=std --dart-define=GM_PSK_URL=$GM_PSK_URL
+      - env:
+          V: ${{ needs.meta.outputs.version_clean }}
+        run: |
+          mkdir -p dist
+          tar -czf "dist/${APP_ID}.linux-${V}-x64.tar.gz" -C build/linux/x64/release/bundle .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: dist/*
+          if-no-files-found: error
+
+  windows:
+    name: Windows (x64)
+    needs: meta
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter build windows --release --dart-define=APP_VARIANT=std --dart-define=GM_PSK_URL=${{ env.GM_PSK_URL }}
+      - name: Package
+        shell: pwsh
+        env:
+          APP_VERSION: ${{ needs.meta.outputs.version }}
+          V: ${{ needs.meta.outputs.version_clean }}
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Compress-Archive -Path build\windows\x64\runner\Release\* -DestinationPath "dist\$env:APP_ID.windows-$env:V-x64.zip" -Force
+          $name  = ($env:APP_VERSION -split '\+')[0]
+          $build = ($env:APP_VERSION -split '\+')[1]
+          if (-not $build) { $build = "0" }
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { $iscc = "C:\Program Files\Inno Setup 6\ISCC.exe" }
+          & $iscc /DAppVersion=$name /DAppBuildNumber=$build installer\installer.iss
+          Copy-Item "build\windows\installer\$env:APP_ID.windows-$name-$build-setup.exe" "dist\$env:APP_ID.windows-$env:V-setup.exe"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    if: github.ref_type == 'tag'
+    needs: [meta, android, linux, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.meta.outputs.version }}
+        run: |
+          set -euo pipefail
+          rm -f dist/signer.txt
+          notes="Nexim v$VERSION
+
+          | File | Platform |
+          | --- | --- |
+          | \`*-android.apk\` | Android (direct install) |
+          | \`*-play.aab\` | Android App Bundle for Google Play upload (do not install directly) |
+          | \`*.windows-*-setup.exe\` / \`*.zip\` | Windows x64 |
+          | \`*.linux-*.tar.gz\` | Linux x64 |
+
+          Nexim is based on the open-source NekokoLPA2 project (MIT) and is not an official NekokoLPA product."
+          gh release create "$GITHUB_REF_NAME" dist/* --title "Nexim $GITHUB_REF_NAME" --notes "$notes"

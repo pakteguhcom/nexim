@@ -25,7 +25,14 @@ class UpdateInfo {
 
 class UpdateService {
   static final Logger _log = Logger('UpdateService');
-  static const String _configUrl = 'https://updates.lpa.ee/nlpa2.json';
+  /// Nexim's own update feed (same format as upstream; see
+  /// docs/RELEASE.md). Override per build with
+  /// `--dart-define=UPDATE_FEED_URL=...`.
+  static const String _configUrl = String.fromEnvironment(
+    'UPDATE_FEED_URL',
+    defaultValue:
+        'https://raw.githubusercontent.com/pakteguhcom/nexim/main/updates/nexim.json',
+  );
   static const _certChannel = MethodChannel('ee.nekoko.certificate_plugin');
 
   Future<UpdateInfo?> checkForUpdates() async {

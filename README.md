@@ -28,6 +28,8 @@ Nexim is a cross-platform eSIM management app for working with local eUICCs, ext
 
 See [docs/DESIGN.md](docs/DESIGN.md) for tokens and guidelines.
 
+**Releasing Nexim** (signing keys, CI, Google Play / App Store): see [docs/RELEASE.md](docs/RELEASE.md).
+
 [Get started](#get-started) · [Readers and platforms](#platform-support) · [VoWiFi and IMS](#vowifi-and-ims) · [Build from source](#build-from-source) · [Troubleshooting](#troubleshooting)
 
 Choosing a download: [Android variants and desktop builds](docs/build-variants.md) · [OTBridge versus the rooted app](docs/android-root.md).

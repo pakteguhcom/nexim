@@ -11,7 +11,7 @@
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
-	<string>ee.nekoko.nlpa2</string>
+	<string>com.pakteguh.nexim</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
@@ -74,7 +74,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>ee.nekoko.nlpa2</string>
+			<string>com.pakteguh.nexim</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>lpa</string>

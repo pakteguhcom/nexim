@@ -151,8 +151,8 @@ class AppSettings extends ChangeNotifier {
   String get appName {
     final v = variant;
     if (v == 'esim9') return '9eSIM';
-    if (v == 'community') return 'Nexim Community';
-    if (v == 'community-rooted') return 'Nexim Community Rooted';
+    if (v == 'community') return 'Nexim';
+    if (v == 'community-rooted') return 'Nexim Rooted';
     return 'Nexim';
   }
 

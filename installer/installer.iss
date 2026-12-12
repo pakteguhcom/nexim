@@ -1,10 +1,10 @@
-; Inno Setup Installer Script for NekokoLPA2 (public desktop build).
+; Inno Setup Installer Script for Nexim (public desktop build).
 ; Compiled with Inno Setup Compiler (ISCC.exe).
 
-#define AppName "NekokoLPA 2"
+#define AppName "Nexim"
 #define AppShortName "nlpa2"
-#define AppPublisher "ee.nekoko"
-#define AppURL "https://github.com/iebb/NekokoLPA2"
+#define AppPublisher "pakteguhcom"
+#define AppURL "https://github.com/pakteguhcom/nexim"
 #define AppExeName "nlpa2.exe"
 
 #ifndef AppVersion
@@ -17,7 +17,7 @@
 #define AppVersionFull AppVersion + "." + AppBuildNumber
 
 [Setup]
-AppId={{B0C7D5A1-2E4F-4F4A-9A2B-71F0C2C2A9E1}
+AppId={{6BCDE54D-5ADD-4D92-8C1D-79945BF6BF6F}
 AppName={#AppName}
 AppVersion={#AppVersionFull}
 AppVerName={#AppName} {#AppVersionFull}
@@ -25,11 +25,11 @@ AppPublisher={#AppPublisher}
 AppPublisherURL={#AppURL}
 AppSupportURL={#AppURL}
 AppUpdatesURL={#AppURL}
-DefaultDirName={autopf}\NekokoLPA2
+DefaultDirName={autopf}\Nexim
 DefaultGroupName={#AppName}
 AllowNoIcons=yes
 OutputDir=..\build\windows\installer
-OutputBaseFilename=ee.nekoko.nlpa2.windows-{#AppVersion}-{#AppBuildNumber}-setup
+OutputBaseFilename=com.pakteguh.nexim.windows-{#AppVersion}-{#AppBuildNumber}-setup
 SetupIconFile=..\windows\runner\resources\app_icon.ico
 Compression=lzma
 SolidCompression=yes
@@ -42,7 +42,7 @@ VersionInfoCompany={#AppPublisher}
 VersionInfoDescription={#AppName}
 VersionInfoProductName={#AppName}
 VersionInfoProductVersion={#AppVersionFull}
-VersionInfoCopyright=Copyright (C) ee.nekoko. All rights reserved.
+VersionInfoCopyright=Copyright (C) pakteguhcom. Based on NekokoLPA2 (MIT).
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"

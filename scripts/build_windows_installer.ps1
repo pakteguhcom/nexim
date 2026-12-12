@@ -53,7 +53,7 @@ try {
     
     # Find the output installer
     $outputDir = Join-Path $nlpa2Dir "build\windows\installer"
-    $installerName = "ee.nekoko.nlpa2.windows-${versionName}-${buildNumber}-setup.exe"
+    $installerName = "com.pakteguh.nexim.windows-${versionName}-${buildNumber}-setup.exe"
     $installerPath = Join-Path $outputDir $installerName
     
     if (Test-Path $installerPath) {
