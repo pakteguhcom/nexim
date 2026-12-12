@@ -1,3 +1,4 @@
+import '../config.dart';
 enum RspProxyMode { direct, forward, reverse }
 
 class RspProxyConfig {
@@ -57,7 +58,7 @@ class RspProxyConfig {
       return _appendReversePath(reverseUrlPrefix, host, path);
     }
 
-    if (useDefaultWebProxy) {
+    if (useDefaultWebProxy && kUpstreamServices) {
       return _appendReversePath('https://nlpa-data.nekoko.ee/rsp', host, path);
     }
 

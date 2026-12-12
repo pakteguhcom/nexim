@@ -1,8 +1,30 @@
 # Changelog
 
-All notable changes to NekokoLPA2 will be documented in this file.
+All notable changes to Nexim are documented in this file.
 
 ## [Unreleased]
+
+## [1.0.0+1]
+
+First release of Nexim, an independent redesign based on NekokoLPA2 2.8.2
+(MIT).
+
+### Added
+- New design system and visual identity ("quiet sci-fi" theme, Nexim mark
+  and icons, glass navigation dock, live-profile ring, monospaced EID/ICCID).
+- Own application IDs (`com.pakteguh.nexim`), signing and update feed.
+
+### Changed
+- Services run by the upstream NekokoLPA project are off: Nekoko Cloud
+  statistics, operator-icon fetching, the eSIM.gg ICCID status lookup, the
+  web CORS proxies and links to the upstream shop. Builds can opt back in
+  with `--dart-define=NEXIM_UPSTREAM_SERVICES=true`.
+- The app identifies itself to SM-DP+ servers as `Nexim/...`.
+- Nexim no longer claims `install.lpa.ee` / `esimsetup.lpa.ee` links.
+
+---
+
+# Upstream NekokoLPA2 history
 
 ## [2.8.2+611] - 2026-11-29
 

@@ -1,3 +1,4 @@
+import '../../config.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -587,14 +588,15 @@ class UnsupportedCardState extends StatelessWidget {
       title: l10n.cardUnsupported,
       subtitle: subtitle,
       actions: [
-        OutlinedButton.icon(
-          onPressed: () async {
-            final uri = Uri.parse("https://nekoko.lpa.ee/products");
-            await launchUrl(uri, mode: LaunchMode.externalApplication);
-          },
-          icon: const Icon(Icons.devices_other_outlined, size: 18),
-          label: Text(l10n.supportedDevices),
-        ),
+        if (kUpstreamServices)
+          OutlinedButton.icon(
+            onPressed: () async {
+              final uri = Uri.parse("https://nekoko.lpa.ee/products");
+              await launchUrl(uri, mode: LaunchMode.externalApplication);
+            },
+            icon: const Icon(Icons.devices_other_outlined, size: 18),
+            label: Text(l10n.supportedDevices),
+          ),
         if (!isTelephony)
           OutlinedButton.icon(
             onPressed: onAboutAram,
@@ -636,14 +638,15 @@ class AramFailedState extends StatelessWidget {
       title: l10n.accessDenied,
       subtitle: l10n.accessDeniedSubtitle,
       actions: [
-        OutlinedButton.icon(
-          onPressed: () async {
-            final uri = Uri.parse("https://nekoko.lpa.ee/products");
-            await launchUrl(uri, mode: LaunchMode.externalApplication);
-          },
-          icon: const Icon(Icons.devices_other_outlined, size: 18),
-          label: Text(l10n.supportedDevices),
-        ),
+        if (kUpstreamServices)
+          OutlinedButton.icon(
+            onPressed: () async {
+              final uri = Uri.parse("https://nekoko.lpa.ee/products");
+              await launchUrl(uri, mode: LaunchMode.externalApplication);
+            },
+            icon: const Icon(Icons.devices_other_outlined, size: 18),
+            label: Text(l10n.supportedDevices),
+          ),
         OutlinedButton.icon(
           onPressed: onAboutAram,
           icon: const Icon(Icons.info_outline, size: 18),

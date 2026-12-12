@@ -1,3 +1,4 @@
+import '../../config.dart';
 import 'package:flutter/material.dart';
 import '../../settings/app_settings.dart';
 import '../../theme/app_theme.dart';
@@ -34,7 +35,8 @@ class DisplaySettingsPage extends StatelessWidget {
                     _buildEnableBrowserSwitcher(context),
                     _buildSizeUnitSelector(context),
                     _buildEstimateProfileSizeSwitcher(context),
-                    _buildUseNekokoIconsSwitcher(context),
+                    if (kUpstreamServices)
+                      _buildUseNekokoIconsSwitcher(context),
                     _buildPhoneFormatSelector(context),
                   ],
                 ),

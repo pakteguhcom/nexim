@@ -1,3 +1,4 @@
+import '../config.dart';
 import 'package:flutter/material.dart';
 import '../settings/app_settings.dart';
 import '../plugins/plugin_base.dart';
@@ -336,11 +337,12 @@ class SettingsPage extends StatelessWidget {
                     ],
                   ],
                 ),
-                _buildSection(
-                  context,
-                  title: l10n.analytics,
-                  children: [_buildStatsLink(context, width)],
-                ),
+                if (kUpstreamServices)
+                  _buildSection(
+                    context,
+                    title: l10n.analytics,
+                    children: [_buildStatsLink(context, width)],
+                  ),
                 _buildSection(
                   context,
                   title: l10n.downloadProfile,

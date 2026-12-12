@@ -1,5 +1,6 @@
 import 'package:http/http.dart' as http;
 
+import '../config.dart';
 import '../ts43/errors.dart';
 import 'ts43_entitlement_http.dart';
 
@@ -10,6 +11,8 @@ class _WebTransport implements Ts43Transport {
   final http.Client _client = http.Client();
 
   String _proxied(String url) {
+    // The default CORS proxy is an upstream NekokoLPA server.
+    if (!kUpstreamServices) return url;
     final uri = Uri.parse(url);
     final hostPath =
         '${uri.host}${uri.hasPort ? ':${uri.port}' : ''}${uri.path}';

@@ -14,6 +14,13 @@ const String kSentryDsn = bool.fromEnvironment('ESIM9_BUILD')
     : '';
 const bool kSentryEnabled = kSentryDsn != '';
 
+/// Services run by the upstream NekokoLPA project (Nekoko Cloud statistics,
+/// operator icons, ICCID status lookup, web CORS proxies, product links).
+/// Nexim does not use them unless a build opts in with
+/// `--dart-define=NEXIM_UPSTREAM_SERVICES=true` (only with the upstream
+/// operator's permission).
+const bool kUpstreamServices = bool.fromEnvironment('NEXIM_UPSTREAM_SERVICES');
+
 class AppConfig {
   static const String appName = 'Nexim';
 }

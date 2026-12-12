@@ -159,7 +159,7 @@ class AppSettings extends ChangeNotifier {
   String get userAgent {
     final os = PlatformX.operatingSystem;
     final v = variant.isEmpty ? 'std' : variant;
-    return 'NekokoLPA/$v/$os/$version/$buildNumber NekokoApp';
+    return 'Nexim/$v/$os/$version/$buildNumber';
   }
 
   bool _isOnline = true;
@@ -250,7 +250,7 @@ class AppSettings extends ChangeNotifier {
   bool get forceDeviceDropdown => _forceDeviceDropdown;
 
   bool _enableNekokoStats = true;
-  bool get enableNekokoStats => _enableNekokoStats;
+  bool get enableNekokoStats => kUpstreamServices && _enableNekokoStats;
 
   bool _estimateProfileSize = true;
   bool get estimateProfileSize => _estimateProfileSize;
@@ -379,7 +379,7 @@ class AppSettings extends ChangeNotifier {
   bool get disableRefreshFlags => _disableRefreshFlags;
 
   bool _useNekokoIcons = true;
-  bool get useNekokoIcons => _useNekokoIcons;
+  bool get useNekokoIcons => kUpstreamServices && _useNekokoIcons;
 
   bool _redactEidFirst = false;
   bool get redactEidFirst => _redactEidFirst;

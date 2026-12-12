@@ -30,26 +30,74 @@ Yang sengaja **tidak** diubah (internal, tidak terlihat pengguna):
 
 ## 2. Hal penting sebelum rilis
 
-1. **Akses eSIM internal lewat OMAPI (Android).** Banyak kartu eUICC hanya
-   mengizinkan aplikasi yang sertifikatnya terdaftar di aturan ARA-M kartu
-   (lihat `BRANDING.md` bagian 6). Nexim ditandatangani dengan kunci **Anda**,
-   jadi kartu yang hanya mendaftarkan sertifikat NekokoLPA akan **menolak
-   akses OMAPI** dari Nexim. Pembaca eksternal (Bluetooth, USB/CCID, remote)
-   tidak terpengaruh. Untuk dukungan OMAPI, vendor kartu harus menambahkan
-   SHA-1 sertifikat rilis Nexim ke ARA-M mereka.
-   Jangan pernah menandatangani Nexim dengan kunci "community" NekokoLPA;
-   itu sama saja menyamar sebagai aplikasi mereka.
-2. **Layanan server milik proyek asli** yang masih dipakai kode:
-   `nlpa-data.nekoko.ee` (Nekoko Cloud: statistik & prediksi ukuran profil,
-   proxy web), `api.nekoko.tel` (plugin eSIM.gg), tautan produk
-   `nekoko.lpa.ee/products`, dan ikon operator. Untuk rilis publik,
-   sebaiknya minta izin pemiliknya atau nonaktifkan/ganti layanan tersebut.
+1. **Akses eSIM internal lewat OMAPI (Android)**: lihat bagian 2a.
+2. **Layanan server milik proyek asli dinonaktifkan.** Nekoko Cloud
+   (statistik & prediksi ukuran berbasis server), unduhan ikon operator,
+   pencarian status ICCID eSIM.gg, proxy CORS untuk versi web, dan tautan
+   toko `nekoko.lpa.ee` semuanya mati lewat satu sakelar `kUpstreamServices`
+   di `lib/config.dart`. Menyalakannya kembali
+   (`--dart-define=NEXIM_UPSTREAM_SERVICES=true`) hanya boleh dengan izin
+   pemilik server tersebut. Prediksi ukuran profil tetap bekerja dari data
+   lokal (`data/reference_sizes_simple.json`).
 3. **Merek.** Patuhi `BRANDING.md`: jangan menyebut Nexim sebagai produk
    resmi NekokoLPA. Menyebut "berbasis NekokoLPA2 (MIT)" diperbolehkan dan
-   sudah tercantum di README, `LICENSE` dan rilis.
-4. **Tautan aplikasi** `install.lpa.ee` / `esimsetup.lpa.ee` di manifest
-   Android milik proyek asli; verifikasinya akan gagal untuk Nexim (tautan
-   tidak otomatis membuka Nexim). Skema `lpa:` tetap bekerja.
+   sudah tercantum di README, `LICENSE` dan rilis. Nexim memperkenalkan diri
+   ke server SM-DP+ sebagai `Nexim/...`.
+4. Nexim tidak lagi mengklaim tautan `install.lpa.ee` / `esimsetup.lpa.ee`.
+   Tautan seperti itu yang ditempel atau dipindai di dalam aplikasi tetap
+   dikenali; skema `lpa:` tetap bekerja.
+
+## 2a. Akses eSIM internal (OMAPI) dan ARA-M
+
+Pada Android, aplikasi biasa hanya boleh berbicara dengan chip eSIM/eUICC
+di dalam ponsel bila **sertifikat tanda tangan aplikasinya** tercantum dalam
+aturan **ARA-M** di kartu. Kartu yang dijual "kompatibel NekokoLPA" biasanya
+hanya mendaftarkan sertifikat NekokoLPA (`c47350c7…` dan `d1c0f48b…`).
+Nexim memakai sertifikat Anda, jadi kartu itu menolak Nexim dengan pesan
+*Access denied*. Pembaca eksternal (Bluetooth, USB/CCID, remote) **tidak**
+terpengaruh karena tidak melewati OMAPI.
+
+Cara mengatasinya, dari yang paling disarankan:
+
+1. **Daftarkan sertifikat Nexim ke ARA-M kartu.** Ini satu-satunya jalan
+   untuk pengguna biasa tanpa root.
+   - Ambil SHA-1 sertifikat yang **benar-benar** ada di APK pengguna:
+     - Rilis lewat Google Play (Play App Signing): Play Console → *Test and
+       release → App integrity → App signing key certificate* → SHA-1.
+     - Rilis APK langsung dari GitHub: SHA-1 kunci Anda sendiri
+       (`keytool -list -v -keystore nexim-upload.jks -alias nexim`).
+     - Atau dari aplikasi: halaman **Tentang ARA-M** menampilkan SHA-1
+       sertifikat Nexim yang terpasang, lengkap dengan tombol salin.
+   - Kirim SHA-1 itu ke **vendor/penjual kartu eUICC** (mis. pembuat kartu
+     eSIM isi-ulang) dan minta ditambahkan ke ARA-M produk mereka, sama
+     seperti yang mereka lakukan untuk NekokoLPA (`BRANDING.md` bagian 6).
+     Kartu baru dari vendor itu akan langsung mendukung Nexim; kartu lama
+     hanya bisa diubah bila vendornya menyediakan pembaruan ARA-M.
+   - Bila Anda bekerja sama dengan vendor kartu, cantumkan "kompatibel
+     dengan Nexim" di listing mereka.
+   - Gunakan **satu** kunci yang sama selamanya. Mengganti kunci berarti
+     semua vendor harus menambahkan hash baru.
+2. **Kartu tanpa ARA-M atau dengan aturan "izinkan semua".** Sebagian kartu
+   eUICC tidak membatasi akses; kartu seperti ini langsung bekerja dengan
+   Nexim tanpa langkah tambahan.
+3. **Perangkat ber-root (Magisk/KernelSU):**
+   - Build **Nexim Rooted** (`com.pakteguh.nexim.rooted`) dipasang sebagai
+     *privileged app* lewat modul Magisk (`scripts/package_rooted_android.py`)
+     dan mendapat izin sistem `SECURE_ELEMENT_PRIVILEGED_OPERATION`, sehingga
+     tidak terikat ARA-M.
+   - Atau pasang **OTBridge** (helper kecil di folder `otbridge/`); Nexim
+     otomatis memakainya untuk OMAPI/Telephony bila terpasang.
+4. **Shizuku (SE HAL, eksperimental, tanpa root)**: di sebagian perangkat
+   Nexim bisa memakai Secure Element HAL lewat Shizuku. Aktifkan di
+   pengaturan jenis pembaca; dukungan bergantung pada perangkat.
+5. **Pembaca eksternal**: pembaca Bluetooth atau USB tidak memerlukan ARA-M
+   sama sekali, jadi selalu bisa dijadikan alternatif.
+
+Yang **tidak boleh** dilakukan: menandatangani Nexim dengan kunci
+"community" NekokoLPA (`android/app/community.jks`, kata sandinya publik)
+agar lolos ARA-M. Itu sama dengan menyamar sebagai aplikasi lain:
+melanggar `BRANDING.md`, menipu vendor kartu dan pengguna, dan Google Play
+akan menolak karena kuncinya bukan milik Anda.
 
 ## 3. Membuat kunci tanda tangan (sekali saja)
 
@@ -84,13 +132,13 @@ APK bertanda tangan debug.
 
 ## 5. Merilis versi baru
 
-1. Naikkan `version:` di `pubspec.yaml`, misalnya `2.9.0+620`
+1. Naikkan `version:` di `pubspec.yaml`, misalnya `1.0.1+2`
    (angka setelah `+` harus selalu naik; Google Play menolak angka yang sama).
 2. Tambahkan catatan di `CHANGELOG.md`.
 3. Commit, lalu buat dan push tag yang sama persis:
    ```sh
-   git tag v2.9.0+620
-   git push origin main v2.9.0+620
+   git tag v1.0.1+2
+   git push origin main v1.0.1+2
    ```
 4. Workflow **Nexim release** (`.github/workflows/release.yml`) membangun:
    - `com.pakteguh.nexim-<versi>-android.apk`: instal langsung
@@ -151,6 +199,6 @@ CI di atas tidak membangun iOS/macOS karena memerlukan akun Apple dan Mac.
 - [ ] 4 secret GitHub diisi
 - [ ] Versi di `pubspec.yaml` dinaikkan, tag dibuat
 - [ ] Workflow sukses, APK diuji di perangkat nyata
-- [ ] Keputusan soal layanan server proyek asli (bagian 2.2)
+- [ ] Layanan server proyek asli tetap nonaktif (bagian 2)
 - [ ] Kebijakan privasi online
 - [ ] Listing Play Store / App Store dilengkapi

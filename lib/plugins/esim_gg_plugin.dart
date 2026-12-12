@@ -1,3 +1,4 @@
+import '../config.dart';
 import '../l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'dart:convert';
@@ -52,6 +53,8 @@ class EsimGgPlugin extends ProfilePlugin {
   }
 
   Future<void> _fetchStatusBulk(List<String> iccids) async {
+    // The lookup runs on an upstream NekokoLPA server and receives ICCIDs.
+    if (!kUpstreamServices) return;
     try {
       // Map stripped ICCIDs to original ones
       final idMap = {

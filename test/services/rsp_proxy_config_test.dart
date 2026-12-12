@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nlpa2/services/rsp_proxy_config.dart';
+import 'package:nlpa2/config.dart';
 
 void main() {
   group('RspProxyConfig', () {
@@ -36,7 +37,7 @@ void main() {
       );
     });
 
-    test('uses default web reverse proxy when requested', () {
+    test('ignores the upstream web reverse proxy unless opted in', () {
       final config = RspProxyConfig.direct();
 
       final uri = config.buildRspUri(
@@ -47,7 +48,9 @@ void main() {
 
       expect(
         uri.toString(),
-        'https://nlpa-data.nekoko.ee/rsp/smdp.example.com/gsma/rsp2/es9plus/getBoundProfilePackage',
+        kUpstreamServices
+            ? 'https://nlpa-data.nekoko.ee/rsp/smdp.example.com/gsma/rsp2/es9plus/getBoundProfilePackage'
+            : 'https://smdp.example.com/gsma/rsp2/es9plus/getBoundProfilePackage',
       );
     });
 
