@@ -75,6 +75,9 @@ jobs:
           channel: stable
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
+      # Caches ~/.gradle so builds rarely hit Maven Central (which rate-limits
+      # shared runners with HTTP 429).
+      - uses: gradle/actions/setup-gradle@v4
       - name: Rust toolchain
         run: |
           rustup toolchain install "$RUST_VERSION" --profile minimal
@@ -109,29 +112,38 @@ jobs:
           NEXIM_KEY_ALIAS: ${{ secrets.NEXIM_KEY_ALIAS }}
           NEXIM_KEY_PASSWORD: ${{ secrets.NEXIM_KEY_PASSWORD }}
         run: |
+          # Maven Central sometimes answers 429 Too Many Requests; retry with backoff.
+          retry() {
+            for i in 1 2 3 4; do
+              "$@" && return 0
+              echo "::warning::Attempt $i failed: $*; retrying in $((i * 45))s"
+              sleep $((i * 45))
+            done
+            "$@"
+          }
           args=(--release --flavor community --dart-define=APP_VARIANT=community --dart-define=GM_PSK_URL=$GM_PSK_URL)
           # Direct-download APKs: one per CPU type plus a universal fallback,
           # with compressed native libraries (see android/app/build.gradle.kts).
           mkdir -p apks
           small=(-P neximCompressNativeLibs=true)
           for abi in arm64-v8a:android-arm64 armeabi-v7a:android-arm; do
-            flutter build apk "${args[@]}" "${small[@]}" --target-platform "${abi#*:}"
+            retry flutter build apk "${args[@]}" "${small[@]}" --target-platform "${abi#*:}"
             mv build/app/outputs/flutter-apk/app-community-release.apk "apks/${abi%%:*}.apk"
           done
-          flutter build apk "${args[@]}" "${small[@]}"
+          retry flutter build apk "${args[@]}" "${small[@]}"
           mv build/app/outputs/flutter-apk/app-community-release.apk apks/universal.apk
           # eXim: compat build signed with NekokoLPA2's public Community key,
           # for cards whose ARA-M only allows NekokoLPA (c47350c7...).
           mkdir -p apks-exim
           exim=(--release --flavor compat --dart-define=APP_VARIANT=community --dart-define=NEXIM_APP_NAME=eXim --dart-define=GM_PSK_URL=$GM_PSK_URL "${small[@]}")
           for abi in arm64-v8a:android-arm64 armeabi-v7a:android-arm; do
-            flutter build apk "${exim[@]}" --target-platform "${abi#*:}"
+            retry flutter build apk "${exim[@]}" --target-platform "${abi#*:}"
             mv build/app/outputs/flutter-apk/app-compat-release.apk "apks-exim/${abi%%:*}.apk"
           done
-          flutter build apk "${exim[@]}"
+          retry flutter build apk "${exim[@]}"
           mv build/app/outputs/flutter-apk/app-compat-release.apk apks-exim/universal.apk
           # The Play bundle keeps uncompressed libraries; Play splits it per device.
-          flutter build appbundle "${args[@]}"
+          retry flutter build appbundle "${args[@]}"
       - name: Verify signature and package
         env:
           V: ${{ needs.meta.outputs.version_clean }}
