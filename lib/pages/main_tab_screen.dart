@@ -144,7 +144,7 @@ class _MainTabScreenState extends State<MainTabScreen> {
     final theme = Theme.of(context);
     final isStock = AppSettings().themeType == AppThemeType.stock;
     final bar = SizedBox(
-      height: 60,
+      height: 64,
       child: Row(
         children: [
           for (var i = 0; i < entries.length; i++)
@@ -228,11 +228,17 @@ class _MainTabScreenState extends State<MainTabScreen> {
                     : (isActive ? null : Colors.transparent),
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: Icon(
-                isActive ? entry.activeIcon : entry.icon,
-                color: color,
-                size: 22,
-              ),
+              child: isActive && !isStock
+                  ? ShaderMask(
+                      blendMode: BlendMode.srcIn,
+                      shaderCallback: NeximGradients.signal.createShader,
+                      child: Icon(entry.activeIcon, size: 22),
+                    )
+                  : Icon(
+                      isActive ? entry.activeIcon : entry.icon,
+                      color: color,
+                      size: 22,
+                    ),
             ),
             const SizedBox(height: 3),
             Padding(
@@ -249,6 +255,23 @@ class _MainTabScreenState extends State<MainTabScreen> {
                 ),
               ),
             ),
+            if (!isStock)
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 260),
+                margin: const EdgeInsets.only(top: 3),
+                width: isActive ? 16 : 0,
+                height: 3,
+                decoration: BoxDecoration(
+                  gradient: NeximGradients.signalHorizontal,
+                  borderRadius: BorderRadius.circular(2),
+                  boxShadow: [
+                    BoxShadow(
+                      color: NeximColors.cyan.withValues(alpha: 0.6),
+                      blurRadius: 6,
+                    ),
+                  ],
+                ),
+              ),
           ],
         ),
       ),

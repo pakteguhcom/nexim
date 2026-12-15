@@ -157,24 +157,44 @@ class ProfileCard extends StatelessWidget {
                                         ],
                                       ),
                                       const SizedBox(height: 1),
-                                      Text(
-                                        IccidFormatter.forDisplay(displayIccid),
-                                        style:
-                                            (isStock
-                                                    ? const TextStyle()
-                                                    : AppTheme.mono())
-                                                .copyWith(
-                                                  fontSize: isStock ? 11 : 10.5,
-                                                  letterSpacing: isStock
-                                                      ? null
-                                                      : 0.2,
-                                                  color: theme
-                                                      .colorScheme
-                                                      .onSurface
-                                                      .withValues(alpha: 0.5),
-                                                ),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
+                                      Row(
+                                        children: [
+                                          Flexible(
+                                            child: Text(
+                                              IccidFormatter.forDisplay(
+                                                displayIccid,
+                                              ),
+                                              style:
+                                                  (isStock
+                                                          ? const TextStyle()
+                                                          : AppTheme.mono())
+                                                      .copyWith(
+                                                        fontSize: isStock
+                                                            ? 11
+                                                            : 10.5,
+                                                        letterSpacing: isStock
+                                                            ? null
+                                                            : 0.2,
+                                                        color: theme
+                                                            .colorScheme
+                                                            .onSurface
+                                                            .withValues(
+                                                              alpha: 0.5,
+                                                            ),
+                                                      ),
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
+                                          ),
+                                          if (showSignalRing) ...[
+                                            const SizedBox(width: 6),
+                                            _LivePill(
+                                              label: AppLocalizations.of(
+                                                context,
+                                              )!.enabled,
+                                            ),
+                                          ],
+                                        ],
                                       ),
                                       if (operatorSummary != null &&
                                           operatorSummary.isNotEmpty) ...[
@@ -1075,6 +1095,54 @@ class ProfileSizeBadge extends StatelessWidget {
               fontWeight: FontWeight.w500,
               fontStyle: FontStyle.italic,
               color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.8),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// "Enabled" capsule with a glowing dot, shown on the live profile.
+class _LivePill extends StatelessWidget {
+  const _LivePill({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    const c = NeximColors.success;
+    final fg = isDark ? c : const Color(0xFF047857);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(5, 1.5, 7, 1.5),
+      decoration: BoxDecoration(
+        color: c.withValues(alpha: isDark ? 0.14 : 0.12),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: c.withValues(alpha: 0.35), width: 0.6),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 6,
+            height: 6,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: c,
+              boxShadow: [
+                BoxShadow(color: c.withValues(alpha: 0.8), blurRadius: 6),
+              ],
+            ),
+          ),
+          const SizedBox(width: 4),
+          Text(
+            label.toUpperCase(),
+            style: TextStyle(
+              fontSize: 8.5,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.9,
+              color: fg,
             ),
           ),
         ],

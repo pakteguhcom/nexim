@@ -6,6 +6,8 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import '../../settings/app_settings.dart';
 import '../../plugins/plugin_manager.dart';
 import '../../theme/adaptive_layout.dart';
+import '../../theme/app_theme.dart';
+import '../common/nexim_ui.dart';
 
 class ProfileListSection extends StatefulWidget {
   final List<EuiccProfile> profiles;
@@ -222,6 +224,33 @@ class _ProfileListSectionState extends State<ProfileListSection> {
         ),
         slivers: [
           _buildHeaders(),
+          if (AppSettings().themeType != AppThemeType.stock &&
+              widget.profiles.isNotEmpty)
+            SliverPadding(
+              padding: EdgeInsets.only(
+                left: widget.padding + inset.left + 4,
+                right: widget.padding + inset.right + 4,
+                top: widget.paddingV + 4,
+              ),
+              sliver: SliverToBoxAdapter(
+                child: NeximSectionLabel(
+                  l10n.profilesTitle,
+                  trailing: Text(
+                    '${widget.profiles.where((p) => p.enabled).length}'
+                    ' / ${widget.profiles.length}',
+                    style: AppTheme.mono(
+                      TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: theme.colorScheme.onSurface.withValues(
+                          alpha: 0.5,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
           SliverPadding(
             padding: EdgeInsets.only(
               left: widget.padding + inset.left,

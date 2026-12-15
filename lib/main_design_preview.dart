@@ -19,7 +19,8 @@ import 'models/euicc_profile.dart';
 import 'theme/app_theme.dart';
 import 'widgets/profile_card.dart';
 import 'widgets/profiles_screen/action_button.dart';
-import 'widgets/profiles_screen/eid_container.dart';
+import 'widgets/common/nexim_ui.dart';
+import 'widgets/profiles_screen/euicc_hero_card.dart';
 import 'widgets/profiles_screen/state_messages.dart';
 
 void main() => runApp(const _PreviewApp());
@@ -270,66 +271,52 @@ class _ProfilesScreen extends StatelessWidget {
               child: Column(
                 children: [
                   const _ReaderPill(),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: EidContainer(
-                          eid: '89049032007008882600123456789012',
-                          showFullEid: false,
-                          onToggleEidVisibility: () {},
-                          onContextMenu: (_) {},
+                  const SizedBox(height: 10),
+                  EuiccHeroCard(
+                    eid: '89049032007008882600123456789012',
+                    showFullEid: false,
+                    onToggleEidVisibility: () {},
+                    onContextMenu: (_) {},
+                    profileCount: profiles.length,
+                    activeCount: 1,
+                    actions: Row(
+                      children: [
+                        ActionButton(
+                          icon: Icons.notifications_outlined,
+                          label: 'Notifications',
+                          badgeCount: 3,
+                          onPressed: () {},
                         ),
-                      ),
-                      const SizedBox(width: 6),
-                      ActionButton(
-                        icon: Icons.notifications_outlined,
-                        label: 'Notifications',
-                        badgeCount: 3,
-                        onPressed: () {},
-                      ),
-                      const SizedBox(width: 6),
-                      ActionButton(
-                        icon: Icons.add_rounded,
-                        label: 'Download',
-                        isPrimary: true,
-                        onPressed: () {},
-                      ),
-                    ],
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: SizedBox(
+                            height: 52,
+                            child: FilledButton.icon(
+                              clipBehavior: Clip.antiAlias,
+                              onPressed: () {},
+                              style: FilledButton.styleFrom(
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                              ),
+                              icon: const Icon(Icons.add_rounded, size: 22),
+                              label: const Text(
+                                'Download Profile',
+                                style: TextStyle(fontWeight: FontWeight.w700),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 14),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Row(
-                children: [
-                  Text(
-                    'PROFILES',
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1.6,
-                      color: theme.colorScheme.onSurface.withValues(
-                        alpha: 0.5,
-                      ),
-                    ),
-                  ),
-                  const Spacer(),
-                  Text(
-                    '4 · 1 active',
-                    style: AppTheme.mono(
-                      TextStyle(
-                        fontSize: 11,
-                        color: theme.colorScheme.onSurface.withValues(
-                          alpha: 0.5,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+            const SizedBox(height: 16),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20),
+              child: NeximSectionLabel('Profiles'),
             ),
             const SizedBox(height: 8),
             Expanded(
@@ -409,7 +396,13 @@ class _Dock extends StatelessWidget {
                     : null,
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: Icon(icon, color: color, size: 22),
+              child: active
+                  ? ShaderMask(
+                      blendMode: BlendMode.srcIn,
+                      shaderCallback: NeximGradients.signal.createShader,
+                      child: Icon(icon, size: 22),
+                    )
+                  : Icon(icon, color: color, size: 22),
             ),
             const SizedBox(height: 3),
             Text(
@@ -418,6 +411,21 @@ class _Dock extends StatelessWidget {
                 color: color,
                 fontSize: 11,
                 fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+              ),
+            ),
+            Container(
+              margin: const EdgeInsets.only(top: 3),
+              width: active ? 16 : 0,
+              height: 3,
+              decoration: BoxDecoration(
+                gradient: NeximGradients.signalHorizontal,
+                borderRadius: BorderRadius.circular(2),
+                boxShadow: [
+                  BoxShadow(
+                    color: NeximColors.cyan.withValues(alpha: 0.6),
+                    blurRadius: 6,
+                  ),
+                ],
               ),
             ),
           ],
@@ -430,7 +438,7 @@ class _Dock extends StatelessWidget {
       child: GlassPanel(
         padding: const EdgeInsets.symmetric(horizontal: 6),
         child: SizedBox(
-          height: 60,
+          height: 64,
           child: Row(
             children: [
               item(Icons.sim_card, 'Manage', true),

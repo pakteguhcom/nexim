@@ -5542,6 +5542,8 @@ class _ProfilesScreenState extends State<ProfilesScreen>
                             actionContext,
                           ),
                     onRefreshNotifications: _loadPendingNotificationCount,
+                    profileCount: _profiles?.length,
+                    activeCount: _profiles?.where((p) => p.enabled).length,
                   ),
 
                   // Search and Sort Row

@@ -630,13 +630,30 @@ class AppTheme {
     // tinted fill and a soft signal glow. The gradient ring itself is painted
     // by the card (see ProfileCard) so it can follow the clip.
     final isDark = theme.brightness == Brightness.dark;
+    final base = isDark ? NeximColors.voidRaised : NeximColors.lightSurface;
     return BoxDecoration(
-      color: enabled
-          ? Color.alphaBlend(
-              theme.colorScheme.primary.withValues(alpha: isDark ? 0.10 : 0.06),
-              isDark ? NeximColors.voidRaised : NeximColors.lightSurface,
-            )
-          : (isDark ? NeximColors.voidRaised : NeximColors.lightSurface),
+      gradient: LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: enabled
+            ? [
+                Color.alphaBlend(
+                  NeximColors.cyan.withValues(alpha: isDark ? 0.14 : 0.08),
+                  base,
+                ),
+                Color.alphaBlend(
+                  NeximColors.azure.withValues(alpha: isDark ? 0.10 : 0.05),
+                  base,
+                ),
+                Color.alphaBlend(
+                  NeximColors.violet.withValues(alpha: isDark ? 0.16 : 0.08),
+                  base,
+                ),
+              ]
+            : isDark
+            ? const [Color(0xFF151E3C), NeximColors.voidRaised, Color(0xFF0E142B)]
+            : const [Colors.white, Colors.white, Color(0xFFF8FAFF)],
+      ),
       borderRadius: BorderRadius.circular(NeximRadii.lg),
       border: Border.all(
         color: enabled

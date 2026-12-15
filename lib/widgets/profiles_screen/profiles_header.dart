@@ -6,6 +6,8 @@ import 'reader_tabs.dart';
 import 'reader_dropdown.dart';
 import 'action_button.dart';
 import 'eid_container.dart';
+import 'euicc_hero_card.dart';
+import '../../settings/app_settings.dart';
 import 'switch_mode_button.dart';
 import '../../services/notification_service.dart';
 import '../../theme/adaptive_layout.dart';
@@ -41,6 +43,10 @@ class ProfilesHeader extends StatefulWidget {
   final VoidCallback? onSwitchMode;
   final bool isLocked;
 
+  /// Shown on the eUICC hero card (narrow Nexim layout).
+  final int? profileCount;
+  final int? activeCount;
+
   const ProfilesHeader({
     super.key,
     required this.isWide,
@@ -72,6 +78,8 @@ class ProfilesHeader extends StatefulWidget {
     this.currentMode,
     this.alternativeMode,
     this.isLocked = false,
+    this.profileCount,
+    this.activeCount,
   });
 
   @override
@@ -103,8 +111,24 @@ class _ProfilesHeaderState extends State<ProfilesHeader> {
           else
             _buildFirstRow(context),
 
+          // Nexim, narrow layout: the eUICC hero card carries the EID,
+          // vitals and actions.
+          if (_useHero(context)) ...[
+            const SizedBox(height: 10),
+            EuiccHeroCard(
+              eid: widget.eid!,
+              extCardResource: widget.info2?.extCardResource,
+              profileCount: widget.profileCount,
+              activeCount: widget.activeCount,
+              showFullEid: widget.showFullEid,
+              onToggleEidVisibility: widget.onToggleEidVisibility,
+              onContextMenu: widget.onEidContextMenu,
+              actions: _buildHeroActions(context),
+            ),
+            const SizedBox(height: 6),
+          ]
           // On Narrow Layout: EID and Buttons move to a second row
-          if (!widget.isWide &&
+          else if (!widget.isWide &&
               (widget.eid != null ||
                   widget.status != null ||
                   widget.onSwitchMode != null ||
@@ -196,6 +220,96 @@ class _ProfilesHeaderState extends State<ProfilesHeader> {
         SizedBox(width: fold.gap),
         SizedBox(width: fold.trailing, child: isRtl ? readerPane : infoPane),
       ],
+    );
+  }
+
+  bool _useHero(BuildContext context) =>
+      !widget.isWide &&
+      widget.eid != null &&
+      AppSettings().themeType != AppThemeType.stock &&
+      MediaQuery.sizeOf(context).width >= 340;
+
+  /// Actions on the hero card: the secondary ones as square buttons and
+  /// "Download profile" as a full, labelled call to action.
+  Widget _buildHeroActions(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final downloadEnabled = widget.selectedReader != null && !widget.isLocked;
+    return Row(
+      children: [
+        if (widget.onSwitchMode != null &&
+            widget.currentMode != null &&
+            widget.alternativeMode != null) ...[
+          SwitchModeButton(
+            topLabel: widget.currentMode!,
+            bottomLabel: widget.alternativeMode!,
+            onPressed: widget.isLocked ? null : widget.onSwitchMode,
+          ),
+          const SizedBox(width: 8),
+        ],
+        if (widget.onNotifications != null) ...[
+          _buildNotificationsButton(context),
+          const SizedBox(width: 8),
+        ],
+        ..._interleave(widget.extraActions, const SizedBox(width: 8)),
+        if (widget.extraActions.isNotEmpty) const SizedBox(width: 8),
+        if (widget.onDownload != null)
+          Expanded(
+            child: SizedBox(
+              height: 52,
+              child: FilledButton.icon(
+                clipBehavior: Clip.antiAlias,
+                key: widget.downloadButtonKey2,
+                onPressed: downloadEnabled ? widget.onDownload : null,
+                onLongPress: downloadEnabled && widget.onBatchDownload != null
+                    ? () => widget.onBatchDownload!(widget.downloadButtonKey2)
+                    : null,
+                style: FilledButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                ),
+                icon: const Icon(Icons.add_rounded, size: 22),
+                label: Text(
+                  l10n.downloadProfile,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.2,
+                  ),
+                ),
+              ),
+            ),
+          )
+        else
+          const Spacer(),
+      ],
+    );
+  }
+
+  Widget _buildNotificationsButton(BuildContext context) {
+    return ValueListenableBuilder<int>(
+      valueListenable: NotificationService().pendingCount,
+      builder: (context, badgeCount, _) {
+        return ValueListenableBuilder<bool>(
+          valueListenable: NotificationService().isProcessing,
+          builder: (context, isProcessing, _) {
+            return ValueListenableBuilder<bool>(
+              valueListenable: NotificationService().isFetching,
+              builder: (context, isFetching, _) {
+                return ActionButton(
+                  icon: Icons.notifications_outlined,
+                  badgeCount: badgeCount,
+                  onPressed: widget.onNotifications,
+                  label: AppLocalizations.of(context)!.notifications,
+                  isLoading: isProcessing || isFetching,
+                );
+              },
+            );
+          },
+        );
+      },
     );
   }
 
