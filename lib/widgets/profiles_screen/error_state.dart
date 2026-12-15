@@ -113,7 +113,7 @@ class ErrorState extends StatelessWidget {
       title: title,
       subtitle: subtitle,
       actions: [
-        ElevatedButton.icon(
+        ElevatedButton.icon(clipBehavior: Clip.antiAlias, 
           onPressed: onRetry,
           icon: const Icon(Icons.refresh),
           label: Text(l10n.retry),

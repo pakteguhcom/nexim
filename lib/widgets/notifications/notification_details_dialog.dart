@@ -130,9 +130,10 @@ class NotificationDetailsDialog extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: ElevatedButton(
+                  child: ElevatedButton(clipBehavior: Clip.antiAlias, 
                     onPressed: () => Navigator.pop(context),
                     style: ElevatedButton.styleFrom(
+                      backgroundBuilder: NeximButtons.plainBackground,
                       backgroundColor: AppTheme.surfaceSubtle(context),
                       foregroundColor: AppTheme.onSurfaceSubtle(context),
                       elevation: 0,

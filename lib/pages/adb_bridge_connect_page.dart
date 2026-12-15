@@ -146,7 +146,7 @@ class _AdbBridgeConnectPageState extends State<AdbBridgeConnectPage> {
               label: Text(l10n.adbBridgeDisconnect),
             )
           else
-            FilledButton.icon(
+            FilledButton.icon(clipBehavior: Clip.antiAlias, 
               onPressed: _startWindow,
               icon: const Icon(Icons.play_arrow),
               label: Text(

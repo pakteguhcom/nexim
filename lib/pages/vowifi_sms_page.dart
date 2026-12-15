@@ -973,7 +973,7 @@ class _VowifiSmsPageState extends State<VowifiSmsPage> {
               ),
               SizedBox(
                 height: 54, // Match TextField height with label + isDense
-                child: FilledButton(
+                child: FilledButton(clipBehavior: Clip.antiAlias, 
                   onPressed: session == null || _service.busy
                       ? null
                       : _sendMessage,

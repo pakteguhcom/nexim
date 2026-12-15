@@ -65,8 +65,11 @@ class PremiumDialogs {
                         style: TextButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 16),
                           backgroundColor: isDestructive
-                              ? Colors.red[400]
-                              : theme.primaryColor,
+                              ? theme.colorScheme.error
+                              : theme.colorScheme.primary,
+                          backgroundBuilder: isDestructive
+                              ? null
+                              : NeximButtons.gradientBackground,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
                           ),

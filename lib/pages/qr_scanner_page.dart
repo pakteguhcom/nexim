@@ -122,7 +122,7 @@ class _QrScannerPageState extends State<QrScannerPage> {
             left: 20,
             right: 20,
             child: Center(
-              child: FilledButton.icon(
+              child: FilledButton.icon(clipBehavior: Clip.antiAlias, 
                 onPressed: () async {
                   final result = await FilePicker.platform.pickFiles(
                     type: FileType.image,

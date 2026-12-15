@@ -1,3 +1,4 @@
+import '../../widgets/common/nexim_ui.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart'
@@ -203,63 +204,9 @@ class _TagsAndRemindersPageState extends State<TagsAndRemindersPage> {
     required String title,
     required List<Widget> children,
   }) {
-    final theme = Theme.of(context);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(left: 8, bottom: 12),
-          child: Text(
-            title.toUpperCase(),
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w900,
-              color: theme.colorScheme.primary,
-              letterSpacing: 2.0,
-            ),
-          ),
-        ),
-        Container(
-          decoration: BoxDecoration(
-            color: theme.colorScheme.surface,
-            borderRadius: BorderRadius.circular(24),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(
-                  alpha: theme.brightness == Brightness.dark ? 0.3 : 0.04,
-                ),
-                blurRadius: 20,
-                offset: const Offset(0, 8),
-              ),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(24),
-            child: Column(
-              children: [
-                for (int i = 0; i < children.length; i++) ...[
-                  RepaintBoundary(child: children[i]),
-                  if (i < children.length - 1) _buildDivider(context),
-                ],
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
+    return NeximSection(title: title, children: children);
   }
 
-  Widget _buildDivider(BuildContext context) {
-    final theme = Theme.of(context);
-    return Divider(
-      height: 1,
-      indent: 72,
-      color: theme.dividerColor.withValues(
-        alpha: theme.brightness == Brightness.dark ? 0.1 : 0.05,
-      ),
-    );
-  }
 
   Widget _buildResponsiveTile(
     BuildContext context, {
@@ -330,17 +277,9 @@ class _TagsAndRemindersPageState extends State<TagsAndRemindersPage> {
     final l10n = AppLocalizations.of(context)!;
     return _buildResponsiveTile(
       context,
-      icon: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.blue.withValues(alpha: 0.1),
-          shape: BoxShape.circle,
-        ),
-        child: const Icon(
-          Icons.label_outline_rounded,
-          size: 20,
-          color: Colors.blue,
-        ),
+      icon: const NeximIconBadge(
+        Icons.label_outline_rounded,
+        tone: NeximTone.azure,
       ),
       title: l10n.tagManager,
       subtitle: "View and search profile tags",
@@ -360,14 +299,7 @@ class _TagsAndRemindersPageState extends State<TagsAndRemindersPage> {
     final l10n = AppLocalizations.of(context)!;
     return _buildResponsiveTile(
       context,
-      icon: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.teal.withValues(alpha: 0.1),
-          shape: BoxShape.circle,
-        ),
-        child: const Icon(Icons.timer_outlined, size: 20, color: Colors.teal),
-      ),
+      icon: const NeximIconBadge(Icons.timer_outlined, tone: NeximTone.cyan),
       title: l10n.tagReminders,
       subtitle: l10n.tagRemindersSubtitle,
       child: _buildCustomSwitch(
@@ -432,17 +364,9 @@ class _TagsAndRemindersPageState extends State<TagsAndRemindersPage> {
 
     return _buildResponsiveTile(
       context,
-      icon: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.indigo.withValues(alpha: 0.1),
-          shape: BoxShape.circle,
-        ),
-        child: const Icon(
-          Icons.science_outlined,
-          size: 20,
-          color: Colors.indigo,
-        ),
+      icon: const NeximIconBadge(
+        Icons.science_outlined,
+        tone: NeximTone.violet,
       ),
       title: l10n.testNotification,
       subtitle: _countdownSeconds > 0
@@ -472,14 +396,7 @@ class _TagsAndRemindersPageState extends State<TagsAndRemindersPage> {
     final l10n = AppLocalizations.of(context)!;
     return _buildResponsiveTile(
       context,
-      icon: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.teal.withValues(alpha: 0.1),
-          shape: BoxShape.circle,
-        ),
-        child: const Icon(Icons.list_alt_rounded, size: 20, color: Colors.teal),
-      ),
+      icon: const NeximIconBadge(Icons.list_alt_rounded, tone: NeximTone.cyan),
       title: l10n.viewScheduledReminders,
       subtitle: l10n.viewScheduledRemindersSubtitle,
       child: Icon(

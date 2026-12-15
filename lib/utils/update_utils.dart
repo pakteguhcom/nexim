@@ -69,7 +69,7 @@ Future<void> showUpdateDialog(BuildContext context, UpdateInfo update) async {
           onPressed: () => Navigator.pop(context),
           child: Text(l10n.later),
         ),
-        ElevatedButton(
+        ElevatedButton(clipBehavior: Clip.antiAlias, 
           onPressed: () async {
             final targetUrl = update.downloadUrl ?? update.url;
             if (targetUrl.isNotEmpty) {

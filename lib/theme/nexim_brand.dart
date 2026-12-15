@@ -343,3 +343,62 @@ class GlassPanel extends StatelessWidget {
     );
   }
 }
+
+/// Background builders for Material buttons. The Nexim theme paints filled and
+/// elevated buttons with the deep signal gradient; a button with its own
+/// colour (destructive, neutral, tonal) opts out with [plainBackground].
+class NeximButtons {
+  NeximButtons._();
+
+  /// Deep enough for white labels to stay legible end to end.
+  static const LinearGradient deepSignal = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF0891B2), Color(0xFF2563EB), Color(0xFF7C3AED)],
+    stops: [0.0, 0.55, 1.0],
+  );
+
+  static Widget gradientBackground(
+    BuildContext context,
+    Set<WidgetState> states,
+    Widget? child,
+  ) {
+    if (states.contains(WidgetState.disabled)) {
+      return child ?? const SizedBox.shrink();
+    }
+    // Buttons using this builder must pass clipBehavior: Clip.antiAlias;
+    // a theme-level builder does not switch clipping on by itself.
+    // The gradient sits above the ink layer, so press/hover feedback is
+    // carried by the gradient itself.
+    final pressed = states.contains(WidgetState.pressed);
+    final lifted =
+        states.contains(WidgetState.hovered) ||
+        states.contains(WidgetState.focused);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: pressed ? _pressed : (lifted ? _lifted : deepSignal),
+      ),
+      child: child,
+    );
+  }
+
+  static const LinearGradient _pressed = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF0E7490), Color(0xFF1D4ED8), Color(0xFF6D28D9)],
+    stops: [0.0, 0.55, 1.0],
+  );
+
+  static const LinearGradient _lifted = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF06A3C4), Color(0xFF3B74F0), Color(0xFF8B4CF0)],
+    stops: [0.0, 0.55, 1.0],
+  );
+
+  static Widget plainBackground(
+    BuildContext context,
+    Set<WidgetState> states,
+    Widget? child,
+  ) => child ?? const SizedBox.shrink();
+}

@@ -1,3 +1,4 @@
+import '../widgets/common/nexim_ui.dart';
 import 'package:flutter/material.dart';
 import '../services/profile_metadata_service.dart';
 import '../utils/profile_redaction.dart';
@@ -268,7 +269,7 @@ class _ProfileTagManagerPageState extends State<ProfileTagManagerPage> {
             const SizedBox(height: 16),
             SizedBox(
               width: double.infinity,
-              child: FilledButton.icon(
+              child: FilledButton.icon(clipBehavior: Clip.antiAlias, 
                 onPressed: _pickDateTag,
                 icon: const Icon(Icons.calendar_today_outlined, size: 18),
                 label: Text(AppLocalizations.of(context)!.addDateExpiryTag),
@@ -287,18 +288,7 @@ class _ProfileTagManagerPageState extends State<ProfileTagManagerPage> {
   }
 
   Widget _buildSectionHeader(String title) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Text(
-        title.toUpperCase(),
-        style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.bold,
-          letterSpacing: 1.2,
-          color: AppTheme.onSurfaceVerySubtle(context),
-        ),
-      ),
-    );
+    return NeximSectionLabel(title);
   }
 
   Widget _buildTagChip(ProfileTag tag) {

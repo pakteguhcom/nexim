@@ -277,16 +277,13 @@ class EuiccInfoDialog {
                     const SizedBox(height: 24),
                     SizedBox(
                       width: double.infinity,
-                      child: TextButton(
+                      child: FilledButton(clipBehavior: Clip.antiAlias, 
                         onPressed: () => Navigator.pop(context),
-                        style: TextButton.styleFrom(
+                        style: FilledButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 14),
-                          backgroundColor: theme.colorScheme.primary,
-                          foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14),
                           ),
-                          elevation: 0,
                         ),
                         child: Text(
                           l10n.done,

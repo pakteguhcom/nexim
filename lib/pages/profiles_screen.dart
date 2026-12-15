@@ -3628,7 +3628,7 @@ class _ProfilesScreenState extends State<ProfilesScreen>
               ),
             )
           else
-            FilledButton(
+            FilledButton(clipBehavior: Clip.antiAlias, 
               onPressed: hasLpa
                   ? _handleDeepLinkDownload
                   : _handlePendingSigning,
@@ -5092,7 +5092,7 @@ class _ProfilesScreenState extends State<ProfilesScreen>
             onPressed: () => Navigator.pop(context, null),
             child: Text(AppLocalizations.of(context)!.cancel),
           ),
-          ElevatedButton(
+          ElevatedButton(clipBehavior: Clip.antiAlias, 
             onPressed: () => Navigator.pop(context, password),
             child: Text(AppLocalizations.of(context)!.connect),
           ),

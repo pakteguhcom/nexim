@@ -72,7 +72,7 @@ class VowifiPlugin extends ProfilePlugin {
             onPressed: () => Navigator.pop(dialogContext, false),
             child: Text(l10n.cancel),
           ),
-          FilledButton(
+          FilledButton(clipBehavior: Clip.antiAlias, 
             onPressed: () => Navigator.pop(dialogContext, true),
             child: Text(l10n.enable),
           ),

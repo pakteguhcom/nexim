@@ -562,7 +562,7 @@ class _RemoteSettingsPageState extends State<RemoteSettingsPage> {
                     const SizedBox(height: 16),
                     SizedBox(
                       width: double.infinity,
-                      child: FilledButton.icon(
+                      child: FilledButton.icon(clipBehavior: Clip.antiAlias, 
                         onPressed: () => launchUrl(
                           Uri.parse(
                             'https://github.com/iebb/remocard/releases',

@@ -257,7 +257,8 @@ class AppTheme {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: primary,
-          foregroundColor: colorScheme.onPrimary,
+          foregroundColor: Colors.white,
+          backgroundBuilder: NeximButtons.gradientBackground,
           padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
           elevation: 0,
           shadowColor: Colors.transparent,
@@ -275,7 +276,8 @@ class AppTheme {
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           backgroundColor: primary,
-          foregroundColor: colorScheme.onPrimary,
+          foregroundColor: Colors.white,
+          backgroundBuilder: NeximButtons.gradientBackground,
           padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(NeximRadii.md),
@@ -358,6 +360,9 @@ class AppTheme {
       ),
 
       dialogTheme: DialogThemeData(
+        barrierColor: isDark
+            ? const Color(0xC403050B)
+            : const Color(0x7304081A),
         backgroundColor: raised,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
@@ -456,6 +461,105 @@ class AppTheme {
             ),
           ),
         ),
+      ),
+
+      // Forward-fading page transitions everywhere, so screens glide rather
+      // than slide in from the platform default.
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+          TargetPlatform.fuchsia: FadeForwardsPageTransitionsBuilder(),
+          TargetPlatform.linux: FadeForwardsPageTransitionsBuilder(),
+          TargetPlatform.windows: FadeForwardsPageTransitionsBuilder(),
+        },
+      ),
+
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? primary.withValues(alpha: isDark ? 0.18 : 0.12)
+                : Colors.transparent,
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? primary
+                : text.withValues(alpha: 0.75),
+          ),
+          side: WidgetStatePropertyAll(
+            BorderSide(
+              color: isDark ? Colors.white.withValues(alpha: 0.12) : line,
+            ),
+          ),
+          shape: WidgetStatePropertyAll(
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(NeximRadii.md),
+            ),
+          ),
+          textStyle: WidgetStatePropertyAll(
+            AppTheme.defaultFont(fontWeight: FontWeight.w600, fontSize: 13),
+          ),
+        ),
+      ),
+
+      checkboxTheme: CheckboxThemeData(
+        fillColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? primary
+              : Colors.transparent,
+        ),
+        checkColor: WidgetStatePropertyAll(colorScheme.onPrimary),
+        side: BorderSide(
+          color: isDark ? Colors.white.withValues(alpha: 0.3) : line,
+          width: 1.5,
+        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+      ),
+
+      radioTheme: RadioThemeData(
+        fillColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? primary
+              : text.withValues(alpha: 0.4),
+        ),
+      ),
+
+      sliderTheme: SliderThemeData(
+        activeTrackColor: primary,
+        inactiveTrackColor: isDark
+            ? Colors.white.withValues(alpha: 0.1)
+            : const Color(0xFF0B1020).withValues(alpha: 0.08),
+        thumbColor: primary,
+        overlayColor: primary.withValues(alpha: 0.14),
+        trackHeight: 4,
+      ),
+
+      tabBarTheme: TabBarThemeData(
+        labelColor: primary,
+        unselectedLabelColor: text.withValues(alpha: 0.55),
+        indicatorColor: primary,
+        dividerColor: Colors.transparent,
+        labelStyle: AppTheme.defaultFont(
+          fontWeight: FontWeight.w700,
+          fontSize: 14,
+        ),
+        unselectedLabelStyle: AppTheme.defaultFont(
+          fontWeight: FontWeight.w500,
+          fontSize: 14,
+        ),
+      ),
+
+      expansionTileTheme: ExpansionTileThemeData(
+        iconColor: primary,
+        collapsedIconColor: text.withValues(alpha: 0.5),
+        shape: const Border(),
+        collapsedShape: const Border(),
+      ),
+
+      scrollbarTheme: ScrollbarThemeData(
+        radius: const Radius.circular(8),
+        thickness: const WidgetStatePropertyAll(4),
+        thumbColor: WidgetStatePropertyAll(primary.withValues(alpha: 0.45)),
       ),
 
     );

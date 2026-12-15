@@ -1,3 +1,4 @@
+import '../widgets/common/nexim_ui.dart';
 import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
@@ -1278,6 +1279,37 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
     );
   }
 
+  Future<void> _pasteFromClipboard() async {
+    final l10n = AppLocalizations.of(context)!;
+    final data = await Clipboard.getData(Clipboard.kTextPlain);
+    final text = data?.text;
+    if (text != null && mounted) {
+      // Paste only if it begins with LPA:1$
+      if (text.startsWith('LPA:1\$')) {
+        _controller.text = text;
+      } else {
+        setState(() => _error = l10n.invalidLpaClipboard);
+      }
+    }
+  }
+
+  Future<void> _pickImage() async {
+    final result = await FilePicker.platform.pickFiles(type: FileType.image);
+    if (result != null && result.files.single.path != null) {
+      await _handleImageFile(result.files.single.path!);
+    }
+  }
+
+  Future<void> _scanQr() async {
+    final code = await Navigator.push<String>(
+      context,
+      MaterialPageRoute(builder: (context) => const QrScannerPage()),
+    );
+    if (code != null && mounted) {
+      _controller.text = code;
+    }
+  }
+
     Widget _buildInput(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
@@ -1296,10 +1328,44 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                mainAxisSize: MainAxisSize.min,
                crossAxisAlignment: CrossAxisAlignment.stretch,
                children: [
-                  Text(l10n.activationCodeTitle, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600, letterSpacing: -0.5, color: theme.colorScheme.onSurface)),
-                  const SizedBox(height: 12),
-                  Text(l10n.activationCodeSubtitle, style: TextStyle(fontSize: 15, color: theme.colorScheme.onSurface.withValues(alpha: 0.6), height: 1.4)),
-                  const SizedBox(height: 32),
+                  _DownloadHero(
+                    title: l10n.activationCodeTitle,
+                    subtitle: l10n.activationCodeSubtitle,
+                  ),
+                  const SizedBox(height: 24),
+                  Row(
+                    children: [
+                      if (!PlatformX.isWindows && !PlatformX.isLinux) ...[
+                        Expanded(
+                          child: _QuickAction(
+                            icon: Icons.qr_code_scanner_rounded,
+                            label: l10n.scanQrCodeTooltip,
+                            tone: NeximTone.cyan,
+                            onTap: _scanQr,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                      ],
+                      Expanded(
+                        child: _QuickAction(
+                          icon: Icons.image_outlined,
+                          label: l10n.selectFromGalleryTooltip,
+                          tone: NeximTone.azure,
+                          onTap: _pickImage,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: _QuickAction(
+                          icon: Icons.content_paste_rounded,
+                          label: l10n.pasteFromClipboardTooltip,
+                          tone: NeximTone.violet,
+                          onTap: _pasteFromClipboard,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 24),
                     TextField(
                      controller: _controller,
                      focusNode: _fullFocusNode,
@@ -1311,59 +1377,10 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                       labelText: l10n.fullActivationCodeLabel,
                       hintText: l10n.fullActivationCodeHint,
                       errorText: _fullErrorText,
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16),
-                        borderSide: BorderSide(color: theme.colorScheme.outline.withValues(alpha: 0.5)),
-                      ),
-                      suffixIcon: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          IconButton(
-                            tooltip: l10n.pasteFromClipboardTooltip,
-                            icon: const Icon(Icons.content_paste_outlined),
-                            onPressed: () async {
-                              final data = await Clipboard.getData(Clipboard.kTextPlain);
-                              final text = data?.text;
-                              if (text != null && mounted) {
-                                // Paste only if it begins with LPA:1$
-                                if (text.startsWith('LPA:1\$')) {
-                                  _controller.text = text;
-                                } else {
-                                  setState(() => _error = l10n.invalidLpaClipboard);
-                                }
-                              }
-                            },
-                          ),
-                          IconButton(
-                            tooltip: l10n.selectFromGalleryTooltip,
-                            icon: const Icon(Icons.image_outlined),
-                            onPressed: () async {
-                                final result = await FilePicker.platform.pickFiles(type: FileType.image);
-                                if (result != null && result.files.single.path != null) {
-                                   await _handleImageFile(result.files.single.path!);
-                                }
-                            },
-                          ),
-                          if (!PlatformX.isWindows && !PlatformX.isLinux)
-                          IconButton(
-                            tooltip: l10n.scanQrCodeTooltip,
-                            icon: const Icon(Icons.qr_code_scanner),
-                            onPressed: () async {
-                              final code = await Navigator.push<String>(
-                                context,
-                                MaterialPageRoute(builder: (context) => const QrScannerPage()),
-                              );
-                              if (code != null && mounted) {
-                                _controller.text = code;
-                              }
-                            },
-                          ),
-                        ],
-                      ),
                     ),
                   ),
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 28),
+                  NeximSectionLabel(l10n.smdpAddressLabel),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -1378,11 +1395,6 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                           labelText: l10n.smdpAddressLabel,
                           hintText: l10n.smdpAddressHint,
                           errorText: _smdpErrorText,
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(16),
-                            borderSide: BorderSide(color: theme.colorScheme.outline.withValues(alpha: 0.5)),
-                          ),
                           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                         ),
                       ),
@@ -1404,11 +1416,6 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                           labelText: l10n.matchingIdLabel,
                           hintText: l10n.matchingIdHint,
                           errorText: _matchingIdErrorText,
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(16),
-                            borderSide: BorderSide(color: theme.colorScheme.outline.withValues(alpha: 0.5)),
-                          ),
                           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                         ),
                       ),
@@ -1424,11 +1431,6 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                           decoration: InputDecoration(
                             labelText: l10n.smdpOidLabel,
                             errorText: _oidErrorText,
-                            border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(16),
-                              borderSide: BorderSide(color: theme.colorScheme.outline.withValues(alpha: 0.5)),
-                            ),
                             contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                             suffixIcon: IconButton(
                               icon: const Icon(Icons.clear, size: 20),
@@ -1452,21 +1454,18 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                           decoration: InputDecoration(
                             labelText: l10n.confirmationCodeLabel,
                             hintText: l10n.confirmationCodeHint,
-                            border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(16),
-                              borderSide: BorderSide(color: theme.colorScheme.outline.withValues(alpha: 0.5)),
-                            ),
                             contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                           ),
                         ),
                       ],
                     ],
                   ),
-                  const SizedBox(height: 32),
-                  FilledButton(
+                  const SizedBox(height: 28),
+                  FilledButton.icon(clipBehavior: Clip.antiAlias, 
                     onPressed: _startPreview,
-                    child: Text(_isHalDownload
+                    icon: const Icon(Icons.arrow_forward_rounded, size: 20),
+                    iconAlignment: IconAlignment.end,
+                    label: Text(_isHalDownload
                       ? l10n.seHalDownloadUnusedQr
                       : l10n.continueButton),
                   ),
@@ -1784,14 +1783,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                 children: [
                   Row(
                     children: [
-                      Container(
-                        padding: const EdgeInsets.all(6),
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.primary.withValues(alpha: 0.1),
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(Icons.terminal_rounded, size: 12, color: theme.colorScheme.primary),
-                      ),
+                      NeximIconBadge.fromColor(Icons.terminal_rounded, color: theme.colorScheme.primary),
                       const SizedBox(width: 10),
                       Text(
                         AppLocalizations.of(context)!.exportCertificates,
@@ -2065,33 +2057,33 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      FilledButton.icon(
+                      FilledButton.icon(clipBehavior: Clip.antiAlias, 
                         onPressed: _isHalDownload ? () => Navigator.pop(context, true) : _handleEnable,
                         icon: const Icon(Icons.flash_on),
                         label: Text(_isHalDownload ? AppLocalizations.of(context)!.seHalReturnToEnable : AppLocalizations.of(context)!.enableProfileNow),
                         style: FilledButton.styleFrom(
-                          backgroundColor: theme.colorScheme.primary,
-                          foregroundColor: theme.colorScheme.onPrimary,
                           padding: const EdgeInsets.symmetric(vertical: 16),
                         ),
                       ),
                       const SizedBox(height: 12),
-                      FilledButton.icon(
+                      FilledButton.icon(clipBehavior: Clip.antiAlias, 
                         onPressed: _handleRename,
                         icon: const Icon(Icons.edit_outlined),
                         label: Text(AppLocalizations.of(context)!.renameProfile),
                         style: FilledButton.styleFrom(
+                          backgroundBuilder: NeximButtons.plainBackground,
                           backgroundColor: theme.colorScheme.secondary,
                           foregroundColor: theme.colorScheme.onSecondary,
                           padding: const EdgeInsets.symmetric(vertical: 16),
                         ),
                       ),
                       const SizedBox(height: 12),
-                      FilledButton.icon(
+                      FilledButton.icon(clipBehavior: Clip.antiAlias, 
                         onPressed: () => Navigator.pop(context, true),
                         icon: const Icon(Icons.check_rounded),
                         label: Text(AppLocalizations.of(context)!.done),
                         style: FilledButton.styleFrom(
+                          backgroundBuilder: NeximButtons.plainBackground,
                           backgroundColor: theme.colorScheme.surfaceContainerHighest,
                           foregroundColor: theme.colorScheme.onSurface,
                           padding: const EdgeInsets.symmetric(vertical: 16),
@@ -2368,4 +2360,134 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
     }
   }
 
+}
+
+/// Title block of the download flow: a glowing QR badge, title and hint.
+class _DownloadHero extends StatelessWidget {
+  const _DownloadHero({required this.title, required this.subtitle});
+
+  final String title;
+  final String subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          width: 56,
+          height: 56,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(18),
+            gradient: NeximButtons.deepSignal,
+            boxShadow: [
+              BoxShadow(
+                color: NeximColors.azure.withValues(alpha: isDark ? 0.45 : 0.3),
+                blurRadius: 22,
+                offset: const Offset(0, 8),
+                spreadRadius: -4,
+              ),
+            ],
+          ),
+          child: const Icon(
+            Icons.qr_code_2_rounded,
+            color: Colors.white,
+            size: 30,
+          ),
+        ),
+        const SizedBox(width: 16),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: -0.5,
+                  color: theme.colorScheme.onSurface,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                subtitle,
+                style: TextStyle(
+                  fontSize: 14,
+                  height: 1.45,
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// One large, labelled shortcut (scan / image / paste).
+class _QuickAction extends StatelessWidget {
+  const _QuickAction({
+    required this.icon,
+    required this.label,
+    required this.tone,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final NeximTone tone;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final radius = BorderRadius.circular(18);
+    return Semantics(
+      button: true,
+      label: label,
+      child: Material(
+        color: isDark ? NeximColors.voidRaised : Colors.white,
+        borderRadius: radius,
+        child: InkWell(
+          borderRadius: radius,
+          onTap: onTap,
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
+            decoration: BoxDecoration(
+              borderRadius: radius,
+              border: Border.all(
+                color: isDark
+                    ? Colors.white.withValues(alpha: 0.07)
+                    : NeximColors.lightLine,
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                NeximIconBadge(icon, tone: tone, size: 44),
+                const SizedBox(height: 10),
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w600,
+                    height: 1.25,
+                    color: theme.colorScheme.onSurface.withValues(alpha: 0.85),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

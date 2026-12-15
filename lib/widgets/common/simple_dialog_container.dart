@@ -28,6 +28,10 @@ class SimpleDialogContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final hairline = isDark
+        ? Colors.white.withValues(alpha: 0.08)
+        : NeximColors.lightLine;
     final mediaQuery = MediaQuery.of(context);
     final isSmallScreen = mediaQuery.size.width < 600;
     final keyboardInset = mediaQuery.viewInsets.bottom;
@@ -42,20 +46,42 @@ class SimpleDialogContainer extends StatelessWidget {
           width: isSmallScreen ? double.infinity : 400,
           constraints: const BoxConstraints(maxHeight: 600),
           margin: EdgeInsets.all(isSmallScreen ? 12 : 24),
+          clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
-            color: theme.colorScheme.surface,
-            borderRadius: BorderRadius.circular(isSmallScreen ? 20 : 24),
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: isDark
+                  ? const [Color(0xFF111A36), NeximColors.voidSurface]
+                  : const [Colors.white, Color(0xFFFAFBFF)],
+            ),
+            borderRadius: BorderRadius.circular(isSmallScreen ? 22 : 26),
+            border: Border.all(color: hairline),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.2),
-                blurRadius: 20,
-                offset: const Offset(0, 10),
+                color: Colors.black.withValues(alpha: isDark ? 0.5 : 0.16),
+                blurRadius: 40,
+                offset: const Offset(0, 18),
+                spreadRadius: -8,
               ),
+              if (isDark)
+                BoxShadow(
+                  color: NeximColors.azure.withValues(alpha: 0.10),
+                  blurRadius: 60,
+                  spreadRadius: -10,
+                ),
             ],
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              // Lit top edge
+              Container(
+                height: 2,
+                decoration: const BoxDecoration(
+                  gradient: NeximGradients.signalHorizontal,
+                ),
+              ),
               // Header
               Padding(
                 padding: EdgeInsets.fromLTRB(
@@ -66,12 +92,22 @@ class SimpleDialogContainer extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
+                    Container(
+                      width: 4,
+                      height: isSmallScreen ? 18 : 22,
+                      margin: const EdgeInsets.only(right: 12),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(2),
+                        gradient: NeximGradients.signal,
+                      ),
+                    ),
                     Expanded(
                       child: Text(
                         title,
                         style: TextStyle(
                           fontSize: isSmallScreen ? 17 : 20,
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: -0.2,
                           color: theme.colorScheme.onSurface,
                         ),
                       ),
@@ -81,7 +117,7 @@ class SimpleDialogContainer extends StatelessWidget {
                 ),
               ),
 
-              const Divider(height: 1),
+              Container(height: 1, color: hairline),
 
               // Content
               Flexible(
@@ -90,7 +126,7 @@ class SimpleDialogContainer extends StatelessWidget {
                 ),
               ),
 
-              const Divider(height: 1),
+              Container(height: 1, color: hairline),
 
               // Actions
               if (secondaryActionLabel != null || primaryActionLabel != null)
@@ -127,7 +163,7 @@ class SimpleDialogContainer extends StatelessWidget {
 
                         if (primaryActionLabel != null)
                           Expanded(
-                            child: FilledButton(
+                            child: FilledButton(clipBehavior: Clip.antiAlias, 
                               onPressed: isLoading ? null : onPrimaryAction,
                               style: isSmallScreen
                                   ? FilledButton.styleFrom(

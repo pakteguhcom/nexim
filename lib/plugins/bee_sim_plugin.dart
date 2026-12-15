@@ -411,7 +411,7 @@ class _BeeSimUpgradeDialog extends StatelessWidget {
                         child: Text(l10n.cancel),
                       ),
                       const SizedBox(width: 8),
-                      FilledButton(
+                      FilledButton(clipBehavior: Clip.antiAlias, 
                         onPressed: () => onConfirmation(true),
                         child: Text(l10n.beeSimFirmwareConfirm),
                       ),

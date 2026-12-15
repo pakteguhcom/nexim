@@ -54,7 +54,7 @@ class _ProfileInstallationDialogState extends State<ProfileInstallationDialog> {
             Navigator.of(context).pop();
           },
         ),
-        FilledButton(
+        FilledButton(clipBehavior: Clip.antiAlias, 
           child: const Text('Install Now'),
           onPressed: () {
             // Dismiss dialog

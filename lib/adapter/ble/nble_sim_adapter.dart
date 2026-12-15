@@ -1858,7 +1858,7 @@ class _ManageDialogState extends State<_ManageDialog> {
             onPressed: () => Navigator.pop(dialogContext, false),
             child: Text(l10n.cancel),
           ),
-          FilledButton(
+          FilledButton(clipBehavior: Clip.antiAlias, 
             onPressed: () => Navigator.pop(dialogContext, true),
             child: Text(l10n.ok),
           ),
@@ -1951,7 +1951,7 @@ class _ManageDialogState extends State<_ManageDialog> {
           onPressed: () => Navigator.pop(context),
           child: Text(l10n.cancel),
         ),
-        FilledButton(
+        FilledButton(clipBehavior: Clip.antiAlias, 
           onPressed:
               _nameController.text.length == 6 &&
                   _passController.text.isNotEmpty

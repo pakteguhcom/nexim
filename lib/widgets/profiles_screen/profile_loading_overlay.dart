@@ -129,7 +129,7 @@ class _ProfileLoadingOverlayState extends State<ProfileLoadingOverlay> {
                 if (widget.onCancel != null && widget.onRetry != null)
                   const SizedBox(width: 8),
                 if (widget.onRetry != null)
-                  ElevatedButton.icon(
+                  ElevatedButton.icon(clipBehavior: Clip.antiAlias, 
                     onPressed: widget.onRetry,
                     icon: const Icon(Icons.refresh),
                     label: const Text("Retry"),

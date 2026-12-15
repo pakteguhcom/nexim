@@ -1,3 +1,4 @@
+import '../widgets/common/nexim_ui.dart';
 import 'dart:convert';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -1121,17 +1122,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors.red.withValues(alpha: 0.1),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  Icons.error_outline_rounded,
-                  size: 32,
-                  color: Colors.red[400],
-                ),
+              NeximIconBadge.fromColor(
+                Icons.error_outline_rounded,
+                color: Colors.red,
               ),
               const SizedBox(height: 20),
               Text(

@@ -140,7 +140,7 @@ class BluetoothConnectionErrorState extends StatelessWidget {
             ),
           ),
         ),
-        ElevatedButton.icon(
+        ElevatedButton.icon(clipBehavior: Clip.antiAlias, 
           onPressed: onRetry,
           icon: const Icon(Icons.refresh),
           label: Text(l10n.retryConnection),
@@ -194,7 +194,7 @@ class RemoteConnectionErrorState extends StatelessWidget {
             ),
           ),
         ),
-        ElevatedButton.icon(
+        ElevatedButton.icon(clipBehavior: Clip.antiAlias, 
           onPressed: onRetry,
           icon: const Icon(Icons.refresh),
           label: Text(l10n.retryConnection),
@@ -603,7 +603,7 @@ class UnsupportedCardState extends StatelessWidget {
             icon: const Icon(Icons.info_outline, size: 18),
             label: Text(l10n.aboutAram),
           ),
-        ElevatedButton.icon(
+        ElevatedButton.icon(clipBehavior: Clip.antiAlias, 
           onPressed: onRetry,
           icon: const Icon(Icons.refresh, size: 18),
           label: Text(l10n.retry),
@@ -652,7 +652,7 @@ class AramFailedState extends StatelessWidget {
           icon: const Icon(Icons.info_outline, size: 18),
           label: Text(l10n.aboutAram),
         ),
-        ElevatedButton.icon(
+        ElevatedButton.icon(clipBehavior: Clip.antiAlias, 
           onPressed: onRetry,
           icon: const Icon(Icons.refresh, size: 18),
           label: Text(l10n.retry),
@@ -689,7 +689,7 @@ class NoCardDetectedState extends StatelessWidget {
       subtitle:
           "${l10n.noCardDetectedSubtitle}\n\nOn some platforms it might be required to re-plug the reader to use a different card",
       actions: [
-        ElevatedButton.icon(
+        ElevatedButton.icon(clipBehavior: Clip.antiAlias, 
           onPressed: onRefresh,
           icon: const Icon(Icons.refresh, size: 18),
           label: Text(l10n.refresh),
@@ -721,7 +721,7 @@ class NotLoadedState extends StatelessWidget {
       ),
       title: l10n.noDataLoaded,
       actions: [
-        ElevatedButton.icon(
+        ElevatedButton.icon(clipBehavior: Clip.antiAlias, 
           onPressed: onLoad,
           icon: const Icon(Icons.link, size: 18),
           label: Text(l10n.loadProfiles),
@@ -754,11 +754,12 @@ class NoProfilesState extends StatelessWidget {
       title: l10n.noProfilesInstalled,
       subtitle: l10n.noProfilesInstalledSubtitle,
       actions: [
-        ElevatedButton.icon(
+        ElevatedButton.icon(clipBehavior: Clip.antiAlias, 
           onPressed: onRefresh,
           icon: const Icon(Icons.refresh, size: 18),
           label: Text(l10n.refresh),
           style: ElevatedButton.styleFrom(
+            backgroundBuilder: NeximButtons.plainBackground,
             backgroundColor: theme.colorScheme.surfaceContainerHighest,
             foregroundColor: theme.colorScheme.onSurface,
           ),

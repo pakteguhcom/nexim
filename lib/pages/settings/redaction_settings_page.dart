@@ -1,3 +1,4 @@
+import '../../widgets/common/nexim_ui.dart';
 import 'package:flutter/material.dart';
 
 import '../../settings/app_settings.dart';
@@ -144,56 +145,7 @@ class RedactionSettingsPage extends StatelessWidget {
     required String title,
     required List<Widget> children,
   }) {
-    final theme = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(left: 8, bottom: 12),
-          child: Text(
-            title.toUpperCase(),
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w900,
-              color: theme.colorScheme.primary,
-              letterSpacing: 2,
-            ),
-          ),
-        ),
-        Container(
-          decoration: BoxDecoration(
-            color: theme.colorScheme.surface,
-            borderRadius: BorderRadius.circular(24),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(
-                  alpha: theme.brightness == Brightness.dark ? 0.3 : 0.04,
-                ),
-                blurRadius: 20,
-                offset: const Offset(0, 8),
-              ),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(24),
-            child: Column(
-              children: [
-                for (var i = 0; i < children.length; i++) ...[
-                  RepaintBoundary(child: children[i]),
-                  if (i < children.length - 1)
-                    Divider(
-                      height: 1,
-                      indent: 20,
-                      endIndent: 20,
-                      color: theme.dividerColor.withValues(alpha: 0.08),
-                    ),
-                ],
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
+    return NeximSection(title: title, dividerIndent: 20, children: children);
   }
 
   Widget _buildSegmentPreviewTile(

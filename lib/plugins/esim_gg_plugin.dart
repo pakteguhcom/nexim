@@ -222,7 +222,7 @@ class EsimGgPortalPage extends StatelessWidget {
               style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
-            ElevatedButton(
+            ElevatedButton(clipBehavior: Clip.antiAlias, 
               onPressed: () => _launchUrl('https://esim.gg/'),
               child: Text(AppLocalizations.of(context)!.pluginVisitWebsite),
             ),

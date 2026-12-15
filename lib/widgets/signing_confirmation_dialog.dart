@@ -150,7 +150,7 @@ class _SigningConfirmationDialogState extends State<SigningConfirmationDialog> {
           onPressed: _isSigning ? null : () => Navigator.pop(context),
           child: Text(l10n.cancel),
         ),
-        FilledButton(
+        FilledButton(clipBehavior: Clip.antiAlias, 
           onPressed: (_selectedReader == null || _isSigning)
               ? null
               : _handleSign,

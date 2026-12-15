@@ -709,7 +709,7 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
           const SizedBox(height: 18),
           SizedBox(
             width: double.infinity,
-            child: FilledButton.icon(
+            child: FilledButton.icon(clipBehavior: Clip.antiAlias, 
               style: _primaryButtonStyle(),
               onPressed: busy
                   ? null
@@ -1421,7 +1421,7 @@ class _VoWifiPageState extends State<VoWifiPage> with WidgetsBindingObserver {
                 runSpacing: 8,
                 children: [
                   if (incoming)
-                    FilledButton.icon(
+                    FilledButton.icon(clipBehavior: Clip.antiAlias, 
                       style: _primaryButtonStyle(),
                       onPressed: busy ? null : () => _command('answer'),
                       icon: const Icon(CupertinoIcons.phone_fill),

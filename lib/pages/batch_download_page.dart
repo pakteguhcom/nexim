@@ -687,7 +687,7 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
               onPressed: () => Navigator.pop(context),
               child: Text(AppLocalizations.of(context)!.cancel),
             ),
-            ElevatedButton(
+            ElevatedButton(clipBehavior: Clip.antiAlias, 
               onPressed: () => Navigator.pop(context, ccController.text.trim()),
               child: Text(AppLocalizations.of(context)!.ok),
             ),
@@ -859,7 +859,7 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
                       ),
                     ),
                     if (_isProcessing)
-                      ElevatedButton.icon(
+                      ElevatedButton.icon(clipBehavior: Clip.antiAlias, 
                         onPressed: _stopRequested
                             ? null
                             : () => setState(() => _stopRequested = true),
@@ -868,6 +868,7 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
                           _stopRequested ? l10n.stopping : l10n.stopBatch,
                         ),
                         style: ElevatedButton.styleFrom(
+                          backgroundBuilder: NeximButtons.plainBackground,
                           backgroundColor: theme.colorScheme.error,
                           foregroundColor: theme.colorScheme.onError,
                           shape: RoundedRectangleBorder(
@@ -880,7 +881,7 @@ class _BatchDownloadPageState extends State<BatchDownloadPage> {
                         ),
                       )
                     else
-                      ElevatedButton.icon(
+                      ElevatedButton.icon(clipBehavior: Clip.antiAlias, 
                         onPressed: (_items.isEmpty) ? null : _startBatch,
                         icon: const Icon(Icons.play_arrow),
                         label: Text(l10n.startBatch),

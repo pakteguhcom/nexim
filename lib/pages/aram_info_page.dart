@@ -1,3 +1,4 @@
+import '../widgets/common/nexim_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../widgets/styled_header_scaffold.dart';
@@ -117,14 +118,7 @@ class _AramInfoPageState extends State<AramInfoPage> {
   }
 
   Widget _buildSectionHeader(BuildContext context, String title) {
-    return Text(
-      title,
-      style: const TextStyle(
-        fontSize: 18,
-        fontWeight: FontWeight.bold,
-        letterSpacing: -0.5,
-      ),
-    );
+    return NeximSectionLabel(title);
   }
 
   Widget _buildHashCard(

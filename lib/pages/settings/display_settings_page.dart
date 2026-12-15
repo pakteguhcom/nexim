@@ -1,3 +1,4 @@
+import '../../widgets/common/nexim_ui.dart';
 import '../../config.dart';
 import 'package:flutter/material.dart';
 import '../../settings/app_settings.dart';
@@ -72,63 +73,9 @@ class DisplaySettingsPage extends StatelessWidget {
     required String title,
     required List<Widget> children,
   }) {
-    final theme = Theme.of(context);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(left: 8, bottom: 12),
-          child: Text(
-            title.toUpperCase(),
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w900,
-              color: theme.colorScheme.primary,
-              letterSpacing: 2.0,
-            ),
-          ),
-        ),
-        Container(
-          decoration: BoxDecoration(
-            color: theme.colorScheme.surface,
-            borderRadius: BorderRadius.circular(24),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(
-                  alpha: theme.brightness == Brightness.dark ? 0.3 : 0.04,
-                ),
-                blurRadius: 20,
-                offset: const Offset(0, 8),
-              ),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(24),
-            child: Column(
-              children: [
-                for (int i = 0; i < children.length; i++) ...[
-                  RepaintBoundary(child: children[i]),
-                  if (i < children.length - 1) _buildDivider(context),
-                ],
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
+    return NeximSection(title: title, children: children);
   }
 
-  Widget _buildDivider(BuildContext context) {
-    final theme = Theme.of(context);
-    return Divider(
-      height: 1,
-      indent: 72,
-      color: theme.dividerColor.withValues(
-        alpha: theme.brightness == Brightness.dark ? 0.1 : 0.05,
-      ),
-    );
-  }
 
   Widget _buildResponsiveTile(
     BuildContext context, {
@@ -293,17 +240,9 @@ class DisplaySettingsPage extends StatelessWidget {
 
     return _buildResponsiveTile(
       context,
-      icon: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.indigo.withValues(alpha: 0.1),
-          shape: BoxShape.circle,
-        ),
-        child: const Icon(
-          Icons.color_lens_outlined,
-          size: 20,
-          color: Colors.indigo,
-        ),
+      icon: const NeximIconBadge(
+        Icons.color_lens_outlined,
+        tone: NeximTone.violet,
       ),
       title: l10n.themeStyle,
       subtitle: l10n.themeStyleSubtitle,
@@ -333,17 +272,9 @@ class DisplaySettingsPage extends StatelessWidget {
 
     return _buildResponsiveTile(
       context,
-      icon: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.blue.withValues(alpha: 0.1),
-          shape: BoxShape.circle,
-        ),
-        child: const Icon(
-          Icons.arrow_drop_down_circle_outlined,
-          size: 20,
-          color: Colors.blue,
-        ),
+      icon: const NeximIconBadge(
+        Icons.arrow_drop_down_circle_outlined,
+        tone: NeximTone.azure,
       ),
       title: l10n.forceDeviceDropdown,
       subtitle: l10n.forceDeviceDropdownSubtitle,
@@ -371,17 +302,9 @@ class DisplaySettingsPage extends StatelessWidget {
 
     return _buildResponsiveTile(
       context,
-      icon: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.blueGrey.withValues(alpha: 0.1),
-          shape: BoxShape.circle,
-        ),
-        child: const Icon(
-          Icons.data_usage_rounded,
-          size: 20,
-          color: Colors.blueGrey,
-        ),
+      icon: const NeximIconBadge(
+        Icons.data_usage_rounded,
+        tone: NeximTone.neutral,
       ),
       title: l10n.sizeDisplayUnit,
       subtitle: l10n.sizeDisplayUnitSubtitle,
@@ -408,17 +331,9 @@ class DisplaySettingsPage extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return _buildResponsiveTile(
       context,
-      icon: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.amber.withValues(alpha: 0.1),
-          shape: BoxShape.circle,
-        ),
-        child: const Icon(
-          Icons.analytics_outlined,
-          size: 20,
-          color: Colors.amber,
-        ),
+      icon: const NeximIconBadge(
+        Icons.analytics_outlined,
+        tone: NeximTone.warning,
       ),
       title: l10n.estimateProfileSize,
       subtitle: l10n.estimateProfileSizeSubtitle,
@@ -447,17 +362,9 @@ class DisplaySettingsPage extends StatelessWidget {
 
     return _buildResponsiveTile(
       context,
-      icon: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.green.withValues(alpha: 0.1),
-          shape: BoxShape.circle,
-        ),
-        child: const Icon(
-          Icons.phone_iphone_rounded,
-          size: 20,
-          color: Colors.green,
-        ),
+      icon: const NeximIconBadge(
+        Icons.phone_iphone_rounded,
+        tone: NeximTone.success,
       ),
       title: l10n.phoneFormat,
       subtitle: l10n.phoneFormatSubtitle,
@@ -485,17 +392,9 @@ class DisplaySettingsPage extends StatelessWidget {
 
     return _buildResponsiveTile(
       context,
-      icon: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.deepPurple.withValues(alpha: 0.1),
-          shape: BoxShape.circle,
-        ),
-        child: const Icon(
-          Icons.dashboard_rounded,
-          size: 20,
-          color: Colors.deepPurple,
-        ),
+      icon: const NeximIconBadge(
+        Icons.dashboard_rounded,
+        tone: NeximTone.violet,
       ),
       title: l10n.waterfallLayout,
       subtitle: l10n.waterfallLayoutSubtitle,
@@ -519,14 +418,7 @@ class DisplaySettingsPage extends StatelessWidget {
 
     return _buildResponsiveTile(
       context,
-      icon: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.cyan.withValues(alpha: 0.1),
-          shape: BoxShape.circle,
-        ),
-        child: const Icon(Icons.tab_rounded, size: 20, color: Colors.cyan),
-      ),
+      icon: const NeximIconBadge(Icons.tab_rounded, tone: NeximTone.cyan),
       title: l10n.enableBrowser,
       subtitle: l10n.enableBrowserSubtitle,
       child: _buildCustomSwitch(
@@ -544,17 +436,9 @@ class DisplaySettingsPage extends StatelessWidget {
 
     return _buildResponsiveTile(
       context,
-      icon: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.pink.withValues(alpha: 0.1),
-          shape: BoxShape.circle,
-        ),
-        child: const Icon(
-          Icons.auto_awesome_rounded,
-          size: 20,
-          color: Colors.pink,
-        ),
+      icon: const NeximIconBadge(
+        Icons.auto_awesome_rounded,
+        tone: NeximTone.magenta,
       ),
       title: l10n.useNekokoIcons,
       subtitle: l10n.useNekokoIconsSubtitle,
@@ -573,14 +457,7 @@ class DisplaySettingsPage extends StatelessWidget {
 
     return _buildResponsiveTile(
       context,
-      icon: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.blue.withValues(alpha: 0.1),
-          shape: BoxShape.circle,
-        ),
-        child: const Icon(Icons.sync, size: 20, color: Colors.blue),
-      ),
+      icon: const NeximIconBadge(Icons.sync, tone: NeximTone.azure),
       title: l10n.autoLoadProfiles,
       subtitle: l10n.autoLoadProfilesSubtitle,
       child: _buildCustomSwitch(
@@ -598,14 +475,7 @@ class DisplaySettingsPage extends StatelessWidget {
 
     return _buildResponsiveTile(
       context,
-      icon: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.green.withValues(alpha: 0.1),
-          shape: BoxShape.circle,
-        ),
-        child: const Icon(Icons.search, size: 20, color: Colors.green),
-      ),
+      icon: const NeximIconBadge(Icons.search, tone: NeximTone.success),
       title: l10n.showProfileSearch,
       subtitle: l10n.showProfileSearchSubtitle,
       child: _buildCustomSwitch(

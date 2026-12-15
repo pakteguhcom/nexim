@@ -274,7 +274,7 @@ class _EsimTransferPageState extends State<EsimTransferPage> {
                       : _l10n.transferReject,
                 ),
               ),
-            FilledButton(
+            FilledButton(clipBehavior: Clip.antiAlias, 
               onPressed: () => Navigator.pop(
                 ctx,
                 UserInputResult(
@@ -316,7 +316,7 @@ class _EsimTransferPageState extends State<EsimTransferPage> {
             onPressed: () => Navigator.pop(ctx, false),
             child: Text(_l10n.transferClose),
           ),
-          FilledButton(
+          FilledButton(clipBehavior: Clip.antiAlias, 
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(_l10n.transferDeleteSourceConfirm),
           ),
@@ -410,7 +410,7 @@ class _EsimTransferPageState extends State<EsimTransferPage> {
             onPressed: () => Navigator.pop(ctx),
             child: Text(_l10n.transferClose),
           ),
-          FilledButton(
+          FilledButton(clipBehavior: Clip.antiAlias, 
             onPressed: () => Navigator.pop(ctx, controller.text.trim()),
             child: Text(_l10n.transferContinue),
           ),
@@ -572,7 +572,7 @@ class _Result extends StatelessWidget {
         const SizedBox(height: 24),
         Text(message, textAlign: TextAlign.center),
         const SizedBox(height: 32),
-        FilledButton(onPressed: onClose, child: Text(closeLabel)),
+        FilledButton(clipBehavior: Clip.antiAlias, onPressed: onClose, child: Text(closeLabel)),
       ],
     );
   }

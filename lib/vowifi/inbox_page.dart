@@ -450,7 +450,7 @@ class _VoWifiInboxPageState extends State<VoWifiInboxPage> {
                   padding: const EdgeInsets.all(16),
                   child: SizedBox(
                     width: double.infinity,
-                    child: FilledButton.icon(
+                    child: FilledButton.icon(clipBehavior: Clip.antiAlias, 
                       icon: const Icon(CupertinoIcons.square_pencil),
                       label: Text(voWifiL10n(context).voWifiReply),
                       onPressed: () => widget.onReply!(key.$1, key.$2),

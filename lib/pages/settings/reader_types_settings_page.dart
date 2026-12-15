@@ -1,3 +1,4 @@
+import '../../widgets/common/nexim_ui.dart';
 import 'package:flutter/material.dart';
 import '../../settings/app_settings.dart';
 import '../../theme/app_theme.dart';
@@ -120,78 +121,9 @@ class ReaderTypesSettingsPage extends StatelessWidget {
     String? subtitle,
     required List<Widget> children,
   }) {
-    final theme = Theme.of(context);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(left: 8, bottom: 12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title.toUpperCase(),
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w900,
-                  color: theme.colorScheme.primary,
-                  letterSpacing: 2.0,
-                ),
-              ),
-              if (subtitle != null) ...[
-                const SizedBox(height: 4),
-                Text(
-                  subtitle,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: AppTheme.onSurfaceSubtle(context),
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ),
-        Container(
-          decoration: BoxDecoration(
-            color: theme.colorScheme.surface,
-            borderRadius: BorderRadius.circular(24),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(
-                  alpha: theme.brightness == Brightness.dark ? 0.3 : 0.04,
-                ),
-                blurRadius: 20,
-                offset: const Offset(0, 8),
-              ),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(24),
-            child: Column(
-              children: [
-                for (int i = 0; i < children.length; i++) ...[
-                  RepaintBoundary(child: children[i]),
-                  if (i < children.length - 1) _buildDivider(context),
-                ],
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
+    return NeximSection(title: title, subtitle: subtitle, children: children);
   }
 
-  Widget _buildDivider(BuildContext context) {
-    final theme = Theme.of(context);
-    return Divider(
-      height: 1,
-      indent: 72,
-      color: theme.dividerColor.withValues(
-        alpha: theme.brightness == Brightness.dark ? 0.1 : 0.05,
-      ),
-    );
-  }
 
   Widget _buildResponsiveTile(
     BuildContext context, {
@@ -264,14 +196,7 @@ class ReaderTypesSettingsPage extends StatelessWidget {
 
     return _buildResponsiveTile(
       context,
-      icon: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.orange.withValues(alpha: 0.1),
-          shape: BoxShape.circle,
-        ),
-        child: const Icon(Icons.usb_rounded, size: 20, color: Colors.orange),
-      ),
+      icon: const NeximIconBadge(Icons.usb_rounded, tone: NeximTone.warning),
       title: l10n.ccidReaderTitle,
       subtitle: l10n.ccidReaderSubtitle,
       child: _buildCustomSwitch(
@@ -290,14 +215,7 @@ class ReaderTypesSettingsPage extends StatelessWidget {
 
     return _buildResponsiveTile(
       context,
-      icon: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.blue.withValues(alpha: 0.1),
-          shape: BoxShape.circle,
-        ),
-        child: const Icon(Icons.cable_rounded, size: 20, color: Colors.blue),
-      ),
+      icon: const NeximIconBadge(Icons.cable_rounded, tone: NeximTone.azure),
       title: l10n.phoenixReaderTitle,
       subtitle: l10n.phoenixReaderSubtitle,
       child: _buildCustomSwitch(
@@ -305,7 +223,8 @@ class ReaderTypesSettingsPage extends StatelessWidget {
         settings.enablePhoenixReader,
         (v) => settings.setEnablePhoenixReader(v),
       ),
-      onTap: () => settings.setEnablePhoenixReader(!settings.enablePhoenixReader),
+      onTap: () =>
+          settings.setEnablePhoenixReader(!settings.enablePhoenixReader),
     );
   }
 
@@ -315,14 +234,7 @@ class ReaderTypesSettingsPage extends StatelessWidget {
 
     return _buildResponsiveTile(
       context,
-      icon: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.teal.withValues(alpha: 0.1),
-          shape: BoxShape.circle,
-        ),
-        child: const Icon(Icons.memory_rounded, size: 20, color: Colors.teal),
-      ),
+      icon: const NeximIconBadge(Icons.memory_rounded, tone: NeximTone.cyan),
       title: l10n.qrtrReaderTitle,
       subtitle: l10n.qrtrReaderSubtitle,
       child: _buildCustomSwitch(
@@ -341,14 +253,7 @@ class ReaderTypesSettingsPage extends StatelessWidget {
 
     return _buildResponsiveTile(
       context,
-      icon: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.teal.withValues(alpha: 0.1),
-          shape: BoxShape.circle,
-        ),
-        child: const Icon(Icons.memory_rounded, size: 20, color: Colors.teal),
-      ),
+      icon: const NeximIconBadge(Icons.memory_rounded, tone: NeximTone.cyan),
       title: l10n.seHalReaderTitle,
       subtitle: l10n.seHalReaderSubtitle,
       child: _buildCustomSwitch(
@@ -367,17 +272,9 @@ class ReaderTypesSettingsPage extends StatelessWidget {
 
     return _buildResponsiveTile(
       context,
-      icon: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.blue.withValues(alpha: 0.1),
-          shape: BoxShape.circle,
-        ),
-        child: const Icon(
-          Icons.bluetooth_rounded,
-          size: 20,
-          color: Colors.blue,
-        ),
+      icon: const NeximIconBadge(
+        Icons.bluetooth_rounded,
+        tone: NeximTone.azure,
       ),
       title: l10n.bluetoothReaderTitle,
       subtitle: l10n.bluetoothReaderSubtitle,
@@ -396,14 +293,7 @@ class ReaderTypesSettingsPage extends StatelessWidget {
 
     return _buildResponsiveTile(
       context,
-      icon: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.purple.withValues(alpha: 0.1),
-          shape: BoxShape.circle,
-        ),
-        child: const Icon(Icons.cloud_outlined, size: 20, color: Colors.purple),
-      ),
+      icon: const NeximIconBadge(Icons.cloud_outlined, tone: NeximTone.violet),
       title: l10n.remoteReadersTitle,
       subtitle: l10n.remoteReadersConnectorSubtitle,
       child: _buildCustomSwitch(
@@ -480,17 +370,9 @@ class ReaderTypesSettingsPage extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return _buildResponsiveTile(
       context,
-      icon: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.purple.withValues(alpha: 0.1),
-          shape: BoxShape.circle,
-        ),
-        child: const Icon(
-          Icons.settings_remote_rounded,
-          size: 20,
-          color: Colors.purple,
-        ),
+      icon: const NeximIconBadge(
+        Icons.settings_remote_rounded,
+        tone: NeximTone.violet,
       ),
       title: l10n.remoteServerConfiguration,
       subtitle: l10n.remoteServerConfigurationSubtitle,
