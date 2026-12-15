@@ -56,6 +56,13 @@ bool isOmapiReaderReloadingError(Object error) => switch (error) {
   _ => false,
 };
 
+/// A channel object outlived the OMAPI session it was opened on (the SIM was
+/// reset by a profile switch, or tracking was cleared). A fresh session works.
+bool isOmapiStaleChannelError(Object error) =>
+    error is AppException &&
+    error.code == AppErrorCode.ERROR_OMAPI_CHANNEL_OPEN_FAILED &&
+    (error.message?.startsWith('OMAPI channel handle ') ?? false);
+
 bool canAutomaticallyRetryProfileSwitch(
   Object error, {
   required bool commandSubmitted,

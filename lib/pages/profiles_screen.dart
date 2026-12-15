@@ -1819,6 +1819,22 @@ class _ProfilesScreenState extends State<ProfilesScreen>
           (lowerError.contains('transient') ||
               lowerError.contains('invocationtargetexception'));
 
+      // A handle from before a SIM reset (e.g. right after a profile switch):
+      // drop the old channels and read again with a fresh session, as the
+      // manual Retry would.
+      if (isOmapiStaleChannelError(e) && retryCount < 3) {
+        _log.info(
+          'Stale OMAPI channel while listing profiles; reopening '
+          '(attempt ${retryCount + 1}).',
+        );
+        await _dropStaleOmapiChannels();
+        await Future.delayed(Duration(milliseconds: 800 * (retryCount + 1)));
+        if (mounted) {
+          await _listProfiles(retryCount: retryCount + 1);
+        }
+        return;
+      }
+
       if (e is ConditionOfUseNotSatisfiedException) {
         _log.info("Conditions of use not satisfied, stopping retry loop.");
         _handleOperationError(reader, e, onRetry: () => _listProfiles());
@@ -2480,6 +2496,16 @@ class _ProfilesScreenState extends State<ProfilesScreen>
     );
   }
 
+  /// Closes every OMAPI logical channel and forgets their handles, after a
+  /// channel turned out to belong to a session the SIM reset has ended.
+  Future<void> _dropStaleOmapiChannels() async {
+    try {
+      await _adapter.cleanupChannels();
+    } catch (error) {
+      _log.info('Stale OMAPI channel cleanup failed (ignored): $error');
+    }
+  }
+
   bool _isProfileSwitchTransientError(Object error) {
     if (error is CardBusyException) return true;
     // Straight after a switch the card is being reset by the host: it refuses
@@ -2642,6 +2668,10 @@ class _ProfilesScreenState extends State<ProfilesScreen>
     var retryAfterPassword = false;
     var switchVerified = false;
     var omapiSwitchResponseLost = false;
+    // Set once the card has accepted the enable/disable command. From then on
+    // the SIM is being reset by the host, so OMAPI channel and reader errors
+    // are expected for a while and verification rides them out.
+    var switchCommandAccepted = false;
     void ensureCurrentSwitch() {
       if (switchGeneration != _profileSwitchGeneration) {
         throw AppException(
@@ -2693,6 +2723,7 @@ class _ProfilesScreenState extends State<ProfilesScreen>
                             useChannel: channel,
                           );
                     commandCompleted = true;
+                    switchCommandAccepted = true;
                     if (isRefresh) {
                       refreshRequested = true;
                       _log.info(
@@ -2764,13 +2795,35 @@ class _ProfilesScreenState extends State<ProfilesScreen>
               }
 
               final listedProfiles = await _adapter.runExclusive(() async {
-                await _adapter.connect(reader);
-                final channel = await _manager.openSession();
+                try {
+                  await _adapter.connect(reader);
+                } catch (error) {
+                  // A handle left over from before the reset: drop all
+                  // logical channels so the next attempt starts clean.
+                  if (isOmapiStaleChannelError(error)) {
+                    await _dropStaleOmapiChannels();
+                  }
+                  rethrow;
+                }
+                final Channel channel;
+                try {
+                  channel = await _manager.openSession();
+                } catch (error) {
+                  if (isOmapiStaleChannelError(error)) {
+                    await _dropStaleOmapiChannels();
+                  }
+                  rethrow;
+                }
                 var readCompleted = false;
                 try {
                   final profiles = await _fetchProfiles(channel, reader);
                   readCompleted = true;
                   return profiles;
+                } catch (error) {
+                  if (isOmapiStaleChannelError(error)) {
+                    await _dropStaleOmapiChannels();
+                  }
+                  rethrow;
                 } finally {
                   if (readCompleted &&
                       switchGeneration == _profileSwitchGeneration) {
@@ -2805,7 +2858,7 @@ class _ProfilesScreenState extends State<ProfilesScreen>
                 switchGeneration == _profileSwitchGeneration &&
                 !isOmapiSessionCorruptedError(error) &&
                 (_isProfileSwitchTransientError(error) ||
-                    (omapiSwitchResponseLost &&
+                    ((omapiSwitchResponseLost || switchCommandAccepted) &&
                         isOmapiReaderReloadingError(error))),
           );
       ensureCurrentSwitch();

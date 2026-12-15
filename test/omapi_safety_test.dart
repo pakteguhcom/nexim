@@ -441,4 +441,27 @@ void main() {
       await adapter.disconnect();
     },
   );
+
+  test('stale channel handles are recognised as recoverable', () {
+    final tracker = OmapiChannelOwnershipTracker();
+    final token = tracker.claim(3);
+    tracker.clear();
+    Object? caught;
+    try {
+      tracker.ensureOwned(3, token);
+    } catch (e) {
+      caught = e;
+    }
+    expect(caught, isNotNull);
+    expect(isOmapiStaleChannelError(caught!), isTrue);
+    expect(
+      isOmapiStaleChannelError(
+        AppException(
+          AppErrorCode.ERROR_OMAPI_CHANNEL_OPEN_FAILED,
+          message: 'No free OMAPI logical channel handle slots',
+        ),
+      ),
+      isFalse,
+    );
+  });
 }
