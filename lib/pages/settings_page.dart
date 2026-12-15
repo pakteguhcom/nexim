@@ -13,6 +13,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 import 'notification_history_page.dart';
+import 'settings/developer_page.dart';
 import 'settings/aid_settings_page.dart';
 import 'settings/notifications_settings_page.dart';
 import 'settings/stats_settings_page.dart';
@@ -378,6 +379,7 @@ class SettingsPage extends StatelessWidget {
                   context,
                   title: l10n.about,
                   children: [
+                    _buildDeveloperLink(context, width),
                     _buildVersionTile(context, width),
                     _buildUpdateCheckSwitcher(context, width),
                   ],
@@ -1837,6 +1839,42 @@ class SettingsPage extends StatelessWidget {
             child: Text(AppLocalizations.of(context)!.save),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildDeveloperLink(BuildContext context, double screenWidth) {
+    final l10n = AppLocalizations.of(context)!;
+    return _buildResponsiveTile(
+      context,
+      screenWidth: screenWidth,
+      icon: Container(
+        width: 40,
+        height: 40,
+        decoration: const BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: NeximGradients.signal,
+        ),
+        alignment: Alignment.center,
+        child: const Text(
+          DeveloperInfo.initials,
+          style: TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
+            color: Colors.white,
+            letterSpacing: 0.5,
+          ),
+        ),
+      ),
+      title: l10n.aboutDeveloper,
+      subtitle: DeveloperInfo.name,
+      child: Icon(
+        Icons.chevron_right,
+        color: AppTheme.onSurfaceVerySubtle(context),
+      ),
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => const DeveloperPage()),
       ),
     );
   }

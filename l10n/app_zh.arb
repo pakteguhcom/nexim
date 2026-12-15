@@ -1213,5 +1213,18 @@
   },
   "errorReportFailed": "无法发送报告，请检查您的连接并重试。",
   "linklanPasswordHint": "6 位卡密码 (默认：EID的最后六位)",
-  "omapiSwitchOutcomeUnknown": "The SIM reloaded during the profile switch and the result could not be read back. The switch may already have taken effect; refresh the profile list before trying again."
+  "omapiSwitchOutcomeUnknown": "The SIM reloaded during the profile switch and the result could not be read back. The switch may already have taken effect; refresh the profile list before trying again.",
+  "aboutDeveloper": "关于开发者",
+  "aboutDeveloperSubtitle": "这款应用背后的人",
+  "developerRole": "创始人兼首席开发者",
+  "developerTagline": "专注打造安静、可靠的 eSIM 管理工具。",
+  "getInTouch": "联系方式",
+  "contactWebsite": "网站",
+  "contactEmail": "电子邮件",
+  "contactWhatsApp": "WhatsApp",
+  "contactHint": "点按打开 · 长按复制",
+  "contactCopied": "已复制：{value}",
+  "thisApp": "本应用",
+  "builtOnNekokoLpa": "基于开源项目 NekokoLPA2（MIT 许可证）。并非 NekokoLPA 官方产品。",
+  "craftedInIndonesia": "印度尼西亚制作"
 }

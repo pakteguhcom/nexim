@@ -1213,5 +1213,18 @@
   },
   "errorReportFailed": "Couldn't send the report. Check your connection and try again.",
   "linklanPasswordHint": "6-digit card password (default: last six digits of the EID)",
-  "omapiSwitchOutcomeUnknown": "The SIM reloaded during the profile switch and the result could not be read back. The switch may already have taken effect; refresh the profile list before trying again."
+  "omapiSwitchOutcomeUnknown": "The SIM reloaded during the profile switch and the result could not be read back. The switch may already have taken effect; refresh the profile list before trying again.",
+  "aboutDeveloper": "開発者について",
+  "aboutDeveloperSubtitle": "このアプリを作っている人",
+  "developerRole": "創設者・リード開発者",
+  "developerTagline": "eSIM を管理するための、落ち着いて信頼できるツールを作っています。",
+  "getInTouch": "お問い合わせ",
+  "contactWebsite": "ウェブサイト",
+  "contactEmail": "メール",
+  "contactWhatsApp": "WhatsApp",
+  "contactHint": "タップで開く・長押しでコピー",
+  "contactCopied": "コピーしました: {value}",
+  "thisApp": "このアプリ",
+  "builtOnNekokoLpa": "オープンソースの NekokoLPA2 プロジェクト（MIT ライセンス）をベースにしています。NekokoLPA の公式製品ではありません。",
+  "craftedInIndonesia": "インドネシアで制作"
 }

@@ -5782,6 +5782,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The SIM reloaded during the profile switch and the result could not be read back. The switch may already have taken effect; refresh the profile list before trying again.'**
   String get omapiSwitchOutcomeUnknown;
+
+  /// No description provided for @aboutDeveloper.
+  ///
+  /// In en, this message translates to:
+  /// **'About the developer'**
+  String get aboutDeveloper;
+
+  /// No description provided for @aboutDeveloperSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The person behind this app'**
+  String get aboutDeveloperSubtitle;
+
+  /// No description provided for @developerRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Founder & lead developer'**
+  String get developerRole;
+
+  /// No description provided for @developerTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Building calm, dependable tools for managing eSIMs.'**
+  String get developerTagline;
+
+  /// No description provided for @getInTouch.
+  ///
+  /// In en, this message translates to:
+  /// **'Get in touch'**
+  String get getInTouch;
+
+  /// No description provided for @contactWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get contactWebsite;
+
+  /// No description provided for @contactEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get contactEmail;
+
+  /// No description provided for @contactWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get contactWhatsApp;
+
+  /// No description provided for @contactHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to open · long-press to copy'**
+  String get contactHint;
+
+  /// No description provided for @contactCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied: {value}'**
+  String contactCopied(String value);
+
+  /// No description provided for @thisApp.
+  ///
+  /// In en, this message translates to:
+  /// **'This app'**
+  String get thisApp;
+
+  /// No description provided for @builtOnNekokoLpa.
+  ///
+  /// In en, this message translates to:
+  /// **'Built on the open-source NekokoLPA2 project (MIT license). Not an official NekokoLPA product.'**
+  String get builtOnNekokoLpa;
+
+  /// No description provided for @craftedInIndonesia.
+  ///
+  /// In en, this message translates to:
+  /// **'Crafted in Indonesia'**
+  String get craftedInIndonesia;
 }
 
 class _AppLocalizationsDelegate

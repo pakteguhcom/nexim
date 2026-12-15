@@ -3178,4 +3178,47 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get omapiSwitchOutcomeUnknown =>
       'The SIM reloaded during the profile switch and the result could not be read back. The switch may already have taken effect; refresh the profile list before trying again.';
+
+  @override
+  String get aboutDeveloper => 'À propos du développeur';
+
+  @override
+  String get aboutDeveloperSubtitle => 'La personne derrière cette application';
+
+  @override
+  String get developerRole => 'Fondateur et développeur principal';
+
+  @override
+  String get developerTagline =>
+      'Conçoit des outils sereins et fiables pour gérer les eSIM.';
+
+  @override
+  String get getInTouch => 'Contact';
+
+  @override
+  String get contactWebsite => 'Site web';
+
+  @override
+  String get contactEmail => 'E-mail';
+
+  @override
+  String get contactWhatsApp => 'WhatsApp';
+
+  @override
+  String get contactHint => 'Touchez pour ouvrir · appui long pour copier';
+
+  @override
+  String contactCopied(String value) {
+    return 'Copié : $value';
+  }
+
+  @override
+  String get thisApp => 'Cette application';
+
+  @override
+  String get builtOnNekokoLpa =>
+      'Basée sur le projet open source NekokoLPA2 (licence MIT). Ce n\'est pas un produit officiel NekokoLPA.';
+
+  @override
+  String get craftedInIndonesia => 'Conçu en Indonésie';
 }

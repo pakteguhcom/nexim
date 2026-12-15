@@ -3076,4 +3076,46 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get omapiSwitchOutcomeUnknown =>
       'The SIM reloaded during the profile switch and the result could not be read back. The switch may already have taken effect; refresh the profile list before trying again.';
+
+  @override
+  String get aboutDeveloper => '개발자 정보';
+
+  @override
+  String get aboutDeveloperSubtitle => '이 앱을 만든 사람';
+
+  @override
+  String get developerRole => '창립자 · 수석 개발자';
+
+  @override
+  String get developerTagline => 'eSIM 관리를 위한 차분하고 믿을 수 있는 도구를 만듭니다.';
+
+  @override
+  String get getInTouch => '연락하기';
+
+  @override
+  String get contactWebsite => '웹사이트';
+
+  @override
+  String get contactEmail => '이메일';
+
+  @override
+  String get contactWhatsApp => 'WhatsApp';
+
+  @override
+  String get contactHint => '탭하여 열기 · 길게 눌러 복사';
+
+  @override
+  String contactCopied(String value) {
+    return '복사됨: $value';
+  }
+
+  @override
+  String get thisApp => '이 앱';
+
+  @override
+  String get builtOnNekokoLpa =>
+      '오픈 소스 NekokoLPA2 프로젝트(MIT 라이선스)를 기반으로 합니다. NekokoLPA 공식 제품이 아닙니다.';
+
+  @override
+  String get craftedInIndonesia => '인도네시아에서 제작';
 }

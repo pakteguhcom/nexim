@@ -3031,6 +3031,48 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get omapiSwitchOutcomeUnknown =>
       'The SIM reloaded during the profile switch and the result could not be read back. The switch may already have taken effect; refresh the profile list before trying again.';
+
+  @override
+  String get aboutDeveloper => '关于开发者';
+
+  @override
+  String get aboutDeveloperSubtitle => '这款应用背后的人';
+
+  @override
+  String get developerRole => '创始人兼首席开发者';
+
+  @override
+  String get developerTagline => '专注打造安静、可靠的 eSIM 管理工具。';
+
+  @override
+  String get getInTouch => '联系方式';
+
+  @override
+  String get contactWebsite => '网站';
+
+  @override
+  String get contactEmail => '电子邮件';
+
+  @override
+  String get contactWhatsApp => 'WhatsApp';
+
+  @override
+  String get contactHint => '点按打开 · 长按复制';
+
+  @override
+  String contactCopied(String value) {
+    return '已复制：$value';
+  }
+
+  @override
+  String get thisApp => '本应用';
+
+  @override
+  String get builtOnNekokoLpa =>
+      '基于开源项目 NekokoLPA2（MIT 许可证）。并非 NekokoLPA 官方产品。';
+
+  @override
+  String get craftedInIndonesia => '印度尼西亚制作';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -6077,4 +6119,45 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String get omapiSwitchOutcomeUnknown =>
       'The SIM reloaded during the profile switch and the result could not be read back. The switch may already have taken effect; refresh the profile list before trying again.';
+
+  @override
+  String get aboutDeveloper => '關於開發者';
+
+  @override
+  String get aboutDeveloperSubtitle => '這款應用程式背後的人';
+
+  @override
+  String get developerRole => '創辦人兼首席開發者';
+
+  @override
+  String get developerTagline => '專注打造安靜、可靠的 eSIM 管理工具。';
+
+  @override
+  String get getInTouch => '聯絡方式';
+
+  @override
+  String get contactWebsite => '網站';
+
+  @override
+  String get contactEmail => '電子郵件';
+
+  @override
+  String get contactWhatsApp => 'WhatsApp';
+
+  @override
+  String get contactHint => '輕觸開啟 · 長按複製';
+
+  @override
+  String contactCopied(String value) {
+    return '已複製：$value';
+  }
+
+  @override
+  String get thisApp => '本應用程式';
+
+  @override
+  String get builtOnNekokoLpa => '基於開源專案 NekokoLPA2（MIT 授權）。並非 NekokoLPA 官方產品。';
+
+  @override
+  String get craftedInIndonesia => '印尼製作';
 }

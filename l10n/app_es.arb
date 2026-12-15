@@ -1213,5 +1213,18 @@
   },
   "errorReportFailed": "Couldn't send the report. Check your connection and try again.",
   "linklanPasswordHint": "6-digit card password (default: last six digits of the EID)",
-  "omapiSwitchOutcomeUnknown": "The SIM reloaded during the profile switch and the result could not be read back. The switch may already have taken effect; refresh the profile list before trying again."
+  "omapiSwitchOutcomeUnknown": "The SIM reloaded during the profile switch and the result could not be read back. The switch may already have taken effect; refresh the profile list before trying again.",
+  "aboutDeveloper": "Acerca del desarrollador",
+  "aboutDeveloperSubtitle": "La persona detrás de esta app",
+  "developerRole": "Fundador y desarrollador principal",
+  "developerTagline": "Creando herramientas tranquilas y fiables para gestionar eSIM.",
+  "getInTouch": "Contacto",
+  "contactWebsite": "Sitio web",
+  "contactEmail": "Correo",
+  "contactWhatsApp": "WhatsApp",
+  "contactHint": "Toca para abrir · mantén pulsado para copiar",
+  "contactCopied": "Copiado: {value}",
+  "thisApp": "Esta app",
+  "builtOnNekokoLpa": "Basada en el proyecto de código abierto NekokoLPA2 (licencia MIT). No es un producto oficial de NekokoLPA.",
+  "craftedInIndonesia": "Hecho en Indonesia"
 }
