@@ -65,6 +65,15 @@ android {
     }
 
     signingConfigs {
+        // eXim (compat): signed with NekokoLPA2's intentionally public
+        // Community key so cards whose ARA-M only lists c47350c7... accept it.
+        // Anyone can sign with this key: never use it for the main Nexim app.
+        create("communityPublic") {
+            storeFile = file("community-public.jks")
+            storePassword = "CommunityKey"
+            keyAlias = "communitykey"
+            keyPassword = "CommunityKey"
+        }
         create("nexim") {
             if (neximHasReleaseKey) {
                 storeFile = file(neximStoreFile!!)
@@ -86,6 +95,13 @@ android {
                 else signingConfigs.getByName("debug")
         }
 
+        create("compat") {
+            dimension = "version"
+            applicationId = "com.pakteguh.nexim.compat"
+            manifestPlaceholders["appName"] = "eXim"
+            signingConfig = signingConfigs.getByName("communityPublic")
+        }
+
         create("privileged") {
             dimension = "version"
             applicationId = "com.pakteguh.nexim.rooted"
@@ -99,6 +115,9 @@ android {
     // Public rooted builds share the Community dolphin artwork.
     sourceSets {
         getByName("privileged") {
+            res.setSrcDirs(listOf("src/community/res"))
+        }
+        getByName("compat") {
             res.setSrcDirs(listOf("src/community/res"))
         }
     }

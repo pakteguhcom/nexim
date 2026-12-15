@@ -93,11 +93,22 @@ Cara mengatasinya, dari yang paling disarankan:
 5. **Pembaca eksternal**: pembaca Bluetooth atau USB tidak memerlukan ARA-M
    sama sekali, jadi selalu bisa dijadikan alternatif.
 
-Yang **tidak boleh** dilakukan: menandatangani Nexim dengan kunci
-"community" NekokoLPA (`android/app/community.jks`, kata sandinya publik)
-agar lolos ARA-M. Itu sama dengan menyamar sebagai aplikasi lain:
-melanggar `BRANDING.md`, menipu vendor kartu dan pengguna, dan Google Play
-akan menolak karena kuncinya bukan milik Anda.
+6. **eXim (varian kompatibel)**: aplikasi yang sama dengan nama **eXim**
+   dan paket `com.pakteguh.nexim.compat`, ditandatangani dengan kunci
+   Community NekokoLPA2 yang memang sengaja dipublikasikan
+   (`android/app/community-public.jks`, SHA-1 `c47350c7…`). Kartu yang
+   ARA-M-nya hanya mengizinkan NekokoLPA akan menerimanya. Dirilis otomatis
+   bersama Nexim sebagai `eXim-<versi>-*.apk`.
+
+   Batasannya:
+   - Kuncinya publik, jadi siapa pun bisa membuat APK bertanda tangan sama
+     dengan paket `com.pakteguh.nexim.compat`. Pasang eXim **hanya** dari
+     halaman rilis resmi; jangan pernah memakai kunci ini untuk Nexim utama.
+   - Hanya untuk unduhan langsung, tidak untuk Google Play.
+   - Jangan memakai nama/paket NekokoLPA (`ee.nekoko.nlpa2`) dan jangan
+     menyebut eXim sebagai produk resmi NekokoLPA (`BRANDING.md`).
+   - Update eXim dari feed hanya muncul untuk entri yang mencantumkan
+     `c47350c7ba682b34a3e584a0d58463ea42b1ad73` di `signatures`.
 
 ## 3. Membuat kunci tanda tangan (sekali saja)
 

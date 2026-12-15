@@ -149,6 +149,8 @@ class AppSettings extends ChangeNotifier {
   }
 
   String get appName {
+    const nameOverride = String.fromEnvironment('NEXIM_APP_NAME');
+    if (nameOverride.isNotEmpty) return nameOverride;
     final v = variant;
     if (v == 'esim9') return '9eSIM';
     if (v == 'community') return 'Nexim';

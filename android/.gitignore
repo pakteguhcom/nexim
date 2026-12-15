@@ -12,3 +12,7 @@ GeneratedPluginRegistrant.java
 key.properties
 **/*.keystore
 **/*.jks
+
+# The NekokoLPA2 Community key is intentionally public (password
+# "CommunityKey"); it signs only the eXim compat build.
+!app/community-public.jks

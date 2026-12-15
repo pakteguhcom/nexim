@@ -22,5 +22,7 @@ const bool kSentryEnabled = kSentryDsn != '';
 const bool kUpstreamServices = bool.fromEnvironment('NEXIM_UPSTREAM_SERVICES');
 
 class AppConfig {
-  static const String appName = 'Nexim';
+  /// Display name. The eXim compat build passes NEXIM_APP_NAME=eXim.
+  static const String appName =
+      String.fromEnvironment('NEXIM_APP_NAME', defaultValue: 'Nexim');
 }

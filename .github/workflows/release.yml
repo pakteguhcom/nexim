@@ -120,6 +120,16 @@ jobs:
           done
           flutter build apk "${args[@]}" "${small[@]}"
           mv build/app/outputs/flutter-apk/app-community-release.apk apks/universal.apk
+          # eXim: compat build signed with NekokoLPA2's public Community key,
+          # for cards whose ARA-M only allows NekokoLPA (c47350c7...).
+          mkdir -p apks-exim
+          exim=(--release --flavor compat --dart-define=APP_VARIANT=community --dart-define=NEXIM_APP_NAME=eXim --dart-define=GM_PSK_URL=$GM_PSK_URL "${small[@]}")
+          for abi in arm64-v8a:android-arm64 armeabi-v7a:android-arm; do
+            flutter build apk "${exim[@]}" --target-platform "${abi#*:}"
+            mv build/app/outputs/flutter-apk/app-compat-release.apk "apks-exim/${abi%%:*}.apk"
+          done
+          flutter build apk "${exim[@]}"
+          mv build/app/outputs/flutter-apk/app-compat-release.apk apks-exim/universal.apk
           # The Play bundle keeps uncompressed libraries; Play splits it per device.
           flutter build appbundle "${args[@]}"
       - name: Verify signature and package
@@ -134,6 +144,12 @@ jobs:
               echo "::error::$apk is debug-signed"; exit 1
             fi
             cp "$apk" "dist/${APP_ID}-${V}-$(basename "$apk")"
+          done
+          for apk in apks-exim/*.apk; do
+            "$apksigner" verify --print-certs "$apk" | tee dist/signer.txt
+            grep -qi "c47350c7ba682b34a3e584a0d58463ea42b1ad73" dist/signer.txt \
+              || { echo "::error::$apk is not signed with the Community key"; exit 1; }
+            cp "$apk" "dist/eXim-${V}-$(basename "$apk")"
           done
           cp build/app/outputs/bundle/communityRelease/app-community-release.aab "dist/${APP_ID}-${V}-play.aab"
       - uses: actions/upload-artifact@v4
@@ -234,6 +250,7 @@ jobs:
           | \`*-arm64-v8a.apk\` | Android, most phones from 2017 on (pick this one) |
           | \`*-armeabi-v7a.apk\` | Android, older 32-bit phones |
           | \`*-universal.apk\` | Android, any device (larger) |
+          | \`eXim-*.apk\` | **eXim**: same app for eSIM cards that only allow NekokoLPA (ARA-M \`c47350c7…\`). Signed with NekokoLPA2's public Community key, so only install it from this page. |
           | \`*-play.aab\` | Android App Bundle for Google Play upload (do not install directly) |
           | \`*.windows-*-setup.exe\` / \`*.zip\` | Windows x64 |
           | \`*.linux-*.tar.gz\` | Linux x64 |
