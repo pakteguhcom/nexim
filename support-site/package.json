@@ -1,0 +1,15 @@
+{
+  "name": "exim-support",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Support site for the eXim eSIM manager (exim.pakteguh.com)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "type": "module"
+}
