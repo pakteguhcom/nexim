@@ -2,28 +2,28 @@
   "android": {
     "community": [
       {
-        "version": "1.0.0",
-        "build": 1,
-        "url": "https://github.com/pakteguhcom/nexim/releases/tag/v1.0.0%2B1",
-        "download_url": "https://github.com/pakteguhcom/nexim/releases/download/v1.0.0%2B1/eXim-1.0.0-1-arm64-v8a.apk",
+        "version": "1.1.0",
+        "build": 2,
+        "url": "https://github.com/pakteguhcom/nexim/releases/tag/v1.1.0%2B2",
+        "download_url": "https://github.com/pakteguhcom/nexim/releases/download/v1.1.0%2B2/eXim-1.1.0-2-arm64-v8a.apk",
         "signatures": [
           "c47350c7ba682b34a3e584a0d58463ea42b1ad73"
         ],
-        "changelog": "First release of Nexim, an independent redesign based on NekokoLPA2 2.8.2\n(MIT).\n\n### Added\n- New design system and visual identity (\"quiet sci-fi\" theme, Nexim mark\n  and icons, glass navigation dock, live-profile ring, monospaced EID/ICCID).\n- Own application IDs (`com.pakteguh.nexim`), signing and update feed.\n\n### Changed\n- Services run by the upstream NekokoLPA project are off: Nekoko Cloud\n  statistics, operator-icon fetching, the eSIM.gg ICCID status lookup, the\n  web CORS proxies and links to the upstream shop. Builds can opt back in\n  with `--dart-define=NEXIM_UPSTREAM_SERVICES=true`.\n- The app identifies itself to SM-DP+ servers as `Nexim/...`.\n- Nexim no longer claims `install.lpa.ee` / `esimsetup.lpa.ee` links."
+        "changelog": "- **Bahasa Indonesia**: seluruh aplikasi kini tersedia dalam Bahasa Indonesia\n  (Pengaturan → Bahasa, atau ikuti bahasa sistem).\n- **Panduan awal**: tiga layar pengenalan saat pertama dibuka — memasang\n  kartu, memilih slot, dan arti “Access Denied”. Bisa dibuka lagi dari\n  Pengaturan → Tentang.\n- **Pesan error lebih jelas**: error umum (koneksi kartu di-reset setelah\n  ganti profil, kartu sibuk, tidak ada internet, waktu habis) dijelaskan\n  dengan bahasa sederhana. Detail teknis tetap bisa dilihat dan disalin.\n- **Tombol Bantuan & Pusat Bantuan**: tautan langsung ke solusi di\n  exim.pakteguh.com dari layar error, Pengaturan, dan halaman Pengembang.\n- **Unduh profil**: peringatan “kode aktivasi wajib diisi” tidak lagi muncul\n  sebelum Anda menekan Lanjutkan.\n- **Pembaruan otomatis**: Nexim dan eXim kini punya kanal pembaruan\n  masing-masing, sehingga tidak tertukar.\n- **Aksesibilitas**: tampilan tetap rapi dengan ukuran teks besar, dan\n  kontras teks pada mode terang ditingkatkan."
       }
     ]
   },
   "android-armeabi-v7a": {
     "community": [
       {
-        "version": "1.0.0",
-        "build": 1,
-        "url": "https://github.com/pakteguhcom/nexim/releases/tag/v1.0.0%2B1",
-        "download_url": "https://github.com/pakteguhcom/nexim/releases/download/v1.0.0%2B1/eXim-1.0.0-1-armeabi-v7a.apk",
+        "version": "1.1.0",
+        "build": 2,
+        "url": "https://github.com/pakteguhcom/nexim/releases/tag/v1.1.0%2B2",
+        "download_url": "https://github.com/pakteguhcom/nexim/releases/download/v1.1.0%2B2/eXim-1.1.0-2-armeabi-v7a.apk",
         "signatures": [
           "c47350c7ba682b34a3e584a0d58463ea42b1ad73"
         ],
-        "changelog": "First release of Nexim, an independent redesign based on NekokoLPA2 2.8.2\n(MIT).\n\n### Added\n- New design system and visual identity (\"quiet sci-fi\" theme, Nexim mark\n  and icons, glass navigation dock, live-profile ring, monospaced EID/ICCID).\n- Own application IDs (`com.pakteguh.nexim`), signing and update feed.\n\n### Changed\n- Services run by the upstream NekokoLPA project are off: Nekoko Cloud\n  statistics, operator-icon fetching, the eSIM.gg ICCID status lookup, the\n  web CORS proxies and links to the upstream shop. Builds can opt back in\n  with `--dart-define=NEXIM_UPSTREAM_SERVICES=true`.\n- The app identifies itself to SM-DP+ servers as `Nexim/...`.\n- Nexim no longer claims `install.lpa.ee` / `esimsetup.lpa.ee` links."
+        "changelog": "- **Bahasa Indonesia**: seluruh aplikasi kini tersedia dalam Bahasa Indonesia\n  (Pengaturan → Bahasa, atau ikuti bahasa sistem).\n- **Panduan awal**: tiga layar pengenalan saat pertama dibuka — memasang\n  kartu, memilih slot, dan arti “Access Denied”. Bisa dibuka lagi dari\n  Pengaturan → Tentang.\n- **Pesan error lebih jelas**: error umum (koneksi kartu di-reset setelah\n  ganti profil, kartu sibuk, tidak ada internet, waktu habis) dijelaskan\n  dengan bahasa sederhana. Detail teknis tetap bisa dilihat dan disalin.\n- **Tombol Bantuan & Pusat Bantuan**: tautan langsung ke solusi di\n  exim.pakteguh.com dari layar error, Pengaturan, dan halaman Pengembang.\n- **Unduh profil**: peringatan “kode aktivasi wajib diisi” tidak lagi muncul\n  sebelum Anda menekan Lanjutkan.\n- **Pembaruan otomatis**: Nexim dan eXim kini punya kanal pembaruan\n  masing-masing, sehingga tidak tertukar.\n- **Aksesibilitas**: tampilan tetap rapi dengan ukuran teks besar, dan\n  kontras teks pada mode terang ditingkatkan."
       }
     ]
   }
