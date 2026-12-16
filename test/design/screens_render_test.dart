@@ -24,6 +24,10 @@ import 'package:nlpa2/pages/settings/reader_types_settings_page.dart';
 import 'package:nlpa2/pages/settings/redaction_settings_page.dart';
 import 'package:nlpa2/pages/settings/tags_and_reminders_page.dart';
 import 'package:nlpa2/pages/settings_page.dart';
+import 'package:nlpa2/pages/onboarding_page.dart';
+import 'package:nlpa2/utils/error_codes.dart';
+import 'package:nlpa2/widgets/profiles_screen/error_state.dart';
+import 'package:nlpa2/widgets/profiles_screen/state_messages.dart';
 import 'package:nlpa2/models/asn1/rsp_definitions.g.dart'
     show EUICCInfo2, EuiccConfiguredDataResponse;
 import 'package:nlpa2/theme/app_theme.dart';
@@ -71,6 +75,22 @@ final Map<String, Widget Function()> screens = {
   'tags': () => const TagsAndRemindersPage(),
   'aram': () => const AramInfoPage(),
   'developer': () => const DeveloperPage(),
+  'onboarding': () => const OnboardingPage(),
+  'error_stale': () => Scaffold(
+    body: ErrorState(
+      error: AppException(
+        AppErrorCode.ERROR_OMAPI_CHANNEL_OPEN_FAILED,
+        message: 'OMAPI channel handle 3 is stale',
+      ),
+      onRetry: () {},
+    ),
+  ),
+  'error_generic': () => Scaffold(
+    body: ErrorState(error: StateError('6A88 referenced data not found'), onRetry: () {}),
+  ),
+  'access_denied': () => Scaffold(
+    body: AramFailedState(onRetry: () {}, onAboutAram: () {}),
+  ),
   'download': () {
     final adapter = OmapiAdapter();
     return DownloadProfilePage(
@@ -101,6 +121,13 @@ void main() {
   final enabled = Platform.environment.containsKey('NEXIM_RENDER');
   final only = Platform.environment['NEXIM_SCREENS']?.split(',');
   final themes = (Platform.environment['NEXIM_THEMES'] ?? 'dark').split(',');
+  final localeName = Platform.environment['NEXIM_LOCALE'];
+  final textScale =
+      double.tryParse(Platform.environment['NEXIM_TEXT_SCALE'] ?? '') ?? 1.0;
+  final suffix = [
+    if (localeName != null) localeName,
+    if (textScale != 1.0) 'x$textScale',
+  ].map((s) => '_$s').join();
 
   setUpAll(() async {
     if (!enabled) return;
@@ -138,6 +165,13 @@ void main() {
               GlobalCupertinoLocalizations.delegate,
             ],
             supportedLocales: AppLocalizations.supportedLocales,
+            locale: localeName == null ? null : Locale(localeName),
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: TextScaler.linear(textScale)),
+              child: child!,
+            ),
             home: entry.value(),
           ),
         );
@@ -153,7 +187,7 @@ void main() {
         }
         await expectLater(
           find.byType(MaterialApp),
-          matchesGoldenFile('goldens/screens/${entry.key}_$theme.png'),
+          matchesGoldenFile('goldens/screens/${entry.key}_$theme$suffix.png'),
         );
         await tester.pumpWidget(const SizedBox());
         await tester.pump(const Duration(minutes: 1));

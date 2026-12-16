@@ -1181,6 +1181,7 @@ section {
   gap: 10px;
 }
 .accordion details {
+  scroll-margin-top: 96px;
   border-radius: 18px;
   border: 1px solid var(--line);
   background: linear-gradient(160deg, rgba(22, 31, 61, 0.5), rgba(11, 16, 32, 0.5));

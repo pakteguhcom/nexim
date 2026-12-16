@@ -3188,4 +3188,91 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get craftedInIndonesia => 'Crafted in Indonesia';
+
+  @override
+  String get help => 'Help';
+
+  @override
+  String get helpCenter => 'Help center';
+
+  @override
+  String get helpCenterSubtitle => 'Guides, troubleshooting and FAQ';
+
+  @override
+  String get technicalDetails => 'Technical details';
+
+  @override
+  String get errorConnectionLostTitle => 'Connection to the card was reset';
+
+  @override
+  String get errorConnectionLostMessage =>
+      'The phone reset the SIM card, usually right after switching profiles. Wait a few seconds, then tap Retry.';
+
+  @override
+  String get errorCardBusyTitle => 'Card is busy';
+
+  @override
+  String get errorCardBusyMessage =>
+      'Another operation is still using the card. Wait until it finishes, then try again.';
+
+  @override
+  String get errorNetworkTitle => 'No internet connection';
+
+  @override
+  String get errorNetworkMessage =>
+      'The carrier server could not be reached. Check your mobile data or Wi-Fi, then try again.';
+
+  @override
+  String get errorTimeoutTitle => 'The operation took too long';
+
+  @override
+  String get errorTimeoutMessage =>
+      'The card or the server did not answer in time. Try again; if it keeps happening, re-insert the card.';
+
+  @override
+  String get errorGenericMessage =>
+      'Something went wrong while talking to the card. Try again, or open Help for the most common fixes.';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingStart => 'Get started';
+
+  @override
+  String get onboardingWelcomeTitle => 'Insert your eSIM card';
+
+  @override
+  String onboardingWelcomeBody(String appName) {
+    return '$appName manages removable eSIM cards (eUICC). Put the card in a SIM slot of this phone, or connect a USB or Bluetooth card reader.';
+  }
+
+  @override
+  String get onboardingSlotTitle => 'Choose the slot';
+
+  @override
+  String get onboardingSlotBody =>
+      'At the top of the home screen, pick where the card is: SIM 1, SIM 2 or your reader. When it works, you see the card\'s EID and its profiles.';
+
+  @override
+  String get onboardingAccessTitle => 'If you see “Access Denied”';
+
+  @override
+  String get onboardingAccessBody =>
+      'The card is read, but its access rules (ARA-M) do not allow this app. The card decides which apps may manage it; the phone cannot change that. Cards made for NekokoLPA work with eXim. Help has the full explanation.';
+
+  @override
+  String get onboardingShowAgain => 'Show introduction';
+
+  @override
+  String get onboardingShowAgainSubtitle => 'See the first-start guide again';
+
+  @override
+  String get redactionTitle => 'Redaction';
+
+  @override
+  String get redactionSubtitle => 'Control on-screen privacy for profile data';
 }

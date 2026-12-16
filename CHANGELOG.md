@@ -4,6 +4,41 @@ All notable changes to Nexim are documented in this file.
 
 ## [Unreleased]
 
+## [1.1.0+2] - 2026-12-16
+
+### Catatan rilis
+- **Bahasa Indonesia**: seluruh aplikasi kini tersedia dalam Bahasa Indonesia
+  (Pengaturan → Bahasa, atau ikuti bahasa sistem).
+- **Panduan awal**: tiga layar pengenalan saat pertama dibuka — memasang
+  kartu, memilih slot, dan arti “Access Denied”. Bisa dibuka lagi dari
+  Pengaturan → Tentang.
+- **Pesan error lebih jelas**: error umum (koneksi kartu di-reset setelah
+  ganti profil, kartu sibuk, tidak ada internet, waktu habis) dijelaskan
+  dengan bahasa sederhana. Detail teknis tetap bisa dilihat dan disalin.
+- **Tombol Bantuan & Pusat Bantuan**: tautan langsung ke solusi di
+  exim.pakteguh.com dari layar error, Pengaturan, dan halaman Pengembang.
+- **Unduh profil**: peringatan “kode aktivasi wajib diisi” tidak lagi muncul
+  sebelum Anda menekan Lanjutkan.
+- **Pembaruan otomatis**: Nexim dan eXim kini punya kanal pembaruan
+  masing-masing, sehingga tidak tertukar.
+- **Aksesibilitas**: tampilan tetap rapi dengan ukuran teks besar, dan
+  kontras teks pada mode terang ditingkatkan.
+
+### Added
+- Indonesian (`id`) translation of all strings.
+- First-start onboarding (insert card, choose slot, Access Denied).
+- Help button on error states and a Help center entry in Settings and on the
+  developer page, linking to the support site's troubleshooting answers.
+- Separate update feeds (`updates/nexim.json`, `updates/exim.json`) written
+  by the release workflow; release notes now include Indonesian text.
+
+### Changed
+- Common errors are mapped to plain-language messages; the raw error moves
+  to a collapsible "Technical details" section.
+- Download page: validation errors wait for Continue or a real edit.
+- Large-text layouts in Settings and the home header; light-mode secondary
+  text raised to WCAG AA contrast.
+
 ## [1.0.0+1]
 
 First release of Nexim, an independent redesign based on NekokoLPA2 2.8.2

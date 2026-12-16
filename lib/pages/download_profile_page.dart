@@ -84,6 +84,16 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
   bool _showCcInput = false;
   bool _showValidationErrors = false;
   final Set<String> _touchedFields = {};
+  // Text controllers also notify on selection/focus changes; only a real text
+  // edit should count as "touched", otherwise errors show as soon as the page
+  // opens.
+  final Map<String, String> _lastSeenText = {};
+
+  bool _textChanged(String field, TextEditingController controller) {
+    final previous = _lastSeenText[field];
+    _lastSeenText[field] = controller.text;
+    return previous != null && previous != controller.text;
+  }
   
   final FocusNode _fullFocusNode = FocusNode();
   final FocusNode _smdpFocusNode = FocusNode();
@@ -160,16 +170,30 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
     }
     _updateSplitFromFull();
     
+    _lastSeenText['full'] = _controller.text;
+    _lastSeenText['smdp'] = _smdpController.text;
+    _lastSeenText['matchingId'] = _matchingIdController.text;
+    _lastSeenText['cc'] = _ccController.text;
+
     _controller.addListener(_onFullCodeChanged);
     _smdpController.addListener(_onAddressOrMatchingIdChanged);
     _matchingIdController.addListener(_onAddressOrMatchingIdChanged);
     _ccController.addListener(_onSplitCodeChanged);
 
     // Track touches via focus nodes
-    _fullFocusNode.addListener(() { if (!_fullFocusNode.hasFocus) setState(() => _touchedFields.add('full')); });
-    _smdpFocusNode.addListener(() { if (!_smdpFocusNode.hasFocus) setState(() => _touchedFields.add('smdp')); });
-    _matchingIdFocusNode.addListener(() { if (!_matchingIdFocusNode.hasFocus) setState(() => _touchedFields.add('matchingId')); });
-    _ccFocusNode.addListener(() { if (!_ccFocusNode.hasFocus) setState(() => _touchedFields.add('cc')); });
+    // Leaving an empty field is not a mistake yet: "required" errors wait for
+    // the Continue button. Leaving a field with text validates its format.
+    void markOnBlur(FocusNode node, String field, TextEditingController c) {
+      node.addListener(() {
+        if (!node.hasFocus && c.text.trim().isNotEmpty && mounted) {
+          setState(() => _touchedFields.add(field));
+        }
+      });
+    }
+    markOnBlur(_fullFocusNode, 'full', _controller);
+    markOnBlur(_smdpFocusNode, 'smdp', _smdpController);
+    markOnBlur(_matchingIdFocusNode, 'matchingId', _matchingIdController);
+    markOnBlur(_ccFocusNode, 'cc', _ccController);
 
     if (widget.initialCode != null && widget.autoStart && !_isHalDownload) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -180,12 +204,16 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
 
   void _onFullCodeChanged() {
     if (_isInternalUpdating) return;
+    if (!_textChanged('full', _controller)) return;
     _touchedFields.add('full');
     _updateSplitFromFull();
   }
 
   void _onAddressOrMatchingIdChanged() {
     if (_isInternalUpdating) return;
+    final smdpChanged = _textChanged('smdp', _smdpController);
+    final matchingChanged = _textChanged('matchingId', _matchingIdController);
+    if (!smdpChanged && !matchingChanged) return;
     _touchedFields.add('smdp');
     _touchedFields.add('matchingId');
     _updateFullFromSplit();
@@ -193,6 +221,7 @@ class _DownloadProfilePageState extends State<DownloadProfilePage> {
 
   void _onSplitCodeChanged() {
     if (_isInternalUpdating) return;
+    if (!_textChanged('cc', _ccController)) return;
     _touchedFields.add('cc');
     _updateFullFromSplit();
   }

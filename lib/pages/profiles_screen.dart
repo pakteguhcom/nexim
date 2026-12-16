@@ -2127,13 +2127,13 @@ class _ProfilesScreenState extends State<ProfilesScreen>
           'icon': fullHideIdentifiers
               ? Icons.visibility_off_outlined
               : revealIdentifiers
-                  ? Icons.visibility_outlined
-                  : Icons.visibility_off,
+              ? Icons.visibility_outlined
+              : Icons.visibility_off,
           'tooltip': fullHideIdentifiers
               ? 'Show all'
               : revealIdentifiers
-                  ? 'Mask as configured'
-                  : 'Hide all',
+              ? 'Mask as configured'
+              : 'Hide all',
           'onPressed': _handleIdentifierVisibilityToggle,
           'key': 'toggle_identifier_visibility',
         },
@@ -3681,7 +3681,8 @@ class _ProfilesScreenState extends State<ProfilesScreen>
               ),
             )
           else
-            FilledButton(clipBehavior: Clip.antiAlias, 
+            FilledButton(
+              clipBehavior: Clip.antiAlias,
               onPressed: hasLpa
                   ? _handleDeepLinkDownload
                   : _handlePendingSigning,
@@ -5145,7 +5146,8 @@ class _ProfilesScreenState extends State<ProfilesScreen>
             onPressed: () => Navigator.pop(context, null),
             child: Text(AppLocalizations.of(context)!.cancel),
           ),
-          ElevatedButton(clipBehavior: Clip.antiAlias, 
+          ElevatedButton(
+            clipBehavior: Clip.antiAlias,
             onPressed: () => Navigator.pop(context, password),
             child: Text(AppLocalizations.of(context)!.connect),
           ),
@@ -5447,75 +5449,80 @@ class _ProfilesScreenState extends State<ProfilesScreen>
                     : Size.fromHeight(56),
                 child: AppBar(
                   leadingWidth: isExtremelySmall ? 100 : 200,
-                  leading: Padding(
-                    padding: EdgeInsets.only(
-                      left: isWide ? 20 : 12,
-                      top: isExtremelySmall ? 4 : 8,
-                      right: 0,
-                      bottom: 0,
-                    ),
-                    child: Row(
-                      children: [
-                        if (isStockTheme)
-                          Image.asset(AppSettings().logoAsset, height: 24)
-                        else
-                          NeximMark(size: isExtremelySmall ? 22 : 28),
-                        if (!AppSettings().isOnline)
-                          Padding(
-                            padding: const EdgeInsets.only(left: 4),
-                            child: Icon(
-                              Icons.cloud_off_rounded,
-                              size: 14,
-                              color: Colors.redAccent,
+                  // The brand lockup sits in a fixed-height bar; let it grow
+                  // a little with system text size but not past the bar.
+                  leading: MediaQuery.withClampedTextScaling(
+                    maxScaleFactor: 1.25,
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                        left: isWide ? 20 : 12,
+                        top: isExtremelySmall ? 4 : 8,
+                        right: 0,
+                        bottom: 0,
+                      ),
+                      child: Row(
+                        children: [
+                          if (isStockTheme)
+                            Image.asset(AppSettings().logoAsset, height: 24)
+                          else
+                            NeximMark(size: isExtremelySmall ? 22 : 28),
+                          if (!AppSettings().isOnline)
+                            Padding(
+                              padding: const EdgeInsets.only(left: 4),
+                              child: Icon(
+                                Icons.cloud_off_rounded,
+                                size: 14,
+                                color: Colors.redAccent,
+                              ),
                             ),
-                          ),
-                        if (!isExtremelySmall) ...[
-                          Padding(
-                            padding: const EdgeInsets.only(
-                              left: 8,
-                              top: 0,
-                              right: 0,
-                              bottom: 0,
-                            ),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                if (isStockTheme)
+                          if (!isExtremelySmall) ...[
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                left: 8,
+                                top: 0,
+                                right: 0,
+                                bottom: 0,
+                              ),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  if (isStockTheme)
+                                    Text(
+                                      AppSettings().appName,
+                                      style: TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w600,
+                                        color: theme.colorScheme.primary,
+                                        height: 0.9,
+                                      ),
+                                    )
+                                  else
+                                    GradientText(
+                                      AppSettings().appName,
+                                      style: AppTheme.defaultFont(
+                                        fontSize: 19,
+                                        fontWeight: FontWeight.w700,
+                                        letterSpacing: -0.4,
+                                        height: 1.0,
+                                      ),
+                                    ),
                                   Text(
-                                    AppSettings().appName,
+                                    AppSettings().versionDisplay,
                                     style: TextStyle(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.w600,
-                                      color: theme.colorScheme.primary,
-                                      height: 0.9,
-                                    ),
-                                  )
-                                else
-                                  GradientText(
-                                    AppSettings().appName,
-                                    style: AppTheme.defaultFont(
-                                      fontSize: 19,
-                                      fontWeight: FontWeight.w700,
-                                      letterSpacing: -0.4,
-                                      height: 1.0,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w500,
+                                      letterSpacing: isStockTheme ? null : 0.6,
+                                      color: theme.colorScheme.onSurface
+                                          .withValues(alpha: 0.5),
                                     ),
                                   ),
-                                Text(
-                                  AppSettings().versionDisplay,
-                                  style: TextStyle(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w500,
-                                    letterSpacing: isStockTheme ? null : 0.6,
-                                    color: theme.colorScheme.onSurface
-                                        .withValues(alpha: 0.5),
-                                  ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
-                          ),
+                          ],
                         ],
-                      ],
+                      ),
                     ),
                   ),
                   backgroundColor: Colors.transparent,

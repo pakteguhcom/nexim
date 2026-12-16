@@ -9,6 +9,7 @@ import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
 import 'app_localizations_fr.dart';
+import 'app_localizations_id.dart';
 import 'app_localizations_it.dart';
 import 'app_localizations_ja.dart';
 import 'app_localizations_ko.dart';
@@ -105,6 +106,7 @@ abstract class AppLocalizations {
     Locale('en'),
     Locale('es'),
     Locale('fr'),
+    Locale('id'),
     Locale('it'),
     Locale('ja'),
     Locale('ko'),
@@ -5860,6 +5862,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Crafted in Indonesia'**
   String get craftedInIndonesia;
+
+  /// No description provided for @help.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get help;
+
+  /// No description provided for @helpCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Help center'**
+  String get helpCenter;
+
+  /// No description provided for @helpCenterSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Guides, troubleshooting and FAQ'**
+  String get helpCenterSubtitle;
+
+  /// No description provided for @technicalDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Technical details'**
+  String get technicalDetails;
+
+  /// No description provided for @errorConnectionLostTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection to the card was reset'**
+  String get errorConnectionLostTitle;
+
+  /// No description provided for @errorConnectionLostMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone reset the SIM card, usually right after switching profiles. Wait a few seconds, then tap Retry.'**
+  String get errorConnectionLostMessage;
+
+  /// No description provided for @errorCardBusyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Card is busy'**
+  String get errorCardBusyTitle;
+
+  /// No description provided for @errorCardBusyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Another operation is still using the card. Wait until it finishes, then try again.'**
+  String get errorCardBusyMessage;
+
+  /// No description provided for @errorNetworkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection'**
+  String get errorNetworkTitle;
+
+  /// No description provided for @errorNetworkMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The carrier server could not be reached. Check your mobile data or Wi-Fi, then try again.'**
+  String get errorNetworkMessage;
+
+  /// No description provided for @errorTimeoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The operation took too long'**
+  String get errorTimeoutTitle;
+
+  /// No description provided for @errorTimeoutMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The card or the server did not answer in time. Try again; if it keeps happening, re-insert the card.'**
+  String get errorTimeoutMessage;
+
+  /// No description provided for @errorGenericMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while talking to the card. Try again, or open Help for the most common fixes.'**
+  String get errorGenericMessage;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboardingNext;
+
+  /// No description provided for @onboardingStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onboardingStart;
+
+  /// No description provided for @onboardingWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Insert your eSIM card'**
+  String get onboardingWelcomeTitle;
+
+  /// No description provided for @onboardingWelcomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{appName} manages removable eSIM cards (eUICC). Put the card in a SIM slot of this phone, or connect a USB or Bluetooth card reader.'**
+  String onboardingWelcomeBody(String appName);
+
+  /// No description provided for @onboardingSlotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the slot'**
+  String get onboardingSlotTitle;
+
+  /// No description provided for @onboardingSlotBody.
+  ///
+  /// In en, this message translates to:
+  /// **'At the top of the home screen, pick where the card is: SIM 1, SIM 2 or your reader. When it works, you see the card\'s EID and its profiles.'**
+  String get onboardingSlotBody;
+
+  /// No description provided for @onboardingAccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'If you see “Access Denied”'**
+  String get onboardingAccessTitle;
+
+  /// No description provided for @onboardingAccessBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The card is read, but its access rules (ARA-M) do not allow this app. The card decides which apps may manage it; the phone cannot change that. Cards made for NekokoLPA work with eXim. Help has the full explanation.'**
+  String get onboardingAccessBody;
+
+  /// No description provided for @onboardingShowAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Show introduction'**
+  String get onboardingShowAgain;
+
+  /// No description provided for @onboardingShowAgainSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'See the first-start guide again'**
+  String get onboardingShowAgainSubtitle;
+
+  /// No description provided for @redactionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Redaction'**
+  String get redactionTitle;
+
+  /// No description provided for @redactionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Control on-screen privacy for profile data'**
+  String get redactionSubtitle;
 }
 
 class _AppLocalizationsDelegate
@@ -5877,6 +6035,7 @@ class _AppLocalizationsDelegate
     'en',
     'es',
     'fr',
+    'id',
     'it',
     'ja',
     'ko',
@@ -5911,6 +6070,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsEs();
     case 'fr':
       return AppLocalizationsFr();
+    case 'id':
+      return AppLocalizationsId();
     case 'it':
       return AppLocalizationsIt();
     case 'ja':

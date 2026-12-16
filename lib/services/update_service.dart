@@ -28,11 +28,21 @@ class UpdateService {
   /// Nexim's own update feed (same format as upstream; see
   /// docs/RELEASE.md). Override per build with
   /// `--dart-define=UPDATE_FEED_URL=...`.
+  ///
+  /// eXim (the compat build, `NEXIM_APP_NAME=eXim`) is signed with a
+  /// different key and uses its own feed, so a Nexim install is never offered
+  /// an eXim APK and vice versa. Entries are also pinned to the signing
+  /// certificate (see [UpdateFeed.selectAndroid]).
   static const String _configUrl = String.fromEnvironment(
     'UPDATE_FEED_URL',
-    defaultValue:
-        'https://raw.githubusercontent.com/pakteguhcom/nexim/main/updates/nexim.json',
+    defaultValue: _isExim ? _eximFeed : _neximFeed,
   );
+  static const bool _isExim =
+      String.fromEnvironment('NEXIM_APP_NAME') == 'eXim';
+  static const String _neximFeed =
+      'https://raw.githubusercontent.com/pakteguhcom/nexim/main/updates/nexim.json';
+  static const String _eximFeed =
+      'https://raw.githubusercontent.com/pakteguhcom/nexim/main/updates/exim.json';
   static const _certChannel = MethodChannel('ee.nekoko.certificate_plugin');
 
   Future<UpdateInfo?> checkForUpdates() async {

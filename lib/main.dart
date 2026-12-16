@@ -21,6 +21,7 @@ import 'plugins/plugin_manager.dart';
 import 'dart:convert';
 import 'pages/reminder_details_page.dart';
 import 'pages/main_tab_screen.dart';
+import 'pages/onboarding_page.dart';
 import 'vowifi/inbox_page.dart';
 import 'pages/vowifi_sms_page.dart';
 
@@ -336,7 +337,15 @@ class _AppSettingsScopeState extends State<_AppSettingsScope> {
       darkTheme: AppTheme.theme(true),
       themeMode: _themeMode,
       locale: resolvedLocale,
-      home: const MainTabScreen(),
+      home: AppSettings().onboardingSeen
+          ? const MainTabScreen()
+          : Builder(
+              builder: (context) => OnboardingPage(
+                onFinished: () => Navigator.of(context).pushReplacement(
+                  MaterialPageRoute(builder: (_) => const MainTabScreen()),
+                ),
+              ),
+            ),
       builder: (context, child) =>
           DivisionRegionScope(child: child ?? const SizedBox.shrink()),
       routes: PluginManager().allRoutes,

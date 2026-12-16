@@ -124,6 +124,19 @@
     });
   });
 
+  // Deep links from the app (e.g. /#access-denied) open that answer.
+  const openFromHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') {
+      el.open = true;
+      el.scrollIntoView({ block: 'start' });
+    }
+  };
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+
   // Year
   $$('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
 

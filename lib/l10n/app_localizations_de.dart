@@ -3212,4 +3212,93 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get craftedInIndonesia => 'Gefertigt in Indonesien';
+
+  @override
+  String get help => 'Hilfe';
+
+  @override
+  String get helpCenter => 'Hilfe-Center';
+
+  @override
+  String get helpCenterSubtitle => 'Anleitungen, Fehlerbehebung und FAQ';
+
+  @override
+  String get technicalDetails => 'Technische Details';
+
+  @override
+  String get errorConnectionLostTitle =>
+      'Verbindung zur Karte wurde zurückgesetzt';
+
+  @override
+  String get errorConnectionLostMessage =>
+      'Das Telefon hat die SIM-Karte zurückgesetzt, meist direkt nach einem Profilwechsel. Warte einige Sekunden und tippe dann auf „Wiederholen“.';
+
+  @override
+  String get errorCardBusyTitle => 'Karte ist belegt';
+
+  @override
+  String get errorCardBusyMessage =>
+      'Ein anderer Vorgang verwendet die Karte noch. Warte, bis er abgeschlossen ist, und versuche es dann erneut.';
+
+  @override
+  String get errorNetworkTitle => 'Keine Internetverbindung';
+
+  @override
+  String get errorNetworkMessage =>
+      'Der Server des Mobilfunkanbieters ist nicht erreichbar. Prüfe mobile Daten oder Wi-Fi und versuche es erneut.';
+
+  @override
+  String get errorTimeoutTitle => 'Der Vorgang hat zu lange gedauert';
+
+  @override
+  String get errorTimeoutMessage =>
+      'Karte oder Server haben nicht rechtzeitig geantwortet. Versuche es erneut; wenn das weiterhin passiert, setze die Karte neu ein.';
+
+  @override
+  String get errorGenericMessage =>
+      'Bei der Kommunikation mit der Karte ist ein Fehler aufgetreten. Versuche es erneut oder öffne die Hilfe für die häufigsten Lösungen.';
+
+  @override
+  String get onboardingSkip => 'Überspringen';
+
+  @override
+  String get onboardingNext => 'Weiter';
+
+  @override
+  String get onboardingStart => 'Los geht’s';
+
+  @override
+  String get onboardingWelcomeTitle => 'eSIM-Karte einsetzen';
+
+  @override
+  String onboardingWelcomeBody(String appName) {
+    return '$appName verwaltet austauschbare eSIM-Karten (eUICC). Setze die Karte in einen SIM-Steckplatz dieses Telefons ein oder verbinde einen USB- oder Bluetooth-Kartenleser.';
+  }
+
+  @override
+  String get onboardingSlotTitle => 'Steckplatz wählen';
+
+  @override
+  String get onboardingSlotBody =>
+      'Wähle oben auf dem Startbildschirm, wo sich die Karte befindet: SIM 1, SIM 2 oder dein Lesegerät. Wenn es funktioniert, siehst du die EID der Karte und ihre Profile.';
+
+  @override
+  String get onboardingAccessTitle => 'Wenn „Access Denied“ angezeigt wird';
+
+  @override
+  String get onboardingAccessBody =>
+      'Die Karte wird gelesen, aber ihre Zugriffsregeln (ARA-M) erlauben diese App nicht. Die Karte entscheidet, welche Apps sie verwalten dürfen; das Telefon kann das nicht ändern. Für NekokoLPA hergestellte Karten funktionieren mit eXim. Die vollständige Erklärung findest du in der Hilfe.';
+
+  @override
+  String get onboardingShowAgain => 'Einführung anzeigen';
+
+  @override
+  String get onboardingShowAgainSubtitle =>
+      'Die Anleitung zum ersten Start erneut ansehen';
+
+  @override
+  String get redactionTitle => 'Redaction';
+
+  @override
+  String get redactionSubtitle => 'Control on-screen privacy for profile data';
 }

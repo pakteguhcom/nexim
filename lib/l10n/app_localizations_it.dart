@@ -3209,4 +3209,92 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get craftedInIndonesia => 'Realizzato in Indonesia';
+
+  @override
+  String get help => 'Aiuto';
+
+  @override
+  String get helpCenter => 'Centro assistenza';
+
+  @override
+  String get helpCenterSubtitle => 'Guide, risoluzione dei problemi e FAQ';
+
+  @override
+  String get technicalDetails => 'Dettagli tecnici';
+
+  @override
+  String get errorConnectionLostTitle =>
+      'La connessione alla scheda è stata ripristinata';
+
+  @override
+  String get errorConnectionLostMessage =>
+      'Il telefono ha reimpostato la scheda SIM, di solito subito dopo un cambio di profilo. Attendi qualche secondo, poi tocca Riprova.';
+
+  @override
+  String get errorCardBusyTitle => 'La scheda è occupata';
+
+  @override
+  String get errorCardBusyMessage =>
+      'Un\'altra operazione sta ancora usando la scheda. Attendi che termini, poi riprova.';
+
+  @override
+  String get errorNetworkTitle => 'Nessuna connessione a Internet';
+
+  @override
+  String get errorNetworkMessage =>
+      'Impossibile raggiungere il server dell\'operatore. Controlla i dati mobili o il Wi-Fi, poi riprova.';
+
+  @override
+  String get errorTimeoutTitle => 'L\'operazione ha richiesto troppo tempo';
+
+  @override
+  String get errorTimeoutMessage =>
+      'La scheda o il server non hanno risposto in tempo. Riprova; se il problema persiste, reinserisci la scheda.';
+
+  @override
+  String get errorGenericMessage =>
+      'Si è verificato un problema durante la comunicazione con la scheda. Riprova oppure apri l\'Aiuto per le soluzioni più comuni.';
+
+  @override
+  String get onboardingSkip => 'Salta';
+
+  @override
+  String get onboardingNext => 'Avanti';
+
+  @override
+  String get onboardingStart => 'Inizia';
+
+  @override
+  String get onboardingWelcomeTitle => 'Inserisci la scheda eSIM';
+
+  @override
+  String onboardingWelcomeBody(String appName) {
+    return '$appName gestisce schede eSIM rimovibili (eUICC). Inserisci la scheda in uno slot SIM di questo telefono oppure collega un lettore di schede USB o Bluetooth.';
+  }
+
+  @override
+  String get onboardingSlotTitle => 'Scegli lo slot';
+
+  @override
+  String get onboardingSlotBody =>
+      'In alto nella schermata principale, scegli dove si trova la scheda: SIM 1, SIM 2 o il tuo lettore. Se funziona, vedrai l\'EID della scheda e i suoi profili.';
+
+  @override
+  String get onboardingAccessTitle => 'Se vedi «Access Denied»';
+
+  @override
+  String get onboardingAccessBody =>
+      'La scheda viene letta, ma le sue regole di accesso (ARA-M) non consentono questa app. È la scheda a decidere quali app possono gestirla; il telefono non può cambiarlo. Le schede realizzate per NekokoLPA funzionano con eXim. Nell\'Aiuto trovi la spiegazione completa.';
+
+  @override
+  String get onboardingShowAgain => 'Mostra introduzione';
+
+  @override
+  String get onboardingShowAgainSubtitle => 'Rivedi la guida al primo avvio';
+
+  @override
+  String get redactionTitle => 'Redaction';
+
+  @override
+  String get redactionSubtitle => 'Control on-screen privacy for profile data';
 }

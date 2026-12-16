@@ -3121,4 +3121,91 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get craftedInIndonesia => 'インドネシアで制作';
+
+  @override
+  String get help => 'ヘルプ';
+
+  @override
+  String get helpCenter => 'ヘルプセンター';
+
+  @override
+  String get helpCenterSubtitle => 'ガイド、トラブルシューティング、よくある質問';
+
+  @override
+  String get technicalDetails => '技術的な詳細';
+
+  @override
+  String get errorConnectionLostTitle => 'カードとの接続がリセットされました';
+
+  @override
+  String get errorConnectionLostMessage =>
+      'スマートフォンがSIMカードをリセットしました。通常はプロファイルの切り替え直後に起こります。数秒待ってから「再試行」をタップしてください。';
+
+  @override
+  String get errorCardBusyTitle => 'カードは使用中です';
+
+  @override
+  String get errorCardBusyMessage =>
+      '別の操作がまだカードを使用しています。完了するまで待ってから、もう一度お試しください。';
+
+  @override
+  String get errorNetworkTitle => 'インターネットに接続されていません';
+
+  @override
+  String get errorNetworkMessage =>
+      '通信事業者のサーバーに接続できませんでした。モバイルデータまたはWi-Fiを確認してから、もう一度お試しください。';
+
+  @override
+  String get errorTimeoutTitle => '操作に時間がかかりすぎました';
+
+  @override
+  String get errorTimeoutMessage =>
+      'カードまたはサーバーから時間内に応答がありませんでした。もう一度お試しください。繰り返し発生する場合は、カードを挿し直してください。';
+
+  @override
+  String get errorGenericMessage =>
+      'カードとの通信中に問題が発生しました。もう一度お試しいただくか、ヘルプで一般的な対処法をご確認ください。';
+
+  @override
+  String get onboardingSkip => 'スキップ';
+
+  @override
+  String get onboardingNext => '次へ';
+
+  @override
+  String get onboardingStart => 'はじめる';
+
+  @override
+  String get onboardingWelcomeTitle => 'eSIMカードを挿入';
+
+  @override
+  String onboardingWelcomeBody(String appName) {
+    return '$appNameは着脱式のeSIMカード（eUICC）を管理するアプリです。このスマートフォンのSIMスロットにカードを挿入するか、USBまたはBluetoothのカードリーダーを接続してください。';
+  }
+
+  @override
+  String get onboardingSlotTitle => 'スロットを選択';
+
+  @override
+  String get onboardingSlotBody =>
+      'ホーム画面の上部で、カードの場所（SIM 1、SIM 2、またはリーダー）を選択します。正常に動作すると、カードのEIDとプロファイルが表示されます。';
+
+  @override
+  String get onboardingAccessTitle => '「Access Denied」と表示された場合';
+
+  @override
+  String get onboardingAccessBody =>
+      'カードは読み取れていますが、カードのアクセスルール（ARA-M）がこのアプリを許可していません。どのアプリがカードを管理できるかはカード側で決まり、スマートフォンでは変更できません。NekokoLPA向けに作られたカードはeXimで使用できます。詳しい説明はヘルプをご覧ください。';
+
+  @override
+  String get onboardingShowAgain => '紹介を表示';
+
+  @override
+  String get onboardingShowAgainSubtitle => '初回起動ガイドをもう一度見る';
+
+  @override
+  String get redactionTitle => 'Redaction';
+
+  @override
+  String get redactionSubtitle => 'Control on-screen privacy for profile data';
 }

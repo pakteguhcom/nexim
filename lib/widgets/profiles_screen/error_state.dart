@@ -1,10 +1,14 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../../adapter/omapi/omapi_safety.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/error_report_service.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/apdu_exception.dart';
 import '../../utils/error_codes.dart';
+import '../../utils/help_links.dart';
 import 'state_messages.dart';
 
 /// Whether an error means the card needs to be physically re-seated.
@@ -24,6 +28,34 @@ bool _needsReplug(Object error) {
       text.contains('temporarily unavailable');
 }
 
+enum _FriendlyKind { connectionLost, busy, network, timeout }
+
+/// Recognises the errors people actually hit and that have a plain-language
+/// explanation, so the raw exception text is only shown as a detail.
+_FriendlyKind? _classify(Object error) {
+  if (isOmapiStaleChannelError(error) || isOmapiReaderReloadingError(error)) {
+    return _FriendlyKind.connectionLost;
+  }
+  if (error is TimeoutException) return _FriendlyKind.timeout;
+  final text = error.toString().toLowerCase();
+  if (text.contains('socketexception') ||
+      text.contains('failed host lookup') ||
+      text.contains('network is unreachable') ||
+      text.contains('connection refused') ||
+      text.contains('handshakeexception') ||
+      text.contains('clientexception')) {
+    return _FriendlyKind.network;
+  }
+  if (text.contains('busy')) return _FriendlyKind.busy;
+  if (text.contains('timed out') || text.contains('timeout')) {
+    return _FriendlyKind.timeout;
+  }
+  if (text.contains('is stale') || text.contains('channel closed')) {
+    return _FriendlyKind.connectionLost;
+  }
+  return null;
+}
+
 /// Generic error state widget that shows different messages based on error type
 class ErrorState extends StatelessWidget {
   final Object error;
@@ -41,6 +73,7 @@ class ErrorState extends StatelessWidget {
     String? subtitle;
     IconData icon;
     Color iconColor;
+    var showDetails = false;
 
     if (_needsReplug(error)) {
       // 6985/6999 from the ISD-R mean the eUICC will not hand over its
@@ -93,18 +126,12 @@ class ErrorState extends StatelessWidget {
           break;
 
         default:
-          // Generic error with custom message if available
-          title = l10n.failed;
-          subtitle = appError.message ?? error.toString();
-          icon = Icons.error_outline;
-          iconColor = theme.colorScheme.error;
+          (title, subtitle, icon, iconColor) = _friendlyOrGeneric(context);
+          showDetails = true;
       }
     } else {
-      // Generic non-AppException error
-      title = l10n.failed;
-      subtitle = error.toString();
-      icon = Icons.error_outline;
-      iconColor = theme.colorScheme.error;
+      (title, subtitle, icon, iconColor) = _friendlyOrGeneric(context);
+      showDetails = true;
     }
 
     return ColumnStateMessage(
@@ -112,6 +139,7 @@ class ErrorState extends StatelessWidget {
       iconContainerColor: iconColor.withValues(alpha: 0.1),
       title: title,
       subtitle: subtitle,
+      details: showDetails ? _TechnicalDetails(text: _rawText()) : null,
       actions: [
         ElevatedButton.icon(clipBehavior: Clip.antiAlias, 
           onPressed: onRetry,
@@ -122,10 +150,113 @@ class ErrorState extends StatelessWidget {
             foregroundColor: Colors.white,
           ),
         ),
+        OutlinedButton.icon(
+          onPressed: () => HelpLinks.open(HelpLinks.forError(error)),
+          icon: const Icon(Icons.help_outline_rounded, size: 18),
+          label: Text(l10n.help),
+        ),
         if (ErrorReportService.isAvailable &&
             isOmapiSessionCorruptedError(error))
           _SendReportButton(error: error, kind: 'omapi_session_corrupted'),
       ],
+    );
+  }
+
+  String _rawText() {
+    final e = error;
+    if (e is AppException) {
+      final message = e.message;
+      return message == null || message.isEmpty
+          ? e.toString()
+          : '${e.code.name}: $message';
+    }
+    return e.toString();
+  }
+
+  (String, String, IconData, Color) _friendlyOrGeneric(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    return switch (_classify(error)) {
+      _FriendlyKind.connectionLost => (
+        l10n.errorConnectionLostTitle,
+        l10n.errorConnectionLostMessage,
+        Icons.sync_problem_rounded,
+        Colors.orange,
+      ),
+      _FriendlyKind.busy => (
+        l10n.errorCardBusyTitle,
+        l10n.errorCardBusyMessage,
+        Icons.hourglass_top_rounded,
+        Colors.orange,
+      ),
+      _FriendlyKind.network => (
+        l10n.errorNetworkTitle,
+        l10n.errorNetworkMessage,
+        Icons.wifi_off_rounded,
+        theme.colorScheme.error,
+      ),
+      _FriendlyKind.timeout => (
+        l10n.errorTimeoutTitle,
+        l10n.errorTimeoutMessage,
+        Icons.timer_off_outlined,
+        Colors.orange,
+      ),
+      null => (
+        l10n.failed,
+        l10n.errorGenericMessage,
+        Icons.error_outline,
+        theme.colorScheme.error,
+      ),
+    };
+  }
+}
+
+/// The raw error, collapsed by default and copyable, for support requests.
+class _TechnicalDetails extends StatelessWidget {
+  final String text;
+
+  const _TechnicalDetails({required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
+    return Theme(
+      data: theme.copyWith(dividerColor: Colors.transparent),
+      child: ExpansionTile(
+        tilePadding: EdgeInsets.zero,
+        dense: true,
+        title: Text(
+          l10n.technicalDetails,
+          style: theme.textTheme.labelLarge?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+        children: [
+          Align(
+            alignment: Alignment.centerLeft,
+            child: SelectableText(
+              text,
+              style: AppTheme.mono(theme.textTheme.bodySmall).copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: TextButton.icon(
+              icon: const Icon(Icons.copy_rounded, size: 16),
+              label: Text(MaterialLocalizations.of(context).copyButtonLabel),
+              onPressed: () {
+                Clipboard.setData(ClipboardData(text: text));
+                ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+                  SnackBar(content: Text(l10n.voWifiCopied)),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

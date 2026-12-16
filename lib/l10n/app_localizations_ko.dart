@@ -3118,4 +3118,91 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get craftedInIndonesia => '인도네시아에서 제작';
+
+  @override
+  String get help => '도움말';
+
+  @override
+  String get helpCenter => '도움말 센터';
+
+  @override
+  String get helpCenterSubtitle => '가이드, 문제 해결 및 FAQ';
+
+  @override
+  String get technicalDetails => '기술 세부 정보';
+
+  @override
+  String get errorConnectionLostTitle => '카드 연결이 재설정되었습니다';
+
+  @override
+  String get errorConnectionLostMessage =>
+      '휴대폰이 SIM 카드를 재설정했습니다. 보통 프로필을 전환한 직후에 발생합니다. 몇 초 기다린 후 다시 시도를 탭하세요.';
+
+  @override
+  String get errorCardBusyTitle => '카드가 사용 중입니다';
+
+  @override
+  String get errorCardBusyMessage =>
+      '다른 작업이 아직 카드를 사용 중입니다. 작업이 끝날 때까지 기다린 후 다시 시도하세요.';
+
+  @override
+  String get errorNetworkTitle => '인터넷 연결 없음';
+
+  @override
+  String get errorNetworkMessage =>
+      '통신사 서버에 연결할 수 없습니다. 모바일 데이터 또는 Wi-Fi를 확인한 후 다시 시도하세요.';
+
+  @override
+  String get errorTimeoutTitle => '작업 시간이 너무 오래 걸렸습니다';
+
+  @override
+  String get errorTimeoutMessage =>
+      '카드 또는 서버가 제때 응답하지 않았습니다. 다시 시도하세요. 계속 발생하면 카드를 다시 삽입하세요.';
+
+  @override
+  String get errorGenericMessage =>
+      '카드와 통신하는 중 문제가 발생했습니다. 다시 시도하거나 도움말에서 일반적인 해결 방법을 확인하세요.';
+
+  @override
+  String get onboardingSkip => '건너뛰기';
+
+  @override
+  String get onboardingNext => '다음';
+
+  @override
+  String get onboardingStart => '시작하기';
+
+  @override
+  String get onboardingWelcomeTitle => 'eSIM 카드를 삽입하세요';
+
+  @override
+  String onboardingWelcomeBody(String appName) {
+    return '$appName은(는) 탈착식 eSIM 카드(eUICC)를 관리합니다. 이 휴대폰의 SIM 슬롯에 카드를 넣거나 USB 또는 Bluetooth 카드 리더를 연결하세요.';
+  }
+
+  @override
+  String get onboardingSlotTitle => '슬롯 선택';
+
+  @override
+  String get onboardingSlotBody =>
+      '홈 화면 상단에서 카드 위치(SIM 1, SIM 2 또는 리더)를 선택하세요. 정상적으로 작동하면 카드의 EID와 프로필이 표시됩니다.';
+
+  @override
+  String get onboardingAccessTitle => '‘Access Denied’가 표시되는 경우';
+
+  @override
+  String get onboardingAccessBody =>
+      '카드는 읽히지만 카드의 접근 규칙(ARA-M)이 이 앱을 허용하지 않습니다. 어떤 앱이 카드를 관리할 수 있는지는 카드가 결정하며, 휴대폰에서는 변경할 수 없습니다. NekokoLPA용으로 만들어진 카드는 eXim에서 작동합니다. 자세한 설명은 도움말을 참고하세요.';
+
+  @override
+  String get onboardingShowAgain => '소개 보기';
+
+  @override
+  String get onboardingShowAgainSubtitle => '첫 실행 가이드 다시 보기';
+
+  @override
+  String get redactionTitle => 'Redaction';
+
+  @override
+  String get redactionSubtitle => 'Control on-screen privacy for profile data';
 }

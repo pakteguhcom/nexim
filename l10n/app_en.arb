@@ -1233,5 +1233,38 @@
   },
   "thisApp": "This app",
   "builtOnNekokoLpa": "Built on the open-source NekokoLPA2 project (MIT license). Not an official NekokoLPA product.",
-  "craftedInIndonesia": "Crafted in Indonesia"
+  "craftedInIndonesia": "Crafted in Indonesia",
+  "help": "Help",
+  "helpCenter": "Help center",
+  "helpCenterSubtitle": "Guides, troubleshooting and FAQ",
+  "technicalDetails": "Technical details",
+  "errorConnectionLostTitle": "Connection to the card was reset",
+  "errorConnectionLostMessage": "The phone reset the SIM card, usually right after switching profiles. Wait a few seconds, then tap Retry.",
+  "errorCardBusyTitle": "Card is busy",
+  "errorCardBusyMessage": "Another operation is still using the card. Wait until it finishes, then try again.",
+  "errorNetworkTitle": "No internet connection",
+  "errorNetworkMessage": "The carrier server could not be reached. Check your mobile data or Wi-Fi, then try again.",
+  "errorTimeoutTitle": "The operation took too long",
+  "errorTimeoutMessage": "The card or the server did not answer in time. Try again; if it keeps happening, re-insert the card.",
+  "errorGenericMessage": "Something went wrong while talking to the card. Try again, or open Help for the most common fixes.",
+  "onboardingSkip": "Skip",
+  "onboardingNext": "Next",
+  "onboardingStart": "Get started",
+  "onboardingWelcomeTitle": "Insert your eSIM card",
+  "onboardingWelcomeBody": "{appName} manages removable eSIM cards (eUICC). Put the card in a SIM slot of this phone, or connect a USB or Bluetooth card reader.",
+  "@onboardingWelcomeBody": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingSlotTitle": "Choose the slot",
+  "onboardingSlotBody": "At the top of the home screen, pick where the card is: SIM 1, SIM 2 or your reader. When it works, you see the card's EID and its profiles.",
+  "onboardingAccessTitle": "If you see “Access Denied”",
+  "onboardingAccessBody": "The card is read, but its access rules (ARA-M) do not allow this app. The card decides which apps may manage it; the phone cannot change that. Cards made for NekokoLPA work with eXim. Help has the full explanation.",
+  "onboardingShowAgain": "Show introduction",
+  "onboardingShowAgainSubtitle": "See the first-start guide again",
+  "redactionTitle": "Redaction",
+  "redactionSubtitle": "Control on-screen privacy for profile data"
 }

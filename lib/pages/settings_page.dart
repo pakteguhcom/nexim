@@ -15,6 +15,8 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 import 'notification_history_page.dart';
 import 'settings/developer_page.dart';
+import 'onboarding_page.dart';
+import '../utils/help_links.dart';
 import 'settings/aid_settings_page.dart';
 import 'settings/notifications_settings_page.dart';
 import 'settings/stats_settings_page.dart';
@@ -148,7 +150,10 @@ class SettingsPage extends StatelessWidget {
   }) {
     final theme = Theme.of(context);
     final showIcon = screenWidth >= 400;
-    final isVertical = screenWidth < 300;
+    // With large system text the label needs the room: judge the layout by
+    // the width in "text units", not raw pixels.
+    final textScale = MediaQuery.textScalerOf(context).scale(16) / 16;
+    final isVertical = screenWidth / textScale < 300;
 
     return Material(
       color: Colors.transparent,
@@ -277,8 +282,8 @@ class SettingsPage extends StatelessWidget {
                         Icons.visibility_off_outlined,
                         tone: NeximTone.danger,
                       ),
-                      title: 'Redaction',
-                      subtitle: 'Control on-screen privacy for profile data',
+                      title: l10n.redactionTitle,
+                      subtitle: l10n.redactionSubtitle,
                       child: Icon(
                         Icons.chevron_right,
                         color: AppTheme.onSurfaceVerySubtle(context),
@@ -364,6 +369,8 @@ class SettingsPage extends StatelessWidget {
                   context,
                   title: l10n.about,
                   children: [
+                    _buildHelpCenterLink(context, width),
+                    _buildOnboardingLink(context, width),
                     _buildDeveloperLink(context, width),
                     _buildVersionTile(context, width),
                     _buildUpdateCheckSwitcher(context, width),
@@ -509,6 +516,7 @@ class SettingsPage extends StatelessWidget {
       {'code': 'de', 'name': 'Deutsch'},
       {'code': 'es', 'name': 'Español'},
       {'code': 'fr', 'name': 'Français'},
+      {'code': 'id', 'name': 'Bahasa Indonesia'},
       {'code': 'it', 'name': 'Italiano'},
       {'code': 'ja', 'name': '日本語'},
       {'code': 'ko', 'name': '한국어'},
@@ -1537,6 +1545,48 @@ class SettingsPage extends StatelessWidget {
             child: Text(AppLocalizations.of(context)!.save),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildHelpCenterLink(BuildContext context, double screenWidth) {
+    final l10n = AppLocalizations.of(context)!;
+    return _buildResponsiveTile(
+      context,
+      screenWidth: screenWidth,
+      icon: const NeximIconBadge(
+        Icons.support_agent_rounded,
+        tone: NeximTone.cyan,
+      ),
+      title: l10n.helpCenter,
+      subtitle: l10n.helpCenterSubtitle,
+      child: Icon(
+        Icons.open_in_new_rounded,
+        size: 20,
+        color: AppTheme.onSurfaceVerySubtle(context),
+      ),
+      onTap: () => HelpLinks.open(HelpLinks.home),
+    );
+  }
+
+  Widget _buildOnboardingLink(BuildContext context, double screenWidth) {
+    final l10n = AppLocalizations.of(context)!;
+    return _buildResponsiveTile(
+      context,
+      screenWidth: screenWidth,
+      icon: const NeximIconBadge(
+        Icons.auto_stories_outlined,
+        tone: NeximTone.violet,
+      ),
+      title: l10n.onboardingShowAgain,
+      subtitle: l10n.onboardingShowAgainSubtitle,
+      child: Icon(
+        Icons.chevron_right,
+        color: AppTheme.onSurfaceVerySubtle(context),
+      ),
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => const OnboardingPage()),
       ),
     );
   }

@@ -255,23 +255,59 @@ jobs:
         run: |
           set -euo pipefail
           rm -f dist/signer.txt
-          notes="Nexim v$VERSION
+          catatan="$(python3 scripts/nexim_feeds.py "$VERSION" --notes)"
+          notes="Nexim / eXim v$VERSION
 
-          | File | Platform |
+          ## Catatan rilis
+
+          $catatan
+
+          ## Unduhan
+
+          | Berkas | Platform |
           | --- | --- |
-          | \`*-arm64-v8a.apk\` | Android, most phones from 2017 on (pick this one) |
-          | \`*-armeabi-v7a.apk\` | Android, older 32-bit phones |
-          | \`*-universal.apk\` | Android, any device (larger) |
-          | \`eXim-*.apk\` | **eXim**: same app for eSIM cards that only allow NekokoLPA (ARA-M \`c47350c7…\`). Signed with NekokoLPA2's public Community key, so only install it from this page. |
-          | \`*-play.aab\` | Android App Bundle for Google Play upload (do not install directly) |
+          | \`*-arm64-v8a.apk\` | Android, sebagian besar ponsel sejak 2017 (pilih ini) |
+          | \`*-armeabi-v7a.apk\` | Android, ponsel lama 32-bit |
+          | \`*-universal.apk\` | Android, semua perangkat (lebih besar) |
+          | \`eXim-*.apk\` | **eXim**: aplikasi yang sama untuk kartu eSIM yang hanya mengizinkan NekokoLPA (ARA-M \`c47350c7…\`). Ditandatangani dengan kunci Community publik NekokoLPA2, jadi pasang hanya dari halaman ini atau exim.pakteguh.com. |
+          | \`*-play.aab\` | Android App Bundle untuk unggahan Google Play (jangan dipasang langsung) |
           | \`*.windows-*-setup.exe\` / \`*.zip\` | Windows x64 |
           | \`*.linux-*.tar.gz\` | Linux x64 |
 
-          Nexim is based on the open-source NekokoLPA2 project (MIT) and is not an official NekokoLPA product."
+          Nexim berbasis proyek open-source NekokoLPA2 (MIT) dan bukan produk resmi NekokoLPA. Bantuan: https://exim.pakteguh.com"
           # The release may already exist when it was drafted/published from
           # the GitHub web UI (which is what created the tag): attach to it.
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/* --clobber
+            # Fill in the notes when the release was created with an empty body.
+            body="$(gh release view "$TAG" --json body --jq .body)"
+            if [ -z "${body//[[:space:]]/}" ]; then gh release edit "$TAG" --notes "$notes"; fi
           else
             gh release create "$TAG" dist/* --title "Nexim $TAG" --notes "$notes"
           fi
+      - name: Publish update feeds
+        # The apps read updates/nexim.json and updates/exim.json from main.
+        # Only done for the newest version, so re-running an old release
+        # never moves users backwards.
+        env:
+          VERSION: ${{ needs.meta.outputs.version }}
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout -B main origin/main
+          current="$(awk '/^version:/ { print $2; exit }' pubspec.yaml)"
+          if [ "$current" != "$VERSION" ]; then
+            echo "main is at $current, not $VERSION: feeds left unchanged"
+            exit 0
+          fi
+          python3 scripts/nexim_feeds.py "$VERSION"
+          if git diff --quiet -- updates; then echo "feeds already up to date"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add updates/nexim.json updates/exim.json
+          git commit -m "Update feeds for v$VERSION"
+          for i in 1 2 3; do
+            git push origin main && exit 0
+            sleep $((i * 10)); git pull --rebase origin main
+          done
+          echo "::warning::Could not push the update feeds; run scripts/nexim_feeds.py $VERSION and commit updates/ by hand."

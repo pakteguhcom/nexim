@@ -3212,4 +3212,92 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get craftedInIndonesia => 'Сделано в Индонезии';
+
+  @override
+  String get help => 'Справка';
+
+  @override
+  String get helpCenter => 'Центр помощи';
+
+  @override
+  String get helpCenterSubtitle => 'Руководства, устранение неполадок и FAQ';
+
+  @override
+  String get technicalDetails => 'Технические подробности';
+
+  @override
+  String get errorConnectionLostTitle => 'Соединение с картой сброшено';
+
+  @override
+  String get errorConnectionLostMessage =>
+      'Телефон перезапустил SIM-карту — обычно это происходит сразу после переключения профиля. Подождите несколько секунд и нажмите «Повторить».';
+
+  @override
+  String get errorCardBusyTitle => 'Карта занята';
+
+  @override
+  String get errorCardBusyMessage =>
+      'Карта всё ещё используется другой операцией. Дождитесь её завершения и повторите попытку.';
+
+  @override
+  String get errorNetworkTitle => 'Нет подключения к интернету';
+
+  @override
+  String get errorNetworkMessage =>
+      'Не удалось связаться с сервером оператора. Проверьте мобильный интернет или Wi-Fi и повторите попытку.';
+
+  @override
+  String get errorTimeoutTitle => 'Операция заняла слишком много времени';
+
+  @override
+  String get errorTimeoutMessage =>
+      'Карта или сервер не ответили вовремя. Повторите попытку; если ошибка повторяется, переустановите карту.';
+
+  @override
+  String get errorGenericMessage =>
+      'При обмене данными с картой произошла ошибка. Повторите попытку или откройте справку с самыми частыми решениями.';
+
+  @override
+  String get onboardingSkip => 'Пропустить';
+
+  @override
+  String get onboardingNext => 'Далее';
+
+  @override
+  String get onboardingStart => 'Начать';
+
+  @override
+  String get onboardingWelcomeTitle => 'Вставьте eSIM-карту';
+
+  @override
+  String onboardingWelcomeBody(String appName) {
+    return '$appName управляет съёмными eSIM-картами (eUICC). Вставьте карту в слот SIM этого телефона или подключите кардридер по USB или Bluetooth.';
+  }
+
+  @override
+  String get onboardingSlotTitle => 'Выберите слот';
+
+  @override
+  String get onboardingSlotBody =>
+      'Вверху главного экрана выберите, где находится карта: SIM 1, SIM 2 или ваш кардридер. Если всё работает, вы увидите EID карты и её профили.';
+
+  @override
+  String get onboardingAccessTitle => 'Если вы видите «Access Denied»';
+
+  @override
+  String get onboardingAccessBody =>
+      'Карта читается, но её правила доступа (ARA-M) не разрешают это приложение. Карта сама решает, каким приложениям можно ею управлять; телефон не может это изменить. Карты, выпущенные для NekokoLPA, работают с eXim. Подробное объяснение — в справке.';
+
+  @override
+  String get onboardingShowAgain => 'Показать вводный экран';
+
+  @override
+  String get onboardingShowAgainSubtitle =>
+      'Снова открыть руководство первого запуска';
+
+  @override
+  String get redactionTitle => 'Redaction';
+
+  @override
+  String get redactionSubtitle => 'Control on-screen privacy for profile data';
 }

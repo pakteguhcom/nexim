@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../utils/help_links.dart';
 import 'package:flutter/foundation.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_theme.dart';
@@ -21,6 +22,9 @@ class ColumnStateMessage extends StatelessWidget {
   final List<Widget>? actions;
   final Color? iconContainerColor;
 
+  /// Optional extra content under the subtitle, e.g. technical details.
+  final Widget? details;
+
   const ColumnStateMessage({
     super.key,
     required this.icon,
@@ -28,6 +32,7 @@ class ColumnStateMessage extends StatelessWidget {
     this.subtitle,
     this.actions,
     this.iconContainerColor,
+    this.details,
   });
 
   @override
@@ -74,6 +79,13 @@ class ColumnStateMessage extends StatelessWidget {
                   color: AppTheme.onSurfaceSubtle(context),
                   height: 1.4,
                 ),
+              ),
+            ],
+            if (details != null) ...[
+              const SizedBox(height: 8),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 420),
+                child: details!,
               ),
             ],
             if (actions != null && actions!.isNotEmpty) ...[
@@ -603,6 +615,11 @@ class UnsupportedCardState extends StatelessWidget {
             icon: const Icon(Icons.info_outline, size: 18),
             label: Text(l10n.aboutAram),
           ),
+        OutlinedButton.icon(
+          onPressed: () => HelpLinks.open(HelpLinks.troubleshooting),
+          icon: const Icon(Icons.help_outline_rounded, size: 18),
+          label: Text(l10n.help),
+        ),
         ElevatedButton.icon(clipBehavior: Clip.antiAlias, 
           onPressed: onRetry,
           icon: const Icon(Icons.refresh, size: 18),
@@ -652,6 +669,11 @@ class AramFailedState extends StatelessWidget {
           icon: const Icon(Icons.info_outline, size: 18),
           label: Text(l10n.aboutAram),
         ),
+        OutlinedButton.icon(
+          onPressed: () => HelpLinks.open(HelpLinks.accessDenied),
+          icon: const Icon(Icons.help_outline_rounded, size: 18),
+          label: Text(l10n.help),
+        ),
         ElevatedButton.icon(clipBehavior: Clip.antiAlias, 
           onPressed: onRetry,
           icon: const Icon(Icons.refresh, size: 18),
@@ -686,9 +708,13 @@ class NoCardDetectedState extends StatelessWidget {
         alpha: 0.5,
       ),
       title: l10n.noCardDetected,
-      subtitle:
-          "${l10n.noCardDetectedSubtitle}\n\nOn some platforms it might be required to re-plug the reader to use a different card",
+      subtitle: l10n.noCardDetectedSubtitle,
       actions: [
+        OutlinedButton.icon(
+          onPressed: () => HelpLinks.open(HelpLinks.noCard),
+          icon: const Icon(Icons.help_outline_rounded, size: 18),
+          label: Text(l10n.help),
+        ),
         ElevatedButton.icon(clipBehavior: Clip.antiAlias, 
           onPressed: onRefresh,
           icon: const Icon(Icons.refresh, size: 18),

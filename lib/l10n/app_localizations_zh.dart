@@ -3073,6 +3073,89 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get craftedInIndonesia => '印度尼西亚制作';
+
+  @override
+  String get help => '帮助';
+
+  @override
+  String get helpCenter => '帮助中心';
+
+  @override
+  String get helpCenterSubtitle => '指南、故障排除和常见问题';
+
+  @override
+  String get technicalDetails => '技术详情';
+
+  @override
+  String get errorConnectionLostTitle => '与卡片的连接已重置';
+
+  @override
+  String get errorConnectionLostMessage =>
+      '手机重置了 SIM 卡，通常发生在切换配置文件之后。请等待几秒钟，然后点按“重试”。';
+
+  @override
+  String get errorCardBusyTitle => '卡片正忙';
+
+  @override
+  String get errorCardBusyMessage => '另一项操作仍在使用该卡片。请等待其完成后重试。';
+
+  @override
+  String get errorNetworkTitle => '无网络连接';
+
+  @override
+  String get errorNetworkMessage => '无法连接运营商服务器。请检查移动数据或 Wi-Fi，然后重试。';
+
+  @override
+  String get errorTimeoutTitle => '操作超时';
+
+  @override
+  String get errorTimeoutMessage => '卡片或服务器未及时响应。请重试；如果问题持续出现，请重新插入卡片。';
+
+  @override
+  String get errorGenericMessage => '与卡片通信时出错。请重试，或打开“帮助”查看常见解决方法。';
+
+  @override
+  String get onboardingSkip => '跳过';
+
+  @override
+  String get onboardingNext => '下一步';
+
+  @override
+  String get onboardingStart => '开始使用';
+
+  @override
+  String get onboardingWelcomeTitle => '插入 eSIM 卡';
+
+  @override
+  String onboardingWelcomeBody(String appName) {
+    return '$appName 用于管理可拆卸的 eSIM 卡（eUICC）。请将卡插入本机的 SIM 卡槽，或连接 USB 或 Bluetooth 读卡器。';
+  }
+
+  @override
+  String get onboardingSlotTitle => '选择卡槽';
+
+  @override
+  String get onboardingSlotBody =>
+      '在主屏幕顶部选择卡片所在位置：SIM 1、SIM 2 或读卡器。正常工作时，你会看到卡片的 EID 及其配置文件。';
+
+  @override
+  String get onboardingAccessTitle => '如果看到“Access Denied”';
+
+  @override
+  String get onboardingAccessBody =>
+      '卡片可以读取，但其访问规则（ARA-M）不允许此应用。哪些应用可以管理卡片由卡片决定，手机无法更改。为 NekokoLPA 制作的卡片可在 eXim 中使用。完整说明请参阅“帮助”。';
+
+  @override
+  String get onboardingShowAgain => '显示介绍';
+
+  @override
+  String get onboardingShowAgainSubtitle => '再次查看首次启动指南';
+
+  @override
+  String get redactionTitle => 'Redaction';
+
+  @override
+  String get redactionSubtitle => 'Control on-screen privacy for profile data';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -6160,4 +6243,81 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get craftedInIndonesia => '印尼製作';
+
+  @override
+  String get help => '說明';
+
+  @override
+  String get helpCenter => '說明中心';
+
+  @override
+  String get helpCenterSubtitle => '指南、疑難排解與常見問題';
+
+  @override
+  String get technicalDetails => '技術詳細資料';
+
+  @override
+  String get errorConnectionLostTitle => '與卡片的連線已重設';
+
+  @override
+  String get errorConnectionLostMessage =>
+      '手機重設了 SIM 卡，通常發生在切換設定檔之後。請稍候幾秒，然後輕觸「重試」。';
+
+  @override
+  String get errorCardBusyTitle => '卡片忙碌中';
+
+  @override
+  String get errorCardBusyMessage => '另一項操作仍在使用這張卡片。請等候其完成後再試一次。';
+
+  @override
+  String get errorNetworkTitle => '沒有網際網路連線';
+
+  @override
+  String get errorNetworkMessage => '無法連線至電信業者伺服器。請檢查行動數據或 Wi-Fi，然後再試一次。';
+
+  @override
+  String get errorTimeoutTitle => '操作逾時';
+
+  @override
+  String get errorTimeoutMessage => '卡片或伺服器未及時回應。請再試一次；如果問題持續發生，請重新插入卡片。';
+
+  @override
+  String get errorGenericMessage => '與卡片通訊時發生問題。請再試一次，或開啟「說明」查看常見的解決方法。';
+
+  @override
+  String get onboardingSkip => '略過';
+
+  @override
+  String get onboardingNext => '下一步';
+
+  @override
+  String get onboardingStart => '開始使用';
+
+  @override
+  String get onboardingWelcomeTitle => '插入 eSIM 卡';
+
+  @override
+  String onboardingWelcomeBody(String appName) {
+    return '$appName 可管理可拆卸的 eSIM 卡（eUICC）。請將卡片插入這支手機的 SIM 卡槽，或連接 USB 或 Bluetooth 讀卡機。';
+  }
+
+  @override
+  String get onboardingSlotTitle => '選擇卡槽';
+
+  @override
+  String get onboardingSlotBody =>
+      '在主畫面頂端選擇卡片所在位置：SIM 1、SIM 2 或讀卡機。正常運作時，你會看到卡片的 EID 及其設定檔。';
+
+  @override
+  String get onboardingAccessTitle => '如果看到「Access Denied」';
+
+  @override
+  String get onboardingAccessBody =>
+      '卡片可以讀取，但其存取規則（ARA-M）不允許此 App。哪些 App 可以管理卡片由卡片決定，手機無法變更。為 NekokoLPA 製作的卡片可在 eXim 中使用。完整說明請參閱「說明」。';
+
+  @override
+  String get onboardingShowAgain => '顯示簡介';
+
+  @override
+  String get onboardingShowAgainSubtitle => '再次查看首次啟動指南';
 }

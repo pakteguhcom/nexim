@@ -3216,4 +3216,94 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get craftedInIndonesia => 'Hecho en Indonesia';
+
+  @override
+  String get help => 'Ayuda';
+
+  @override
+  String get helpCenter => 'Centro de ayuda';
+
+  @override
+  String get helpCenterSubtitle =>
+      'Guías, solución de problemas y preguntas frecuentes';
+
+  @override
+  String get technicalDetails => 'Detalles técnicos';
+
+  @override
+  String get errorConnectionLostTitle =>
+      'Se restableció la conexión con la tarjeta';
+
+  @override
+  String get errorConnectionLostMessage =>
+      'El teléfono reinició la tarjeta SIM, normalmente justo después de cambiar de perfil. Espera unos segundos y toca Reintentar.';
+
+  @override
+  String get errorCardBusyTitle => 'La tarjeta está ocupada';
+
+  @override
+  String get errorCardBusyMessage =>
+      'Otra operación sigue usando la tarjeta. Espera a que termine y vuelve a intentarlo.';
+
+  @override
+  String get errorNetworkTitle => 'Sin conexión a internet';
+
+  @override
+  String get errorNetworkMessage =>
+      'No se pudo contactar con el servidor del operador. Comprueba los datos móviles o el Wi-Fi y vuelve a intentarlo.';
+
+  @override
+  String get errorTimeoutTitle => 'La operación tardó demasiado';
+
+  @override
+  String get errorTimeoutMessage =>
+      'La tarjeta o el servidor no respondieron a tiempo. Vuelve a intentarlo; si sigue ocurriendo, vuelve a insertar la tarjeta.';
+
+  @override
+  String get errorGenericMessage =>
+      'Algo salió mal al comunicarse con la tarjeta. Vuelve a intentarlo o abre la Ayuda para ver las soluciones más comunes.';
+
+  @override
+  String get onboardingSkip => 'Omitir';
+
+  @override
+  String get onboardingNext => 'Siguiente';
+
+  @override
+  String get onboardingStart => 'Empezar';
+
+  @override
+  String get onboardingWelcomeTitle => 'Inserta tu tarjeta eSIM';
+
+  @override
+  String onboardingWelcomeBody(String appName) {
+    return '$appName gestiona tarjetas eSIM extraíbles (eUICC). Coloca la tarjeta en una ranura SIM de este teléfono o conecta un lector de tarjetas USB o Bluetooth.';
+  }
+
+  @override
+  String get onboardingSlotTitle => 'Elige la ranura';
+
+  @override
+  String get onboardingSlotBody =>
+      'En la parte superior de la pantalla de inicio, elige dónde está la tarjeta: SIM 1, SIM 2 o tu lector. Cuando funcione, verás el EID de la tarjeta y sus perfiles.';
+
+  @override
+  String get onboardingAccessTitle => 'Si ves «Access Denied»';
+
+  @override
+  String get onboardingAccessBody =>
+      'La tarjeta se lee, pero sus reglas de acceso (ARA-M) no permiten esta app. La tarjeta decide qué apps pueden gestionarla; el teléfono no puede cambiarlo. Las tarjetas hechas para NekokoLPA funcionan con eXim. En la Ayuda encontrarás la explicación completa.';
+
+  @override
+  String get onboardingShowAgain => 'Mostrar introducción';
+
+  @override
+  String get onboardingShowAgainSubtitle =>
+      'Ver de nuevo la guía de primer inicio';
+
+  @override
+  String get redactionTitle => 'Redaction';
+
+  @override
+  String get redactionSubtitle => 'Control on-screen privacy for profile data';
 }

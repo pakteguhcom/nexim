@@ -1,1 +1,46 @@
-{}
+{
+  "de": [
+    "redactionTitle",
+    "redactionSubtitle"
+  ],
+
+  "es": [
+    "redactionTitle",
+    "redactionSubtitle"
+  ],
+
+  "fr": [
+    "redactionTitle",
+    "redactionSubtitle"
+  ],
+
+  "it": [
+    "redactionTitle",
+    "redactionSubtitle"
+  ],
+
+  "ja": [
+    "redactionTitle",
+    "redactionSubtitle"
+  ],
+
+  "ko": [
+    "redactionTitle",
+    "redactionSubtitle"
+  ],
+
+  "ru": [
+    "redactionTitle",
+    "redactionSubtitle"
+  ],
+
+  "zh": [
+    "redactionTitle",
+    "redactionSubtitle"
+  ],
+
+  "zh_TW": [
+    "redactionTitle",
+    "redactionSubtitle"
+  ]
+}

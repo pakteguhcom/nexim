@@ -361,7 +361,7 @@
       <input id="q" type="search" placeholder="Cari: access denied, tidak terdeteksi, unduh gagal…" autocomplete="off" data-filter="#trouble-list">
     </div>
     <div class="accordion" id="trouble-list">
-      <details>
+      <details id="access-denied">
         <summary><span class="tag">Access Denied</span>Kartu terbaca tetapi muncul “Access Denied” / akses ditolak<svg class="chev"><use href="#i-chev"/></svg></summary>
         <div class="body">
           <p>Kartu eSIM memiliki daftar aplikasi yang diizinkan (ARA-M). Banyak kartu removable hanya mengizinkan sertifikat edisi Community NekokoLPA.</p>
@@ -372,7 +372,7 @@
           </ol>
         </div>
       </details>
-      <details>
+      <details id="no-card">
         <summary><span class="tag">No card</span>Slot SIM kosong atau kartu tidak terdeteksi<svg class="chev"><use href="#i-chev"/></svg></summary>
         <div class="body">
           <ol>
@@ -383,7 +383,7 @@
           </ol>
         </div>
       </details>
-      <details>
+      <details id="stale">
         <summary><span class="tag">stale</span>“OMAPI channel handle … is stale” setelah ganti profil<svg class="chev"><use href="#i-chev"/></svg></summary>
         <div class="body">
           <p>Pesan ini muncul ketika ponsel me-reset kartu setelah ganti profil, sementara aplikasi masih memakai koneksi lama ke chip. Profil Anda biasanya sudah berhasil berganti.</p>
@@ -393,7 +393,7 @@
           </ol>
         </div>
       </details>
-      <details>
+      <details id="download-gagal">
         <summary><span class="tag">Download</span>Unduh profil gagal<svg class="chev"><use href="#i-chev"/></svg></summary>
         <div class="body">
           <ul>
@@ -405,7 +405,7 @@
           </ul>
         </div>
       </details>
-      <details>
+      <details id="sinyal">
         <summary><span class="tag">Sinyal</span>Profil aktif tapi tidak ada sinyal / “Tidak ada layanan”<svg class="chev"><use href="#i-chev"/></svg></summary>
         <div class="body">
           <ol>
@@ -416,7 +416,7 @@
           </ol>
         </div>
       </details>
-      <details>
+      <details id="install">
         <summary><span class="tag">Install</span>“Aplikasi tidak terpasang” saat memasang APK<svg class="chev"><use href="#i-chev"/></svg></summary>
         <div class="body">
           <ul>
@@ -426,13 +426,13 @@
           </ul>
         </div>
       </details>
-      <details>
+      <details id="notifikasi">
         <summary><span class="tag">Notifikasi</span>Notifikasi menumpuk atau gagal terkirim<svg class="chev"><use href="#i-chev"/></svg></summary>
         <div class="body">
           <p>Notifikasi dikirim ke server operator. Jika server tidak lagi tersedia, notifikasi bisa gagal dan aman dihapus dari daftar. Fungsi profil di kartu tidak terpengaruh.</p>
         </div>
       </details>
-      <details>
+      <details id="busy">
         <summary><span class="tag">Busy</span>“Card busy” atau operasi lain sedang berjalan<svg class="chev"><use href="#i-chev"/></svg></summary>
         <div class="body">
           <p>Tunggu proses sebelumnya (unduh, ganti profil, kirim notifikasi) selesai. Jangan menjalankan dua aplikasi pengelola eSIM sekaligus pada kartu yang sama.</p>

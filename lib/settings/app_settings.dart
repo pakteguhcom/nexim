@@ -181,6 +181,10 @@ class AppSettings extends ChangeNotifier {
   AppThemeType get themeType => _themeType;
 
   bool _autoLoadProfiles = true;
+
+  /// Whether the first-start introduction has been seen (or skipped).
+  bool _onboardingSeen = false;
+  bool get onboardingSeen => _onboardingSeen;
   bool get autoLoadProfiles => _autoLoadProfiles;
 
   bool _autoLoadRemoteDevices = false;
@@ -745,6 +749,7 @@ class AppSettings extends ChangeNotifier {
         ? AppThemeType.stock
         : AppThemeType.custom;
     _autoLoadProfiles = _prefs?.getBool('autoLoadProfiles') ?? true;
+    _onboardingSeen = _prefs?.getBool('onboardingSeen') ?? false;
     _autoLoadRemoteDevices = _prefs?.getBool('autoLoadRemoteDevices') ?? false;
     _loadProfileIcons = _prefs?.getBool('loadProfileIcons_v2') ?? false;
     _useNekokoIcons = _prefs?.getBool('useNekokoIcons') ?? true;
@@ -1125,6 +1130,12 @@ class AppSettings extends ChangeNotifier {
     } else {
       await setThemeMode(ThemeMode.system);
     }
+  }
+
+  Future<void> setOnboardingSeen(bool value) async {
+    _onboardingSeen = value;
+    await _prefs?.setBool('onboardingSeen', value);
+    notifyListeners();
   }
 
   Future<void> setAutoLoadProfiles(bool value) async {

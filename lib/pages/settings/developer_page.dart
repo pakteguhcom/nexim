@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../utils/help_links.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../settings/app_settings.dart';
@@ -49,6 +50,15 @@ class DeveloperPage extends StatelessWidget {
                     const _HeroCard(),
                     const SizedBox(height: 28),
                     _SectionLabel(l10n.getInTouch),
+                    const SizedBox(height: 12),
+                    _ContactTile(
+                      icon: Icons.support_agent_rounded,
+                      label: l10n.helpCenter,
+                      value: Uri.parse(HelpLinks.home).host,
+                      gradient: const [NeximColors.violet, NeximColors.magenta],
+                      uri: Uri.parse(HelpLinks.home),
+                      copyText: HelpLinks.home,
+                    ),
                     const SizedBox(height: 12),
                     _ContactTile(
                       icon: Icons.language_rounded,

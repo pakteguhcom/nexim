@@ -80,14 +80,14 @@ class AppTheme {
       onSecondaryContainer: isDark
           ? const Color(0xFFDDD6FE)
           : const Color(0xFF2E1065),
-      tertiary: isDark ? NeximColors.cyan : const Color(0xFF0891B2),
+      tertiary: isDark ? NeximColors.cyan : const Color(0xFF0E7490),
       error: isDark ? const Color(0xFFFB7185) : const Color(0xFFE11D48),
       errorContainer: isDark
           ? const Color(0xFF3B0A18)
           : const Color(0xFFFFE4E8),
       surface: surface,
       onSurface: text,
-      onSurfaceVariant: text.withValues(alpha: 0.62),
+      onSurfaceVariant: text.withValues(alpha: isDark ? 0.62 : 0.68),
       surfaceContainerLowest: bg,
       surfaceContainerLow: surface,
       surfaceContainer: raised,
@@ -587,12 +587,14 @@ class AppTheme {
   static Color onSurfaceSubtle(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
       ? Colors.white.withValues(alpha: 0.6)
-      : Colors.black.withValues(alpha: 0.5);
+      // 0.6 keeps body text >= 4.5:1 (WCAG AA) on every light surface.
+      : Colors.black.withValues(alpha: 0.6);
 
   static Color onSurfaceVerySubtle(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
       ? Colors.white.withValues(alpha: 0.4)
-      : Colors.black.withValues(alpha: 0.35);
+      // Icons and hints: >= 3:1 on light surfaces.
+      : Colors.black.withValues(alpha: 0.45);
 
   static Color surfaceVerySubtle(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
